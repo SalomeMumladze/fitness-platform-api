@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-export const envSchema = z.object({
+const envSchema = z.object({
   NODE_ENV: z
     .enum(['development', 'production', 'test'])
     .default('development'),
@@ -8,11 +8,15 @@ export const envSchema = z.object({
   PORT: z.coerce.number().int().min(1).max(65535).default(3000),
 
   FRONTEND_URL: z.url(),
+
+  DATABASE_URL: z.string().min(1),
+
+  TURNSTILE_SECRET_KEY: z.string().trim().min(1),
 });
 
-export type Env = z.infer<typeof envSchema>;
+export type EnvConfig = z.infer<typeof envSchema>;
 
-export function validateEnv(config: Record<string, unknown>): Env {
+export function validateEnv(config: Record<string, unknown>): EnvConfig {
   const result = envSchema.safeParse(config);
 
   if (!result.success) {
