@@ -11,4 +11,8 @@ export class PasswordService {
       parallelism: 1,
     });
   }
+
+  async verify(passwordHash: string, password: string): Promise<boolean> {
+    return argon2.verify(passwordHash, password);
+  }
 }

@@ -1,21 +1,31 @@
 import { NestFactory } from '@nestjs/core';
 import { ValidationPipe } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger';
+
+import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 
 import helmet from 'helmet';
+import cookieParser from 'cookie-parser';
+
 import { AppModule } from './app.module';
 
-async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
+async function bootstrap(): Promise<void> {
+  const app = await NestFactory.create(AppModule, {
+    logger: ['error', 'warn', 'log', 'debug', 'verbose'],
+  });
   const config = app.get(ConfigService);
+
+  const port = Number(config.get('PORT', 3000));
+
+  const isProduction = config.get<string>('NODE_ENV') === 'production';
 
   app.setGlobalPrefix('api/v1');
 
   app.use(helmet());
+  app.use(cookieParser());
 
   app.enableCors({
-    origin: config.getOrThrow<string>('FRONTEND_URL'),
+    origin: config.getOrThrow<string>('CLIENT_URL'),
     credentials: true,
   });
 
@@ -29,10 +39,12 @@ async function bootstrap() {
 
   app.enableShutdownHooks();
 
-  if (config.get('NODE_ENV') !== 'production') {
+  if (!isProduction) {
     const swaggerConfig = new DocumentBuilder()
-      .setTitle('FitTrack Pro API')
+      .setTitle('Fitness Platform API')
+      .setDescription('Fitness and Nutrition Platform')
       .setVersion('1.0')
+      .addBearerAuth()
       .build();
 
     const document = SwaggerModule.createDocument(app, swaggerConfig);
@@ -40,7 +52,7 @@ async function bootstrap() {
     SwaggerModule.setup('docs', app, document);
   }
 
-  await app.listen(config.getOrThrow<number>('PORT'));
+  await app.listen(port);
 }
 
 void bootstrap();
