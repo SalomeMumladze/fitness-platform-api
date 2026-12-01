@@ -27,6 +27,10 @@ import { CurrentUser } from './decorators/current-user.decorator';
 import { AUTH_CONSTANTS } from './constants/auth.constants';
 
 import type { AuthenticatedUser } from './types/authenticated-user.type';
+import { ForgotPasswordDto } from './dto/forgot-password.dto';
+import { ResetPasswordDto } from './dto/reset-password.dto';
+
+import { PasswordResetService } from './services/password-reset.service';
 
 @ApiTags('Authentication')
 @Controller('auth')
@@ -34,6 +38,7 @@ export class AuthController {
   constructor(
     private readonly authService: AuthService,
     private readonly config: ConfigService,
+    private readonly passwordResetService: PasswordResetService,
   ) {}
 
   private getCookieOptions(): CookieOptions {
@@ -155,5 +160,38 @@ export class AuthController {
     return {
       message: 'Logout successful',
     };
+  }
+
+  @Public()
+  @Post('forgot-password')
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({
+    summary: 'Request a password reset link',
+  })
+  forgotPassword(@Body() dto: ForgotPasswordDto) {
+    return this.passwordResetService.requestReset(dto.email);
+  }
+
+  @Public()
+  @Post('reset-password')
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({
+    summary: 'Reset user password',
+  })
+  async resetPassword(
+    @Body() dto: ResetPasswordDto,
+    @Res({ passthrough: true }) response: Response,
+  ) {
+    const result = await this.passwordResetService.resetPassword(
+      dto.token,
+      dto.password,
+    );
+
+    response.clearCookie(
+      AUTH_CONSTANTS.REFRESH_COOKIE_NAME,
+      this.getCookieOptions(),
+    );
+
+    return result;
   }
 }

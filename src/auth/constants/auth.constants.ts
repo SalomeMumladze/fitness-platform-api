@@ -3,4 +3,6 @@ export const AUTH_CONSTANTS = {
   REFRESH_TOKEN_TTL: 7 * 24 * 60 * 60,
   REFRESH_COOKIE_NAME: 'refresh_token',
   REFRESH_COOKIE_PATH: '/api/v1/auth',
+  PASSWORD_RESET_TOKEN_BYTES: 32,
+  PASSWORD_RESET_TOKEN_TTL: 15 * 60 * 1000,
 } as const;

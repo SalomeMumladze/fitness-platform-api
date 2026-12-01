@@ -14,11 +14,13 @@ import { SessionService } from './services/session.service';
 
 import { JwtStrategy } from './strategies/jwt.strategy';
 import { JwtAuthGuard } from './guards/jwt-auth.guard';
+import { PasswordResetService } from './services/password-reset.service';
+import { MailModule } from '../mail/mail.module';
 
 @Module({
   imports: [
     UsersModule,
-
+    MailModule,
     PassportModule.register({
       defaultStrategy: 'jwt',
     }),
@@ -41,6 +43,7 @@ import { JwtAuthGuard } from './guards/jwt-auth.guard';
     TokenService,
     SessionService,
     JwtStrategy,
+    PasswordResetService,
     {
       provide: APP_GUARD,
       useClass: JwtAuthGuard,

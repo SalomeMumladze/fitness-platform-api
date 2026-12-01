@@ -16,6 +16,12 @@ const envSchema = z.object({
   JWT_ACCESS_SECRET: z.string().min(32),
 
   JWT_ACCESS_TTL_SECONDS: z.coerce.number().int().positive().default(900),
+
+  SMTP_HOST: z.string().min(1),
+  SMTP_PORT: z.coerce.number().int().min(1).max(65535),
+  SMTP_USER: z.string().min(1),
+  SMTP_PASSWORD: z.string().min(1),
+  MAIL_FROM: z.string().min(1),
 });
 
 export type EnvConfig = z.infer<typeof envSchema>;
