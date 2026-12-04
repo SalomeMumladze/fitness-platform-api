@@ -8,6 +8,7 @@ import * as argon2 from 'argon2';
 
 import { Prisma } from '../generated/prisma/client';
 import { UsersService } from '../users/users.service';
+import { toUserResponse } from '../users/mapper/user.mapper';
 
 import { RegisterDto } from './dto/register.dto';
 import { LoginDto } from './dto/login.dto';
@@ -47,7 +48,7 @@ export class AuthService {
 
       return {
         message: 'Registration successful',
-        user,
+        user: toUserResponse(user),
       };
     } catch (error: unknown) {
       if (
@@ -91,14 +92,8 @@ export class AuthService {
       role: user.role,
     });
 
-    const {
-      passwordHash: _passwordHash,
-      isActive: _isActive,
-      ...publicUser
-    } = user;
-
     return {
-      user: publicUser,
+      user: toUserResponse(user),
       accessToken,
       refreshToken: session.refreshToken,
       expiresAt: session.expiresAt,
@@ -121,7 +116,7 @@ export class AuthService {
     });
 
     return {
-      user,
+      user: toUserResponse(user),
       accessToken,
       refreshToken: session.refreshToken,
       expiresAt: session.expiresAt,
@@ -139,6 +134,6 @@ export class AuthService {
       throw new UnauthorizedException('User not found');
     }
 
-    return user;
+    return toUserResponse(user);
   }
 }

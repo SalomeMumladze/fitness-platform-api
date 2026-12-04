@@ -1,4 +1,4 @@
-import type { Prisma } from '../../generated/prisma/client';
+import { Prisma } from '../../generated/prisma/client';
 
 export const publicUserSelect = {
   id: true,
@@ -8,6 +8,7 @@ export const publicUserSelect = {
   avatarUrl: true,
   role: true,
   emailVerifiedAt: true,
+  onboardingCompletedAt: true,
   createdAt: true,
   updatedAt: true,
 } satisfies Prisma.UserSelect;
