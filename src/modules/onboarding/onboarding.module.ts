@@ -1,9 +1,14 @@
 import { Module } from '@nestjs/common';
-import { OnboardingService } from './onboarding.service';
+
+import { PrismaModule } from '../../prisma/prisma.module';
+
 import { OnboardingController } from './onboarding.controller';
+import { OnboardingService } from './onboarding.service';
 
 @Module({
+  imports: [PrismaModule],
+  controllers: [OnboardingController],
   providers: [OnboardingService],
-  controllers: [OnboardingController]
+  exports: [OnboardingService],
 })
 export class OnboardingModule {}
