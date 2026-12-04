@@ -20,6 +20,8 @@ import { JwtAuthGuard } from './guards/jwt-auth.guard';
 
 import { OnboardingGuard } from '../modules/onboarding/guards/onboarding.guard';
 
+import { DeleteAccountService } from './services/delete-account.service';
+
 @Module({
   imports: [
     UsersModule,
@@ -49,7 +51,8 @@ import { OnboardingGuard } from '../modules/onboarding/guards/onboarding.guard';
     SessionService,
     JwtStrategy,
     PasswordResetService,
-
+    DeleteAccountService,
+    
     {
       provide: APP_GUARD,
       useClass: JwtAuthGuard,

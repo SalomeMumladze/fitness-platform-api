@@ -8,6 +8,7 @@ import {
   HttpCode,
   HttpStatus,
   UnauthorizedException,
+  Delete,
 } from '@nestjs/common';
 
 import { ConfigService } from '@nestjs/config';
@@ -33,6 +34,9 @@ import { ResetPasswordDto } from './dto/reset-password.dto';
 import { PasswordResetService } from './services/password-reset.service';
 import { SkipOnboarding } from '../modules/onboarding/decorators/skip-onboarding.decorator';
 
+import { DeleteAccountDto } from './dto/delete-account.dto';
+import { DeleteAccountService } from './services/delete-account.service';
+
 @ApiTags('Authentication')
 @SkipOnboarding()
 @Controller('auth')
@@ -41,8 +45,15 @@ export class AuthController {
     private readonly authService: AuthService,
     private readonly config: ConfigService,
     private readonly passwordResetService: PasswordResetService,
+    private readonly deleteAccountService: DeleteAccountService,
   ) {}
 
+  private clearRefreshCookie(response: Response): void {
+    response.clearCookie(
+      AUTH_CONSTANTS.REFRESH_COOKIE_NAME,
+      this.getCookieOptions(),
+    );
+  }
   private getCookieOptions(): CookieOptions {
     return {
       httpOnly: true,
@@ -100,41 +111,29 @@ export class AuthController {
   @Public()
   @Post('refresh')
   @HttpCode(HttpStatus.OK)
+  @ApiOperation({ summary: 'Refresh current session' })
   async refresh(
     @Req() request: Request,
     @Res({ passthrough: true }) response: Response,
   ) {
-    try {
-      console.log('[1] Refresh endpoint called');
+    const refreshToken: unknown =
+      request.cookies?.[AUTH_CONSTANTS.REFRESH_COOKIE_NAME];
 
-      const refreshToken: unknown =
-        request.cookies?.[AUTH_CONSTANTS.REFRESH_COOKIE_NAME];
-
-      console.log('[2] Cookie exists:', Boolean(refreshToken));
-
-      if (typeof refreshToken !== 'string' || !refreshToken) {
-        throw new UnauthorizedException('Refresh token is missing');
-      }
-
-      const result = await this.authService.refresh(refreshToken);
-
-      console.log('[3] Auth service completed');
-
-      this.setRefreshCookie(response, result.refreshToken, result.expiresAt);
-
-      console.log('[4] Cookie updated');
-
-      return {
-        message: 'Session refreshed successfully',
-        user: result.user,
-        accessToken: result.accessToken,
-        tokenType: 'Bearer',
-        expiresIn: AUTH_CONSTANTS.ACCESS_TOKEN_TTL,
-      };
-    } catch (error) {
-      console.error('[REFRESH ERROR]', error);
-      throw error;
+    if (typeof refreshToken !== 'string' || !refreshToken) {
+      throw new UnauthorizedException('Refresh token is missing');
     }
+
+    const result = await this.authService.refresh(refreshToken);
+
+    this.setRefreshCookie(response, result.refreshToken, result.expiresAt);
+
+    return {
+      message: 'Session refreshed successfully',
+      user: result.user,
+      accessToken: result.accessToken,
+      tokenType: 'Bearer',
+      expiresIn: AUTH_CONSTANTS.ACCESS_TOKEN_TTL,
+    };
   }
 
   @Get('me')
@@ -154,10 +153,7 @@ export class AuthController {
   ) {
     await this.authService.logout(user.sessionId);
 
-    response.clearCookie(
-      AUTH_CONSTANTS.REFRESH_COOKIE_NAME,
-      this.getCookieOptions(),
-    );
+    this.clearRefreshCookie(response);
 
     return {
       message: 'Logout successful',
@@ -173,13 +169,10 @@ export class AuthController {
   forgotPassword(@Body() dto: ForgotPasswordDto) {
     return this.passwordResetService.requestReset(dto.email);
   }
-
   @Public()
   @Post('reset-password')
   @HttpCode(HttpStatus.OK)
-  @ApiOperation({
-    summary: 'Reset user password',
-  })
+  @ApiOperation({ summary: 'Reset user password' })
   async resetPassword(
     @Body() dto: ResetPasswordDto,
     @Res({ passthrough: true }) response: Response,
@@ -189,10 +182,26 @@ export class AuthController {
       dto.password,
     );
 
-    response.clearCookie(
-      AUTH_CONSTANTS.REFRESH_COOKIE_NAME,
-      this.getCookieOptions(),
+    this.clearRefreshCookie(response);
+
+    return result;
+  }
+
+  @Delete('account')
+  @HttpCode(HttpStatus.OK)
+  @ApiBearerAuth()
+  @ApiOperation({ summary: 'Permanently delete current user account' })
+  async deleteAccount(
+    @CurrentUser() user: AuthenticatedUser,
+    @Body() dto: DeleteAccountDto,
+    @Res({ passthrough: true }) response: Response,
+  ) {
+    const result = await this.deleteAccountService.deleteAccount(
+      user.id,
+      dto.password,
     );
+
+    this.clearRefreshCookie(response);
 
     return result;
   }
