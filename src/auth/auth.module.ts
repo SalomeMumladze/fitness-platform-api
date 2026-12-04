@@ -5,22 +5,27 @@ import { PassportModule } from '@nestjs/passport';
 import { ConfigService } from '@nestjs/config';
 
 import { UsersModule } from '../users/users.module';
+import { MailModule } from '../mail/mail.module';
+import { OnboardingModule } from '../modules/onboarding/onboarding.module';
 
 import { AuthController } from './auth.controller';
 import { AuthService } from './auth.service';
 
 import { TokenService } from './services/token.service';
 import { SessionService } from './services/session.service';
+import { PasswordResetService } from './services/password-reset.service';
 
 import { JwtStrategy } from './strategies/jwt.strategy';
 import { JwtAuthGuard } from './guards/jwt-auth.guard';
-import { PasswordResetService } from './services/password-reset.service';
-import { MailModule } from '../mail/mail.module';
+
+import { OnboardingGuard } from '../modules/onboarding/guards/onboarding.guard';
 
 @Module({
   imports: [
     UsersModule,
     MailModule,
+    OnboardingModule,
+
     PassportModule.register({
       defaultStrategy: 'jwt',
     }),
@@ -44,9 +49,14 @@ import { MailModule } from '../mail/mail.module';
     SessionService,
     JwtStrategy,
     PasswordResetService,
+
     {
       provide: APP_GUARD,
       useClass: JwtAuthGuard,
+    },
+    {
+      provide: APP_GUARD,
+      useExisting: OnboardingGuard,
     },
   ],
 })

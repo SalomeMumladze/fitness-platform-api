@@ -31,8 +31,10 @@ import { ForgotPasswordDto } from './dto/forgot-password.dto';
 import { ResetPasswordDto } from './dto/reset-password.dto';
 
 import { PasswordResetService } from './services/password-reset.service';
+import { SkipOnboarding } from '../modules/onboarding/decorators/skip-onboarding.decorator';
 
 @ApiTags('Authentication')
+@SkipOnboarding()
 @Controller('auth')
 export class AuthController {
   constructor(
