@@ -1,0 +1,17 @@
+model HealthProfile {
+  id        String @id @default(uuid()) @db.Uuid
+  profileId String @unique @db.Uuid
+
+  hasLimitations HealthAnswer
+  limitations    String[]     @default([])
+
+  sleepHours        Float?
+  waterIntakeLiters Float?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  profile UserProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+
+  @@map("health_profiles")
+}

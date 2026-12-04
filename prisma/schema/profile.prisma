@@ -1,0 +1,32 @@
+model UserProfile {
+  id     String @id @default(uuid()) @db.Uuid
+  userId String @unique @db.Uuid
+
+  // Personal information
+  dateOfBirth       DateTime          @db.Date
+  biologicalSex     BiologicalSex
+  measurementSystem MeasurementSystem @default(METRIC)
+  heightCm          Float
+  weightKg          Float
+  bodyFatPercentage Float?
+
+  goal           FitnessGoal
+  targetWeightKg Float?
+  targetDate     DateTime?   @db.Date
+  focusAreas     String[]    @default([])
+
+  activityLevel          ActivityLevel
+  dailySteps             Int?
+  currentWorkoutsPerWeek Int
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user                 User                  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workoutPreferences   WorkoutPreferences?
+  nutritionPreferences NutritionPreferences?
+  healthProfile        HealthProfile?
+  nutritionTargets     NutritionTargets?
+
+  @@map("user_profiles")
+}

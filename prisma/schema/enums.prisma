@@ -1,0 +1,71 @@
+enum Role {
+  USER
+  ADMIN
+}
+
+enum BiologicalSex {
+  MALE
+  FEMALE
+  UNDISCLOSED
+}
+
+enum MeasurementSystem {
+  METRIC
+  IMPERIAL
+}
+
+enum FitnessGoal {
+  LOSE_WEIGHT
+  GAIN_WEIGHT
+  MAINTAIN_WEIGHT
+  BUILD_MUSCLE
+  BODY_RECOMPOSITION
+  IMPROVE_FITNESS
+  HEALTHY_LIFESTYLE
+}
+
+enum ActivityLevel {
+  SEDENTARY
+  LIGHTLY_ACTIVE
+  MODERATELY_ACTIVE
+  VERY_ACTIVE
+  EXTRA_ACTIVE
+}
+
+enum FitnessExperience {
+  BEGINNER
+  INTERMEDIATE
+  ADVANCED
+}
+
+enum WorkoutLocation {
+  HOME
+  GYM
+  OUTDOORS
+}
+
+enum DietType {
+  BALANCED
+  VEGETARIAN
+  VEGAN
+  PESCATARIAN
+  MEDITERRANEAN
+  KETO
+  OTHER
+}
+
+enum HealthAnswer {
+  YES
+  NO
+  UNDISCLOSED
+}
+
+enum Weekday {
+  MONDAY
+  TUESDAY
+  WEDNESDAY
+  THURSDAY
+  FRIDAY
+  SATURDAY
+  SUNDAY
+}

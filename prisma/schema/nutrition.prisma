@@ -1,0 +1,51 @@
+model NutritionPreferences {
+  id        String @id @default(uuid()) @db.Uuid
+  profileId String @unique @db.Uuid
+
+  // Nutrition preferences
+  wantsNutritionPlan Boolean
+  dietType           DietType?
+  mealsPerDay        Int?
+
+  // Food restrictions
+  allergies     String[] @default([])
+  intolerances  String[] @default([])
+  dislikedFoods String[] @default([])
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  profile UserProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+
+  @@map("nutrition_preferences")
+}
+
+model NutritionTargets {
+  id        String @id @default(uuid()) @db.Uuid
+  profileId String @unique @db.Uuid
+
+  // Energy expenditure
+  bmr  Float
+  tdee Float
+
+  // Daily nutrition targets
+  dailyCalories Int
+  proteinGrams  Float
+  carbsGrams    Float
+  fatsGrams     Float
+
+  // Hydration
+  waterTargetLiters Float?
+
+  // Timestamps
+  calculatedAt DateTime @default(now())
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  // Relations
+  profile UserProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+
+  @@map("nutrition_targets")
+}
