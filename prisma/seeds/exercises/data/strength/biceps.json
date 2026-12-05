@@ -1,0 +1,1430 @@
+[
+  {
+    "slug": "21s-bicep-curl",
+    "category": "strength",
+    "difficulty": "INTERMEDIATE",
+    "mechanic": "ISOLATION",
+    "force": "PULL",
+    "locations": ["GYM", "HOME"],
+    "primaryMuscles": ["biceps"],
+    "secondaryMuscles": ["forearms"],
+    "equipment": ["barbell"],
+    "media": [],
+    "translations": {
+      "KA": {
+        "name": "ბიცეფსის მოხრა 21 მეთოდით",
+        "description": "ბიცეფსის მოხრა 21 მეთოდით — იდაყვის მოხრის ვარჯიში ბიცეფსისა და დამხმარე კუნთებისთვის.",
+        "instructions": [
+          "შეასრულეთ 7 გამეორება ქვედა ნახევარში",
+          "შეასრულეთ 7 გამეორება ზედა ნახევარში",
+          "დაასრულეთ 7 სრული გამეორებით"
+        ]
+      },
+      "EN": {
+        "name": "21s Bicep Curl",
+        "description": "21s Bicep Curl trains elbow flexion and the biceps and assisting muscles.",
+        "instructions": [
+          "Perform 7 lower-half curls",
+          "Perform 7 upper-half curls",
+          "Finish with 7 full curls"
+        ]
+      }
+    }
+  },
+  {
+    "slug": "barbell-curl",
+    "category": "strength",
+    "difficulty": "BEGINNER",
+    "mechanic": "ISOLATION",
+    "force": "PULL",
+    "locations": ["GYM", "HOME"],
+    "primaryMuscles": ["biceps"],
+    "secondaryMuscles": ["forearms"],
+    "equipment": ["barbell"],
+    "media": [],
+    "translations": {
+      "KA": {
+        "name": "შტანგით ბიცეფსის მოხრა",
+        "description": "შტანგით ბიცეფსის მოხრა — იდაყვის მოხრის ვარჯიში ბიცეფსისა და დამხმარე კუნთებისთვის.",
+        "instructions": [
+          "მოეჭიდეთ შტანგას ხელისგულებით ზემოთ",
+          "მოხარეთ იდაყვები და ასწიეთ წონა სხეულის გაქანების გარეშე.",
+          "ნელა დაუბრუნდით საწყის პოზიციას."
+        ]
+      },
+      "EN": {
+        "name": "Barbell Curl",
+        "description": "Barbell Curl trains elbow flexion and the biceps and assisting muscles.",
+        "instructions": [
+          "Grip the bar with palms up",
+          "Bend your elbows to raise the weight without swinging.",
+          "Lower slowly to the starting position."
+        ]
+      }
+    }
+  },
+  {
+    "slug": "close-grip-barbell-curl",
+    "category": "strength",
+    "difficulty": "BEGINNER",
+    "mechanic": "ISOLATION",
+    "force": "PULL",
+    "locations": ["GYM", "HOME"],
+    "primaryMuscles": ["biceps"],
+    "secondaryMuscles": ["forearms"],
+    "equipment": ["barbell"],
+    "media": [],
+    "translations": {
+      "KA": {
+        "name": "შტანგით მოხრა ვიწრო მოჭიდებით",
+        "description": "შტანგით მოხრა ვიწრო მოჭიდებით — იდაყვის მოხრის ვარჯიში ბიცეფსისა და დამხმარე კუნთებისთვის.",
+        "instructions": [
+          "გამოიყენეთ ვიწრო ქვედა მოჭიდება",
+          "მოხარეთ იდაყვები და ასწიეთ წონა სხეულის გაქანების გარეშე.",
+          "ნელა დაუბრუნდით საწყის პოზიციას."
+        ]
+      },
+      "EN": {
+        "name": "Close Grip Barbell Curl",
+        "description": "Close Grip Barbell Curl trains elbow flexion and the biceps and assisting muscles.",
+        "instructions": [
+          "Use a narrow underhand grip",
+          "Bend your elbows to raise the weight without swinging.",
+          "Lower slowly to the starting position."
+        ]
+      }
+    }
+  },
+  {
+    "slug": "wide-grip-barbell-curl",
+    "category": "strength",
+    "difficulty": "BEGINNER",
+    "mechanic": "ISOLATION",
+    "force": "PULL",
+    "locations": ["GYM", "HOME"],
+    "primaryMuscles": ["biceps"],
+    "secondaryMuscles": ["forearms"],
+    "equipment": ["barbell"],
+    "media": [],
+    "translations": {
+      "KA": {
+        "name": "შტანგით მოხრა ფართო მოჭიდებით",
+        "description": "შტანგით მოხრა ფართო მოჭიდებით — იდაყვის მოხრის ვარჯიში ბიცეფსისა და დამხმარე კუნთებისთვის.",
+        "instructions": [
+          "გამოიყენეთ ფართო ქვედა მოჭიდება",
+          "მოხარეთ იდაყვები და ასწიეთ წონა სხეულის გაქანების გარეშე.",
+          "ნელა დაუბრუნდით საწყის პოზიციას."
+        ]
+      },
+      "EN": {
+        "name": "Wide Grip Barbell Curl",
+        "description": "Wide Grip Barbell Curl trains elbow flexion and the biceps and assisting muscles.",
+        "instructions": [
+          "Use a wide underhand grip",
+          "Bend your elbows to raise the weight without swinging.",
+          "Lower slowly to the starting position."
+        ]
+      }
+    }
+  },
+  {
+    "slug": "ez-bar-curl",
+    "category": "strength",
+    "difficulty": "BEGINNER",
+    "mechanic": "ISOLATION",
+    "force": "PULL",
+    "locations": ["GYM", "HOME"],
+    "primaryMuscles": ["biceps"],
+    "secondaryMuscles": ["forearms"],
+    "equipment": ["ez-bar"],
+    "media": [],
+    "translations": {
+      "KA": {
+        "name": "EZ შტანგით ბიცეფსის მოხრა",
+        "description": "EZ შტანგით ბიცეფსის მოხრა — იდაყვის მოხრის ვარჯიში ბიცეფსისა და დამხმარე კუნთებისთვის.",
+        "instructions": [
+          "მოეჭიდეთ შტანგის დახრილ ნაწილებს",
+          "მოხარეთ იდაყვები და ასწიეთ წონა სხეულის გაქანების გარეშე.",
+          "ნელა დაუბრუნდით საწყის პოზიციას."
+        ]
+      },
+      "EN": {
+        "name": "EZ Bar Curl",
+        "description": "EZ Bar Curl trains elbow flexion and the biceps and assisting muscles.",
+        "instructions": [
+          "Grip the angled handles comfortably",
+          "Bend your elbows to raise the weight without swinging.",
+          "Lower slowly to the starting position."
+        ]
+      }
+    }
+  },
+  {
+    "slug": "dumbbell-curl",
+    "category": "strength",
+    "difficulty": "BEGINNER",
+    "mechanic": "ISOLATION",
+    "force": "PULL",
+    "locations": ["GYM", "HOME"],
+    "primaryMuscles": ["biceps"],
+    "secondaryMuscles": ["forearms"],
+    "equipment": ["dumbbell"],
+    "media": [],
+    "translations": {
+      "KA": {
+        "name": "ჰანტელებით ბიცეფსის მოხრა",
+        "description": "ჰანტელებით ბიცეფსის მოხრა — იდაყვის მოხრის ვარჯიში ბიცეფსისა და დამხმარე კუნთებისთვის.",
+        "instructions": [
+          "დაიჭირეთ ჰანტელები ხელისგულებით წინ",
+          "მოხარეთ იდაყვები და ასწიეთ წონა სხეულის გაქანების გარეშე.",
+          "ნელა დაუბრუნდით საწყის პოზიციას."
+        ]
+      },
+      "EN": {
+        "name": "Dumbbell Curl",
+        "description": "Dumbbell Curl trains elbow flexion and the biceps and assisting muscles.",
+        "instructions": [
+          "Hold dumbbells with palms facing forward",
+          "Bend your elbows to raise the weight without swinging.",
+          "Lower slowly to the starting position."
+        ]
+      }
+    }
+  },
+  {
+    "slug": "alternating-dumbbell-curl",
+    "category": "strength",
+    "difficulty": "BEGINNER",
+    "mechanic": "ISOLATION",
+    "force": "PULL",
+    "locations": ["GYM", "HOME"],
+    "primaryMuscles": ["biceps"],
+    "secondaryMuscles": ["forearms"],
+    "equipment": ["dumbbell"],
+    "media": [],
+    "translations": {
+      "KA": {
+        "name": "ჰანტელებით მონაცვლეობითი მოხრა",
+        "description": "ჰანტელებით მონაცვლეობითი მოხრა — იდაყვის მოხრის ვარჯიში ბიცეფსისა და დამხმარე კუნთებისთვის.",
+        "instructions": [
+          "მოხარეთ ხელები მონაცვლეობით",
+          "მოხარეთ იდაყვები და ასწიეთ წონა სხეულის გაქანების გარეშე.",
+          "ნელა დაუბრუნდით საწყის პოზიციას."
+        ]
+      },
+      "EN": {
+        "name": "Alternating Dumbbell Curl",
+        "description": "Alternating Dumbbell Curl trains elbow flexion and the biceps and assisting muscles.",
+        "instructions": [
+          "Curl one arm at a time",
+          "Bend your elbows to raise the weight without swinging.",
+          "Lower slowly to the starting position."
+        ]
+      }
+    }
+  },
+  {
+    "slug": "seated-dumbbell-curl",
+    "category": "strength",
+    "difficulty": "BEGINNER",
+    "mechanic": "ISOLATION",
+    "force": "PULL",
+    "locations": ["GYM", "HOME"],
+    "primaryMuscles": ["biceps"],
+    "secondaryMuscles": ["forearms"],
+    "equipment": ["dumbbell", "bench"],
+    "media": [],
+    "translations": {
+      "KA": {
+        "name": "ჰანტელებით მოხრა მჯდომარე",
+        "description": "ჰანტელებით მოხრა მჯდომარე — იდაყვის მოხრის ვარჯიში ბიცეფსისა და დამხმარე კუნთებისთვის.",
+        "instructions": [
+          "დაჯექით სკამზე გამართული ზურგით",
+          "მოხარეთ იდაყვები და ასწიეთ წონა სხეულის გაქანების გარეშე.",
+          "ნელა დაუბრუნდით საწყის პოზიციას."
+        ]
+      },
+      "EN": {
+        "name": "Seated Dumbbell Curl",
+        "description": "Seated Dumbbell Curl trains elbow flexion and the biceps and assisting muscles.",
+        "instructions": [
+          "Sit upright on a bench",
+          "Bend your elbows to raise the weight without swinging.",
+          "Lower slowly to the starting position."
+        ]
+      }
+    }
+  },
+  {
+    "slug": "incline-dumbbell-curl",
+    "category": "strength",
+    "difficulty": "BEGINNER",
+    "mechanic": "ISOLATION",
+    "force": "PULL",
+    "locations": ["GYM", "HOME"],
+    "primaryMuscles": ["biceps"],
+    "secondaryMuscles": ["forearms"],
+    "equipment": ["dumbbell", "bench"],
+    "media": [],
+    "translations": {
+      "KA": {
+        "name": "დახრილ სკამზე ჰანტელებით მოხრა",
+        "description": "დახრილ სკამზე ჰანტელებით მოხრა — იდაყვის მოხრის ვარჯიში ბიცეფსისა და დამხმარე კუნთებისთვის.",
+        "instructions": [
+          "დაწექით დახრილ სკამზე დაშვებული ხელებით",
+          "მოხარეთ იდაყვები და ასწიეთ წონა სხეულის გაქანების გარეშე.",
+          "ნელა დაუბრუნდით საწყის პოზიციას."
+        ]
+      },
+      "EN": {
+        "name": "Incline Dumbbell Curl",
+        "description": "Incline Dumbbell Curl trains elbow flexion and the biceps and assisting muscles.",
+        "instructions": [
+          "Recline on an incline bench with arms hanging",
+          "Bend your elbows to raise the weight without swinging.",
+          "Lower slowly to the starting position."
+        ]
+      }
+    }
+  },
+  {
+    "slug": "supinating-dumbbell-curl",
+    "category": "strength",
+    "difficulty": "BEGINNER",
+    "mechanic": "ISOLATION",
+    "force": "PULL",
+    "locations": ["GYM", "HOME"],
+    "primaryMuscles": ["biceps"],
+    "secondaryMuscles": ["forearms"],
+    "equipment": ["dumbbell"],
+    "media": [],
+    "translations": {
+      "KA": {
+        "name": "ჰანტელებით მოხრა მაჯის შემობრუნებით",
+        "description": "ჰანტელებით მოხრა მაჯის შემობრუნებით — იდაყვის მოხრის ვარჯიში ბიცეფსისა და დამხმარე კუნთებისთვის.",
+        "instructions": [
+          "მოხრისას ხელისგულები ზემოთ შემოაბრუნეთ",
+          "მოხარეთ იდაყვები და ასწიეთ წონა სხეულის გაქანების გარეშე.",
+          "ნელა დაუბრუნდით საწყის პოზიციას."
+        ]
+      },
+      "EN": {
+        "name": "Supinating Dumbbell Curl",
+        "description": "Supinating Dumbbell Curl trains elbow flexion and the biceps and assisting muscles.",
+        "instructions": [
+          "Turn your palms upward as you curl",
+          "Bend your elbows to raise the weight without swinging.",
+          "Lower slowly to the starting position."
+        ]
+      }
+    }
+  },
+  {
+    "slug": "hammer-curl",
+    "category": "strength",
+    "difficulty": "BEGINNER",
+    "mechanic": "ISOLATION",
+    "force": "PULL",
+    "locations": ["GYM", "HOME"],
+    "primaryMuscles": ["biceps"],
+    "secondaryMuscles": ["forearms"],
+    "equipment": ["dumbbell"],
+    "media": [],
+    "translations": {
+      "KA": {
+        "name": "ჩაქუჩისებრი მოხრა",
+        "description": "ჩაქუჩისებრი მოხრა — იდაყვის მოხრის ვარჯიში ბიცეფსისა და დამხმარე კუნთებისთვის.",
+        "instructions": [
+          "ხელისგულები ერთმანეთისკენ მიმართეთ",
+          "მოხარეთ იდაყვები და ასწიეთ წონა სხეულის გაქანების გარეშე.",
+          "ნელა დაუბრუნდით საწყის პოზიციას."
+        ]
+      },
+      "EN": {
+        "name": "Hammer Curl",
+        "description": "Hammer Curl trains elbow flexion and the biceps and assisting muscles.",
+        "instructions": [
+          "Keep palms facing each other",
+          "Bend your elbows to raise the weight without swinging.",
+          "Lower slowly to the starting position."
+        ]
+      }
+    }
+  },
+  {
+    "slug": "alternating-hammer-curl",
+    "category": "strength",
+    "difficulty": "BEGINNER",
+    "mechanic": "ISOLATION",
+    "force": "PULL",
+    "locations": ["GYM", "HOME"],
+    "primaryMuscles": ["biceps"],
+    "secondaryMuscles": ["forearms"],
+    "equipment": ["dumbbell"],
+    "media": [],
+    "translations": {
+      "KA": {
+        "name": "მონაცვლეობითი ჩაქუჩისებრი მოხრა",
+        "description": "მონაცვლეობითი ჩაქუჩისებრი მოხრა — იდაყვის მოხრის ვარჯიში ბიცეფსისა და დამხმარე კუნთებისთვის.",
+        "instructions": [
+          "მონაცვლეობით მოხარეთ ხელები ნეიტრალური მოჭიდებით",
+          "მოხარეთ იდაყვები და ასწიეთ წონა სხეულის გაქანების გარეშე.",
+          "ნელა დაუბრუნდით საწყის პოზიციას."
+        ]
+      },
+      "EN": {
+        "name": "Alternating Hammer Curl",
+        "description": "Alternating Hammer Curl trains elbow flexion and the biceps and assisting muscles.",
+        "instructions": [
+          "Alternate arms using a neutral grip",
+          "Bend your elbows to raise the weight without swinging.",
+          "Lower slowly to the starting position."
+        ]
+      }
+    }
+  },
+  {
+    "slug": "cross-body-hammer-curl",
+    "category": "strength",
+    "difficulty": "BEGINNER",
+    "mechanic": "ISOLATION",
+    "force": "PULL",
+    "locations": ["GYM", "HOME"],
+    "primaryMuscles": ["biceps"],
+    "secondaryMuscles": ["forearms"],
+    "equipment": ["dumbbell"],
+    "media": [],
+    "translations": {
+      "KA": {
+        "name": "ჩაქუჩისებრი მოხრა სხეულის გასწვრივ",
+        "description": "ჩაქუჩისებრი მოხრა სხეულის გასწვრივ — იდაყვის მოხრის ვარჯიში ბიცეფსისა და დამხმარე კუნთებისთვის.",
+        "instructions": [
+          "ასწიეთ ჰანტელი საპირისპირო მხრისკენ",
+          "მოხარეთ იდაყვები და ასწიეთ წონა სხეულის გაქანების გარეშე.",
+          "ნელა დაუბრუნდით საწყის პოზიციას."
+        ]
+      },
+      "EN": {
+        "name": "Cross Body Hammer Curl",
+        "description": "Cross Body Hammer Curl trains elbow flexion and the biceps and assisting muscles.",
+        "instructions": [
+          "Curl toward the opposite shoulder",
+          "Bend your elbows to raise the weight without swinging.",
+          "Lower slowly to the starting position."
+        ]
+      }
+    }
+  },
+  {
+    "slug": "seated-hammer-curl",
+    "category": "strength",
+    "difficulty": "BEGINNER",
+    "mechanic": "ISOLATION",
+    "force": "PULL",
+    "locations": ["GYM", "HOME"],
+    "primaryMuscles": ["biceps"],
+    "secondaryMuscles": ["forearms"],
+    "equipment": ["dumbbell", "bench"],
+    "media": [],
+    "translations": {
+      "KA": {
+        "name": "ჩაქუჩისებრი მოხრა მჯდომარე",
+        "description": "ჩაქუჩისებრი მოხრა მჯდომარე — იდაყვის მოხრის ვარჯიში ბიცეფსისა და დამხმარე კუნთებისთვის.",
+        "instructions": [
+          "დაჯექით გამართულად და შეინარჩუნეთ ნეიტრალური მოჭიდება",
+          "მოხარეთ იდაყვები და ასწიეთ წონა სხეულის გაქანების გარეშე.",
+          "ნელა დაუბრუნდით საწყის პოზიციას."
+        ]
+      },
+      "EN": {
+        "name": "Seated Hammer Curl",
+        "description": "Seated Hammer Curl trains elbow flexion and the biceps and assisting muscles.",
+        "instructions": [
+          "Sit upright and maintain a neutral grip",
+          "Bend your elbows to raise the weight without swinging.",
+          "Lower slowly to the starting position."
+        ]
+      }
+    }
+  },
+  {
+    "slug": "incline-hammer-curl",
+    "category": "strength",
+    "difficulty": "BEGINNER",
+    "mechanic": "ISOLATION",
+    "force": "PULL",
+    "locations": ["GYM", "HOME"],
+    "primaryMuscles": ["biceps"],
+    "secondaryMuscles": ["forearms"],
+    "equipment": ["dumbbell", "bench"],
+    "media": [],
+    "translations": {
+      "KA": {
+        "name": "ჩაქუჩისებრი მოხრა დახრილ სკამზე",
+        "description": "ჩაქუჩისებრი მოხრა დახრილ სკამზე — იდაყვის მოხრის ვარჯიში ბიცეფსისა და დამხმარე კუნთებისთვის.",
+        "instructions": [
+          "დაწექით დახრილ სკამზე და ხელისგულები შიგნით მიმართეთ",
+          "მოხარეთ იდაყვები და ასწიეთ წონა სხეულის გაქანების გარეშე.",
+          "ნელა დაუბრუნდით საწყის პოზიციას."
+        ]
+      },
+      "EN": {
+        "name": "Incline Hammer Curl",
+        "description": "Incline Hammer Curl trains elbow flexion and the biceps and assisting muscles.",
+        "instructions": [
+          "Recline and keep palms facing inward",
+          "Bend your elbows to raise the weight without swinging.",
+          "Lower slowly to the starting position."
+        ]
+      }
+    }
+  },
+  {
+    "slug": "concentration-curl",
+    "category": "strength",
+    "difficulty": "BEGINNER",
+    "mechanic": "ISOLATION",
+    "force": "PULL",
+    "locations": ["GYM", "HOME"],
+    "primaryMuscles": ["biceps"],
+    "secondaryMuscles": ["forearms"],
+    "equipment": ["dumbbell", "bench"],
+    "media": [],
+    "translations": {
+      "KA": {
+        "name": "კონცენტრირებული მოხრა",
+        "description": "კონცენტრირებული მოხრა — იდაყვის მოხრის ვარჯიში ბიცეფსისა და დამხმარე კუნთებისთვის.",
+        "instructions": [
+          "მკლავის ზედა ნაწილი ბარძაყის შიდა მხარეს მიაყრდენით",
+          "მოხარეთ იდაყვები და ასწიეთ წონა სხეულის გაქანების გარეშე.",
+          "ნელა დაუბრუნდით საწყის პოზიციას."
+        ]
+      },
+      "EN": {
+        "name": "Concentration Curl",
+        "description": "Concentration Curl trains elbow flexion and the biceps and assisting muscles.",
+        "instructions": [
+          "Brace your upper arm against your inner thigh",
+          "Bend your elbows to raise the weight without swinging.",
+          "Lower slowly to the starting position."
+        ]
+      }
+    }
+  },
+  {
+    "slug": "standing-concentration-curl",
+    "category": "strength",
+    "difficulty": "BEGINNER",
+    "mechanic": "ISOLATION",
+    "force": "PULL",
+    "locations": ["GYM", "HOME"],
+    "primaryMuscles": ["biceps"],
+    "secondaryMuscles": ["forearms"],
+    "equipment": ["dumbbell"],
+    "media": [],
+    "translations": {
+      "KA": {
+        "name": "კონცენტრირებული მოხრა ფეხზე დგომით",
+        "description": "კონცენტრირებული მოხრა ფეხზე დგომით — იდაყვის მოხრის ვარჯიში ბიცეფსისა და დამხმარე კუნთებისთვის.",
+        "instructions": [
+          "გადაიხარეთ წინ და სამუშაო ხელი დაუშვით",
+          "მოხარეთ იდაყვები და ასწიეთ წონა სხეულის გაქანების გარეშე.",
+          "ნელა დაუბრუნდით საწყის პოზიციას."
+        ]
+      },
+      "EN": {
+        "name": "Standing Concentration Curl",
+        "description": "Standing Concentration Curl trains elbow flexion and the biceps and assisting muscles.",
+        "instructions": [
+          "Hinge forward and let the working arm hang",
+          "Bend your elbows to raise the weight without swinging.",
+          "Lower slowly to the starting position."
+        ]
+      }
+    }
+  },
+  {
+    "slug": "dumbbell-preacher-curl",
+    "category": "strength",
+    "difficulty": "BEGINNER",
+    "mechanic": "ISOLATION",
+    "force": "PULL",
+    "locations": ["GYM"],
+    "primaryMuscles": ["biceps"],
+    "secondaryMuscles": ["forearms"],
+    "equipment": ["dumbbell"],
+    "media": [],
+    "translations": {
+      "KA": {
+        "name": "სკოტის სკამზე ჰანტელით მოხრა",
+        "description": "სკოტის სკამზე ჰანტელით მოხრა — იდაყვის მოხრის ვარჯიში ბიცეფსისა და დამხმარე კუნთებისთვის.",
+        "instructions": [
+          "მკლავის ზედა ნაწილი სკოტის სკამზე დააყრდენით",
+          "მოხარეთ იდაყვები და ასწიეთ წონა სხეულის გაქანების გარეშე.",
+          "ნელა დაუბრუნდით საწყის პოზიციას."
+        ]
+      },
+      "EN": {
+        "name": "Dumbbell Preacher Curl",
+        "description": "Dumbbell Preacher Curl trains elbow flexion and the biceps and assisting muscles.",
+        "instructions": [
+          "Support your upper arm on the preacher pad",
+          "Bend your elbows to raise the weight without swinging.",
+          "Lower slowly to the starting position."
+        ]
+      }
+    }
+  },
+  {
+    "slug": "barbell-preacher-curl",
+    "category": "strength",
+    "difficulty": "BEGINNER",
+    "mechanic": "ISOLATION",
+    "force": "PULL",
+    "locations": ["GYM"],
+    "primaryMuscles": ["biceps"],
+    "secondaryMuscles": ["forearms"],
+    "equipment": ["barbell"],
+    "media": [],
+    "translations": {
+      "KA": {
+        "name": "სკოტის სკამზე შტანგით მოხრა",
+        "description": "სკოტის სკამზე შტანგით მოხრა — იდაყვის მოხრის ვარჯიში ბიცეფსისა და დამხმარე კუნთებისთვის.",
+        "instructions": [
+          "ორივე მკლავის ზედა ნაწილი საყრდენზე მოათავსეთ",
+          "მოხარეთ იდაყვები და ასწიეთ წონა სხეულის გაქანების გარეშე.",
+          "ნელა დაუბრუნდით საწყის პოზიციას."
+        ]
+      },
+      "EN": {
+        "name": "Barbell Preacher Curl",
+        "description": "Barbell Preacher Curl trains elbow flexion and the biceps and assisting muscles.",
+        "instructions": [
+          "Rest both upper arms on the pad",
+          "Bend your elbows to raise the weight without swinging.",
+          "Lower slowly to the starting position."
+        ]
+      }
+    }
+  },
+  {
+    "slug": "ez-bar-preacher-curl",
+    "category": "strength",
+    "difficulty": "BEGINNER",
+    "mechanic": "ISOLATION",
+    "force": "PULL",
+    "locations": ["GYM"],
+    "primaryMuscles": ["biceps"],
+    "secondaryMuscles": ["forearms"],
+    "equipment": ["ez-bar"],
+    "media": [],
+    "translations": {
+      "KA": {
+        "name": "სკოტის სკამზე EZ შტანგით მოხრა",
+        "description": "სკოტის სკამზე EZ შტანგით მოხრა — იდაყვის მოხრის ვარჯიში ბიცეფსისა და დამხმარე კუნთებისთვის.",
+        "instructions": [
+          "მკლავები საყრდენზე მოათავსეთ და შტანგას მოეჭიდეთ",
+          "მოხარეთ იდაყვები და ასწიეთ წონა სხეულის გაქანების გარეშე.",
+          "ნელა დაუბრუნდით საწყის პოზიციას."
+        ]
+      },
+      "EN": {
+        "name": "EZ Bar Preacher Curl",
+        "description": "EZ Bar Preacher Curl trains elbow flexion and the biceps and assisting muscles.",
+        "instructions": [
+          "Support your arms and grip the angled bar",
+          "Bend your elbows to raise the weight without swinging.",
+          "Lower slowly to the starting position."
+        ]
+      }
+    }
+  },
+  {
+    "slug": "machine-preacher-curl",
+    "category": "strength",
+    "difficulty": "BEGINNER",
+    "mechanic": "ISOLATION",
+    "force": "PULL",
+    "locations": ["GYM"],
+    "primaryMuscles": ["biceps"],
+    "secondaryMuscles": ["forearms"],
+    "equipment": ["machine"],
+    "media": [],
+    "translations": {
+      "KA": {
+        "name": "სკოტის ტრენაჟორზე მოხრა",
+        "description": "სკოტის ტრენაჟორზე მოხრა — იდაყვის მოხრის ვარჯიში ბიცეფსისა და დამხმარე კუნთებისთვის.",
+        "instructions": [
+          "დაარეგულირეთ სკამი და იდაყვები ტრენაჟორის ბრუნვის ღერძს გაუსწორეთ",
+          "მოხარეთ იდაყვები და ასწიეთ წონა სხეულის გაქანების გარეშე.",
+          "ნელა დაუბრუნდით საწყის პოზიციას."
+        ]
+      },
+      "EN": {
+        "name": "Machine Preacher Curl",
+        "description": "Machine Preacher Curl trains elbow flexion and the biceps and assisting muscles.",
+        "instructions": [
+          "Adjust the seat and align elbows with the machine pivot",
+          "Bend your elbows to raise the weight without swinging.",
+          "Lower slowly to the starting position."
+        ]
+      }
+    }
+  },
+  {
+    "slug": "dumbbell-spider-curl",
+    "category": "strength",
+    "difficulty": "INTERMEDIATE",
+    "mechanic": "ISOLATION",
+    "force": "PULL",
+    "locations": ["GYM", "HOME"],
+    "primaryMuscles": ["biceps"],
+    "secondaryMuscles": ["forearms"],
+    "equipment": ["dumbbell", "bench"],
+    "media": [],
+    "translations": {
+      "KA": {
+        "name": "ჰანტელებით მოხრა სკამზე მუცლით დაწოლით",
+        "description": "ჰანტელებით მოხრა სკამზე მუცლით დაწოლით — იდაყვის მოხრის ვარჯიში ბიცეფსისა და დამხმარე კუნთებისთვის.",
+        "instructions": [
+          "დაწექით დახრილ სკამზე მკერდით და ხელები დაუშვით",
+          "მოხარეთ იდაყვები და ასწიეთ წონა სხეულის გაქანების გარეშე.",
+          "ნელა დაუბრუნდით საწყის პოზიციას."
+        ]
+      },
+      "EN": {
+        "name": "Dumbbell Spider Curl",
+        "description": "Dumbbell Spider Curl trains elbow flexion and the biceps and assisting muscles.",
+        "instructions": [
+          "Lie chest down on an incline bench with arms hanging",
+          "Bend your elbows to raise the weight without swinging.",
+          "Lower slowly to the starting position."
+        ]
+      }
+    }
+  },
+  {
+    "slug": "barbell-spider-curl",
+    "category": "strength",
+    "difficulty": "INTERMEDIATE",
+    "mechanic": "ISOLATION",
+    "force": "PULL",
+    "locations": ["GYM", "HOME"],
+    "primaryMuscles": ["biceps"],
+    "secondaryMuscles": ["forearms"],
+    "equipment": ["barbell", "bench"],
+    "media": [],
+    "translations": {
+      "KA": {
+        "name": "შტანგით მოხრა სკამზე მუცლით დაწოლით",
+        "description": "შტანგით მოხრა სკამზე მუცლით დაწოლით — იდაყვის მოხრის ვარჯიში ბიცეფსისა და დამხმარე კუნთებისთვის.",
+        "instructions": [
+          "დაწექით სკამზე მკერდით და შტანგას ქვედა მოჭიდებით მოეჭიდეთ",
+          "მოხარეთ იდაყვები და ასწიეთ წონა სხეულის გაქანების გარეშე.",
+          "ნელა დაუბრუნდით საწყის პოზიციას."
+        ]
+      },
+      "EN": {
+        "name": "Barbell Spider Curl",
+        "description": "Barbell Spider Curl trains elbow flexion and the biceps and assisting muscles.",
+        "instructions": [
+          "Lie chest down and hold the bar underhand",
+          "Bend your elbows to raise the weight without swinging.",
+          "Lower slowly to the starting position."
+        ]
+      }
+    }
+  },
+  {
+    "slug": "cable-curl",
+    "category": "strength",
+    "difficulty": "BEGINNER",
+    "mechanic": "ISOLATION",
+    "force": "PULL",
+    "locations": ["GYM"],
+    "primaryMuscles": ["biceps"],
+    "secondaryMuscles": ["forearms"],
+    "equipment": ["cable"],
+    "media": [],
+    "translations": {
+      "KA": {
+        "name": "ბლოკურ ტრენაჟორზე ბიცეფსის მოხრა",
+        "description": "ბლოკურ ტრენაჟორზე ბიცეფსის მოხრა — იდაყვის მოხრის ვარჯიში ბიცეფსისა და დამხმარე კუნთებისთვის.",
+        "instructions": [
+          "ქვედა ბლოკზე დაამაგრეთ სწორი სახელური",
+          "მოხარეთ იდაყვები და ასწიეთ წონა სხეულის გაქანების გარეშე.",
+          "ნელა დაუბრუნდით საწყის პოზიციას."
+        ]
+      },
+      "EN": {
+        "name": "Cable Curl",
+        "description": "Cable Curl trains elbow flexion and the biceps and assisting muscles.",
+        "instructions": [
+          "Attach a straight handle to the low pulley",
+          "Bend your elbows to raise the weight without swinging.",
+          "Lower slowly to the starting position."
+        ]
+      }
+    }
+  },
+  {
+    "slug": "single-arm-cable-curl",
+    "category": "strength",
+    "difficulty": "BEGINNER",
+    "mechanic": "ISOLATION",
+    "force": "PULL",
+    "locations": ["GYM"],
+    "primaryMuscles": ["biceps"],
+    "secondaryMuscles": ["forearms"],
+    "equipment": ["cable"],
+    "media": [],
+    "translations": {
+      "KA": {
+        "name": "ბლოკზე ცალი ხელით მოხრა",
+        "description": "ბლოკზე ცალი ხელით მოხრა — იდაყვის მოხრის ვარჯიში ბიცეფსისა და დამხმარე კუნთებისთვის.",
+        "instructions": [
+          "ქვედა ბლოკზე გამოიყენეთ ცალმხრივი სახელური",
+          "მოხარეთ იდაყვები და ასწიეთ წონა სხეულის გაქანების გარეშე.",
+          "ნელა დაუბრუნდით საწყის პოზიციას."
+        ]
+      },
+      "EN": {
+        "name": "Single Arm Cable Curl",
+        "description": "Single Arm Cable Curl trains elbow flexion and the biceps and assisting muscles.",
+        "instructions": [
+          "Use a single handle on the low pulley",
+          "Bend your elbows to raise the weight without swinging.",
+          "Lower slowly to the starting position."
+        ]
+      }
+    }
+  },
+  {
+    "slug": "cable-rope-hammer-curl",
+    "category": "strength",
+    "difficulty": "BEGINNER",
+    "mechanic": "ISOLATION",
+    "force": "PULL",
+    "locations": ["GYM"],
+    "primaryMuscles": ["biceps"],
+    "secondaryMuscles": ["forearms"],
+    "equipment": ["cable"],
+    "media": [],
+    "translations": {
+      "KA": {
+        "name": "ბლოკზე თოკით ჩაქუჩისებრი მოხრა",
+        "description": "ბლოკზე თოკით ჩაქუჩისებრი მოხრა — იდაყვის მოხრის ვარჯიში ბიცეფსისა და დამხმარე კუნთებისთვის.",
+        "instructions": [
+          "თოკის ბოლოები ნეიტრალური მოჭიდებით დაიჭირეთ",
+          "მოხარეთ იდაყვები და ასწიეთ წონა სხეულის გაქანების გარეშე.",
+          "ნელა დაუბრუნდით საწყის პოზიციას."
+        ]
+      },
+      "EN": {
+        "name": "Cable Rope Hammer Curl",
+        "description": "Cable Rope Hammer Curl trains elbow flexion and the biceps and assisting muscles.",
+        "instructions": [
+          "Hold the rope ends with a neutral grip",
+          "Bend your elbows to raise the weight without swinging.",
+          "Lower slowly to the starting position."
+        ]
+      }
+    }
+  },
+  {
+    "slug": "bayesian-cable-curl",
+    "category": "strength",
+    "difficulty": "INTERMEDIATE",
+    "mechanic": "ISOLATION",
+    "force": "PULL",
+    "locations": ["GYM"],
+    "primaryMuscles": ["biceps"],
+    "secondaryMuscles": ["forearms"],
+    "equipment": ["cable"],
+    "media": [],
+    "translations": {
+      "KA": {
+        "name": "ბლოკზე მოხრა ზურგს უკან გაწეული ხელით",
+        "description": "ბლოკზე მოხრა ზურგს უკან გაწეული ხელით — იდაყვის მოხრის ვარჯიში ბიცეფსისა და დამხმარე კუნთებისთვის.",
+        "instructions": [
+          "დადექით ბლოკისკენ ზურგით და მკლავი ოდნავ უკან გაწიეთ",
+          "მოხარეთ იდაყვები და ასწიეთ წონა სხეულის გაქანების გარეშე.",
+          "ნელა დაუბრუნდით საწყის პოზიციას."
+        ]
+      },
+      "EN": {
+        "name": "Bayesian Cable Curl",
+        "description": "Bayesian Cable Curl trains elbow flexion and the biceps and assisting muscles.",
+        "instructions": [
+          "Face away from a low pulley with the upper arm slightly behind you",
+          "Bend your elbows to raise the weight without swinging.",
+          "Lower slowly to the starting position."
+        ]
+      }
+    }
+  },
+  {
+    "slug": "high-cable-curl",
+    "category": "strength",
+    "difficulty": "INTERMEDIATE",
+    "mechanic": "ISOLATION",
+    "force": "PULL",
+    "locations": ["GYM"],
+    "primaryMuscles": ["biceps"],
+    "secondaryMuscles": ["forearms"],
+    "equipment": ["cable"],
+    "media": [],
+    "translations": {
+      "KA": {
+        "name": "ზედა ბლოკზე ბიცეფსის მოხრა",
+        "description": "ზედა ბლოკზე ბიცეფსის მოხრა — იდაყვის მოხრის ვარჯიში ბიცეფსისა და დამხმარე კუნთებისთვის.",
+        "instructions": [
+          "ზედა ბლოკის სახელურები გაშლილი მკლავებით დაიჭირეთ",
+          "მოხარეთ იდაყვები და ასწიეთ წონა სხეულის გაქანების გარეშე.",
+          "ნელა დაუბრუნდით საწყის პოზიციას."
+        ]
+      },
+      "EN": {
+        "name": "High Cable Curl",
+        "description": "High Cable Curl trains elbow flexion and the biceps and assisting muscles.",
+        "instructions": [
+          "Hold high pulley handles with upper arms raised sideways",
+          "Bend your elbows to raise the weight without swinging.",
+          "Lower slowly to the starting position."
+        ]
+      }
+    }
+  },
+  {
+    "slug": "cable-preacher-curl",
+    "category": "strength",
+    "difficulty": "BEGINNER",
+    "mechanic": "ISOLATION",
+    "force": "PULL",
+    "locations": ["GYM"],
+    "primaryMuscles": ["biceps"],
+    "secondaryMuscles": ["forearms"],
+    "equipment": ["cable"],
+    "media": [],
+    "translations": {
+      "KA": {
+        "name": "ბლოკზე მოხრა სკოტის სკამით",
+        "description": "ბლოკზე მოხრა სკოტის სკამით — იდაყვის მოხრის ვარჯიში ბიცეფსისა და დამხმარე კუნთებისთვის.",
+        "instructions": [
+          "სკოტის სკამი ქვედა ბლოკისკენ მიმართეთ",
+          "მოხარეთ იდაყვები და ასწიეთ წონა სხეულის გაქანების გარეშე.",
+          "ნელა დაუბრუნდით საწყის პოზიციას."
+        ]
+      },
+      "EN": {
+        "name": "Cable Preacher Curl",
+        "description": "Cable Preacher Curl trains elbow flexion and the biceps and assisting muscles.",
+        "instructions": [
+          "Position the preacher bench facing a low pulley",
+          "Bend your elbows to raise the weight without swinging.",
+          "Lower slowly to the starting position."
+        ]
+      }
+    }
+  },
+  {
+    "slug": "cable-concentration-curl",
+    "category": "strength",
+    "difficulty": "BEGINNER",
+    "mechanic": "ISOLATION",
+    "force": "PULL",
+    "locations": ["GYM"],
+    "primaryMuscles": ["biceps"],
+    "secondaryMuscles": ["forearms"],
+    "equipment": ["cable"],
+    "media": [],
+    "translations": {
+      "KA": {
+        "name": "ბლოკზე კონცენტრირებული მოხრა",
+        "description": "ბლოკზე კონცენტრირებული მოხრა — იდაყვის მოხრის ვარჯიში ბიცეფსისა და დამხმარე კუნთებისთვის.",
+        "instructions": [
+          "სამუშაო მკლავი ბარძაყის შიდა მხარეს მიაყრდენით",
+          "მოხარეთ იდაყვები და ასწიეთ წონა სხეულის გაქანების გარეშე.",
+          "ნელა დაუბრუნდით საწყის პოზიციას."
+        ]
+      },
+      "EN": {
+        "name": "Cable Concentration Curl",
+        "description": "Cable Concentration Curl trains elbow flexion and the biceps and assisting muscles.",
+        "instructions": [
+          "Brace the working upper arm against the inner thigh",
+          "Bend your elbows to raise the weight without swinging.",
+          "Lower slowly to the starting position."
+        ]
+      }
+    }
+  },
+  {
+    "slug": "machine-bicep-curl",
+    "category": "strength",
+    "difficulty": "BEGINNER",
+    "mechanic": "ISOLATION",
+    "force": "PULL",
+    "locations": ["GYM"],
+    "primaryMuscles": ["biceps"],
+    "secondaryMuscles": ["forearms"],
+    "equipment": ["machine"],
+    "media": [],
+    "translations": {
+      "KA": {
+        "name": "ტრენაჟორზე ბიცეფსის მოხრა",
+        "description": "ტრენაჟორზე ბიცეფსის მოხრა — იდაყვის მოხრის ვარჯიში ბიცეფსისა და დამხმარე კუნთებისთვის.",
+        "instructions": [
+          "დაარეგულირეთ სკამი და იდაყვები ბრუნვის ღერძს გაუსწორეთ",
+          "მოხარეთ იდაყვები და ასწიეთ წონა სხეულის გაქანების გარეშე.",
+          "ნელა დაუბრუნდით საწყის პოზიციას."
+        ]
+      },
+      "EN": {
+        "name": "Machine Bicep Curl",
+        "description": "Machine Bicep Curl trains elbow flexion and the biceps and assisting muscles.",
+        "instructions": [
+          "Adjust the seat and align the elbows with the pivot",
+          "Bend your elbows to raise the weight without swinging.",
+          "Lower slowly to the starting position."
+        ]
+      }
+    }
+  },
+  {
+    "slug": "resistance-band-curl",
+    "category": "strength",
+    "difficulty": "BEGINNER",
+    "mechanic": "ISOLATION",
+    "force": "PULL",
+    "locations": ["GYM", "HOME", "OUTDOORS"],
+    "primaryMuscles": ["biceps"],
+    "secondaryMuscles": ["forearms"],
+    "equipment": ["resistance-band"],
+    "media": [],
+    "translations": {
+      "KA": {
+        "name": "რეზინის ლენტით ბიცეფსის მოხრა",
+        "description": "რეზინის ლენტით ბიცეფსის მოხრა — იდაყვის მოხრის ვარჯიში ბიცეფსისა და დამხმარე კუნთებისთვის.",
+        "instructions": [
+          "დადექით ლენტზე და მისი ბოლოები დაიჭირეთ",
+          "მოხარეთ იდაყვები და ასწიეთ წონა სხეულის გაქანების გარეშე.",
+          "ნელა დაუბრუნდით საწყის პოზიციას."
+        ]
+      },
+      "EN": {
+        "name": "Resistance Band Curl",
+        "description": "Resistance Band Curl trains elbow flexion and the biceps and assisting muscles.",
+        "instructions": [
+          "Stand securely on the band and hold its ends",
+          "Bend your elbows to raise the weight without swinging.",
+          "Lower slowly to the starting position."
+        ]
+      }
+    }
+  },
+  {
+    "slug": "resistance-band-hammer-curl",
+    "category": "strength",
+    "difficulty": "BEGINNER",
+    "mechanic": "ISOLATION",
+    "force": "PULL",
+    "locations": ["GYM", "HOME", "OUTDOORS"],
+    "primaryMuscles": ["biceps"],
+    "secondaryMuscles": ["forearms"],
+    "equipment": ["resistance-band"],
+    "media": [],
+    "translations": {
+      "KA": {
+        "name": "რეზინის ლენტით ჩაქუჩისებრი მოხრა",
+        "description": "რეზინის ლენტით ჩაქუჩისებრი მოხრა — იდაყვის მოხრის ვარჯიში ბიცეფსისა და დამხმარე კუნთებისთვის.",
+        "instructions": [
+          "დადექით ლენტზე და გამოიყენეთ ნეიტრალური მოჭიდება",
+          "მოხარეთ იდაყვები და ასწიეთ წონა სხეულის გაქანების გარეშე.",
+          "ნელა დაუბრუნდით საწყის პოზიციას."
+        ]
+      },
+      "EN": {
+        "name": "Resistance Band Hammer Curl",
+        "description": "Resistance Band Hammer Curl trains elbow flexion and the biceps and assisting muscles.",
+        "instructions": [
+          "Stand on the band and use a neutral grip",
+          "Bend your elbows to raise the weight without swinging.",
+          "Lower slowly to the starting position."
+        ]
+      }
+    }
+  },
+  {
+    "slug": "single-arm-resistance-band-curl",
+    "category": "strength",
+    "difficulty": "BEGINNER",
+    "mechanic": "ISOLATION",
+    "force": "PULL",
+    "locations": ["GYM", "HOME", "OUTDOORS"],
+    "primaryMuscles": ["biceps"],
+    "secondaryMuscles": ["forearms"],
+    "equipment": ["resistance-band"],
+    "media": [],
+    "translations": {
+      "KA": {
+        "name": "რეზინის ლენტით ცალი ხელის მოხრა",
+        "description": "რეზინის ლენტით ცალი ხელის მოხრა — იდაყვის მოხრის ვარჯიში ბიცეფსისა და დამხმარე კუნთებისთვის.",
+        "instructions": [
+          "ლენტი ფეხქვეშ დაამაგრეთ და ერთი ბოლო დაიჭირეთ",
+          "მოხარეთ იდაყვები და ასწიეთ წონა სხეულის გაქანების გარეშე.",
+          "ნელა დაუბრუნდით საწყის პოზიციას."
+        ]
+      },
+      "EN": {
+        "name": "Single Arm Resistance Band Curl",
+        "description": "Single Arm Resistance Band Curl trains elbow flexion and the biceps and assisting muscles.",
+        "instructions": [
+          "Secure the band under one foot and hold one end",
+          "Bend your elbows to raise the weight without swinging.",
+          "Lower slowly to the starting position."
+        ]
+      }
+    }
+  },
+  {
+    "slug": "kettlebell-curl",
+    "category": "strength",
+    "difficulty": "BEGINNER",
+    "mechanic": "ISOLATION",
+    "force": "PULL",
+    "locations": ["GYM", "HOME"],
+    "primaryMuscles": ["biceps"],
+    "secondaryMuscles": ["forearms"],
+    "equipment": ["kettlebell"],
+    "media": [],
+    "translations": {
+      "KA": {
+        "name": "გირით ბიცეფსის მოხრა",
+        "description": "გირით ბიცეფსის მოხრა — იდაყვის მოხრის ვარჯიში ბიცეფსისა და დამხმარე კუნთებისთვის.",
+        "instructions": [
+          "გირის სახელური მყარად დაიჭირეთ ხელისგულებით ზემოთ",
+          "მოხარეთ იდაყვები და ასწიეთ წონა სხეულის გაქანების გარეშე.",
+          "ნელა დაუბრუნდით საწყის პოზიციას."
+        ]
+      },
+      "EN": {
+        "name": "Kettlebell Curl",
+        "description": "Kettlebell Curl trains elbow flexion and the biceps and assisting muscles.",
+        "instructions": [
+          "Hold the kettlebell handle securely with palms up",
+          "Bend your elbows to raise the weight without swinging.",
+          "Lower slowly to the starting position."
+        ]
+      }
+    }
+  },
+  {
+    "slug": "kettlebell-hammer-curl",
+    "category": "strength",
+    "difficulty": "BEGINNER",
+    "mechanic": "ISOLATION",
+    "force": "PULL",
+    "locations": ["GYM", "HOME"],
+    "primaryMuscles": ["biceps"],
+    "secondaryMuscles": ["forearms"],
+    "equipment": ["kettlebell"],
+    "media": [],
+    "translations": {
+      "KA": {
+        "name": "გირით ჩაქუჩისებრი მოხრა",
+        "description": "გირით ჩაქუჩისებრი მოხრა — იდაყვის მოხრის ვარჯიში ბიცეფსისა და დამხმარე კუნთებისთვის.",
+        "instructions": [
+          "სახელური ნეიტრალური მაჯით დაიჭირეთ",
+          "მოხარეთ იდაყვები და ასწიეთ წონა სხეულის გაქანების გარეშე.",
+          "ნელა დაუბრუნდით საწყის პოზიციას."
+        ]
+      },
+      "EN": {
+        "name": "Kettlebell Hammer Curl",
+        "description": "Kettlebell Hammer Curl trains elbow flexion and the biceps and assisting muscles.",
+        "instructions": [
+          "Hold the handle with a neutral wrist",
+          "Bend your elbows to raise the weight without swinging.",
+          "Lower slowly to the starting position."
+        ]
+      }
+    }
+  },
+  {
+    "slug": "zottman-curl",
+    "category": "strength",
+    "difficulty": "INTERMEDIATE",
+    "mechanic": "ISOLATION",
+    "force": "PULL",
+    "locations": ["GYM", "HOME"],
+    "primaryMuscles": ["biceps"],
+    "secondaryMuscles": ["forearms"],
+    "equipment": ["dumbbell"],
+    "media": [],
+    "translations": {
+      "KA": {
+        "name": "ზოტმანის მოხრა",
+        "description": "ზოტმანის მოხრა — იდაყვის მოხრის ვარჯიში ბიცეფსისა და დამხმარე კუნთებისთვის.",
+        "instructions": [
+          "ასწიეთ ხელისგულებით ზემოთ, ზედა წერტილში შემოაბრუნეთ ქვემოთ და ნელა დაუშვით"
+        ]
+      },
+      "EN": {
+        "name": "Zottman Curl",
+        "description": "Zottman Curl trains elbow flexion and the biceps and assisting muscles.",
+        "instructions": [
+          "Curl palms up, rotate palms down at the top, then lower slowly"
+        ]
+      }
+    }
+  },
+  {
+    "slug": "barbell-drag-curl",
+    "category": "strength",
+    "difficulty": "INTERMEDIATE",
+    "mechanic": "ISOLATION",
+    "force": "PULL",
+    "locations": ["GYM", "HOME"],
+    "primaryMuscles": ["biceps"],
+    "secondaryMuscles": ["forearms"],
+    "equipment": ["barbell"],
+    "media": [],
+    "translations": {
+      "KA": {
+        "name": "შტანგით მოხრა სხეულთან ახლოს",
+        "description": "შტანგით მოხრა სხეულთან ახლოს — იდაყვის მოხრის ვარჯიში ბიცეფსისა და დამხმარე კუნთებისთვის.",
+        "instructions": [
+          "იდაყვები უკან გაწიეთ და შტანგა ტანთან ახლოს შეინარჩუნეთ",
+          "მოხარეთ იდაყვები და ასწიეთ წონა სხეულის გაქანების გარეშე.",
+          "ნელა დაუბრუნდით საწყის პოზიციას."
+        ]
+      },
+      "EN": {
+        "name": "Barbell Drag Curl",
+        "description": "Barbell Drag Curl trains elbow flexion and the biceps and assisting muscles.",
+        "instructions": [
+          "Draw elbows backward while keeping the bar close to the torso",
+          "Bend your elbows to raise the weight without swinging.",
+          "Lower slowly to the starting position."
+        ]
+      }
+    }
+  },
+  {
+    "slug": "dumbbell-drag-curl",
+    "category": "strength",
+    "difficulty": "INTERMEDIATE",
+    "mechanic": "ISOLATION",
+    "force": "PULL",
+    "locations": ["GYM", "HOME"],
+    "primaryMuscles": ["biceps"],
+    "secondaryMuscles": ["forearms"],
+    "equipment": ["dumbbell"],
+    "media": [],
+    "translations": {
+      "KA": {
+        "name": "ჰანტელებით მოხრა სხეულთან ახლოს",
+        "description": "ჰანტელებით მოხრა სხეულთან ახლოს — იდაყვის მოხრის ვარჯიში ბიცეფსისა და დამხმარე კუნთებისთვის.",
+        "instructions": [
+          "ჰანტელების აწევისას იდაყვები უკან გაწიეთ",
+          "მოხარეთ იდაყვები და ასწიეთ წონა სხეულის გაქანების გარეშე.",
+          "ნელა დაუბრუნდით საწყის პოზიციას."
+        ]
+      },
+      "EN": {
+        "name": "Dumbbell Drag Curl",
+        "description": "Dumbbell Drag Curl trains elbow flexion and the biceps and assisting muscles.",
+        "instructions": [
+          "Draw elbows backward as the dumbbells rise close to your torso",
+          "Bend your elbows to raise the weight without swinging.",
+          "Lower slowly to the starting position."
+        ]
+      }
+    }
+  },
+  {
+    "slug": "waiter-curl",
+    "category": "strength",
+    "difficulty": "BEGINNER",
+    "mechanic": "ISOLATION",
+    "force": "PULL",
+    "locations": ["GYM", "HOME"],
+    "primaryMuscles": ["biceps"],
+    "secondaryMuscles": ["forearms"],
+    "equipment": ["dumbbell"],
+    "media": [],
+    "translations": {
+      "KA": {
+        "name": "ერთი ჰანტელით ორხელა მოხრა",
+        "description": "ერთი ჰანტელით ორხელა მოხრა — იდაყვის მოხრის ვარჯიში ბიცეფსისა და დამხმარე კუნთებისთვის.",
+        "instructions": [
+          "ფიქსირებული ჰანტელის ერთი ბოლო ორივე ხელისგულით დაიჭირეთ",
+          "მოხარეთ იდაყვები და ასწიეთ წონა სხეულის გაქანების გარეშე.",
+          "ნელა დაუბრუნდით საწყის პოზიციას."
+        ]
+      },
+      "EN": {
+        "name": "Waiter Curl",
+        "description": "Waiter Curl trains elbow flexion and the biceps and assisting muscles.",
+        "instructions": [
+          "Support one end of a fixed dumbbell with both palms",
+          "Bend your elbows to raise the weight without swinging.",
+          "Lower slowly to the starting position."
+        ]
+      }
+    }
+  },
+  {
+    "slug": "isometric-bicep-curl",
+    "category": "strength",
+    "difficulty": "INTERMEDIATE",
+    "mechanic": "ISOLATION",
+    "force": "PULL",
+    "locations": ["GYM", "HOME"],
+    "primaryMuscles": ["biceps"],
+    "secondaryMuscles": ["forearms"],
+    "equipment": ["dumbbell"],
+    "media": [],
+    "translations": {
+      "KA": {
+        "name": "ბიცეფსის იზომეტრიული მოხრა",
+        "description": "ბიცეფსის იზომეტრიული მოხრა — იდაყვის მოხრის ვარჯიში ბიცეფსისა და დამხმარე კუნთებისთვის.",
+        "instructions": ["იდაყვი დაახლოებით 90 გრადუსზე უძრავად გააჩერეთ"]
+      },
+      "EN": {
+        "name": "Isometric Bicep Curl",
+        "description": "Isometric Bicep Curl trains elbow flexion and the biceps and assisting muscles.",
+        "instructions": ["Hold the elbow near 90 degrees without moving"]
+      }
+    }
+  },
+  {
+    "slug": "suspension-bicep-curl",
+    "category": "strength",
+    "difficulty": "INTERMEDIATE",
+    "mechanic": "ISOLATION",
+    "force": "PULL",
+    "locations": ["GYM", "HOME", "OUTDOORS"],
+    "primaryMuscles": ["biceps"],
+    "secondaryMuscles": ["forearms"],
+    "equipment": ["suspension-trainer"],
+    "media": [],
+    "translations": {
+      "KA": {
+        "name": "დაკიდებული ღვედებით ბიცეფსის მოხრა",
+        "description": "დაკიდებული ღვედებით ბიცეფსის მოხრა — იდაყვის მოხრის ვარჯიში ბიცეფსისა და დამხმარე კუნთებისთვის.",
+        "instructions": [
+          "გადაიხარეთ უკან გამართული სხეულით და ხელისგულებით თქვენკენ",
+          "მოხარეთ იდაყვები და ხელები შუბლისკენ მიიტანეთ.",
+          "ნელა გაშალეთ იდაყვები და სხეული გამართულად შეინარჩუნეთ."
+        ]
+      },
+      "EN": {
+        "name": "Suspension Bicep Curl",
+        "description": "Suspension Bicep Curl trains elbow flexion and the biceps and assisting muscles.",
+        "instructions": [
+          "Lean back with straight body and palms facing you",
+          "Bend your elbows to bring your hands toward your forehead.",
+          "Extend your elbows slowly while keeping your body straight."
+        ]
+      }
+    }
+  },
+  {
+    "slug": "bodyweight-bicep-curl",
+    "category": "strength",
+    "difficulty": "INTERMEDIATE",
+    "mechanic": "ISOLATION",
+    "force": "PULL",
+    "locations": ["GYM", "HOME", "OUTDOORS"],
+    "primaryMuscles": ["biceps"],
+    "secondaryMuscles": ["forearms"],
+    "equipment": ["pull-up-bar"],
+    "media": [],
+    "translations": {
+      "KA": {
+        "name": "საკუთარი წონით ბიცეფსის მოხრა",
+        "description": "საკუთარი წონით ბიცეფსის მოხრა — იდაყვის მოხრის ვარჯიში ბიცეფსისა და დამხმარე კუნთებისთვის.",
+        "instructions": [
+          "გამოიყენეთ მყარად დამაგრებული დაბალი ტურნიკი და გადაიხარეთ უკან ქვედა მოჭიდებით",
+          "მოხარეთ იდაყვები და ხელები შუბლისკენ მიიტანეთ.",
+          "ნელა გაშალეთ იდაყვები და სხეული გამართულად შეინარჩუნეთ."
+        ]
+      },
+      "EN": {
+        "name": "Bodyweight Bicep Curl",
+        "description": "Bodyweight Bicep Curl trains elbow flexion and the biceps and assisting muscles.",
+        "instructions": [
+          "Use a secure low bar and lean back with an underhand grip",
+          "Bend your elbows to bring your hands toward your forehead.",
+          "Extend your elbows slowly while keeping your body straight."
+        ]
+      }
+    }
+  },
+  {
+    "slug": "chin-up",
+    "category": "strength",
+    "difficulty": "INTERMEDIATE",
+    "mechanic": "COMPOUND",
+    "force": "PULL",
+    "locations": ["GYM", "HOME", "OUTDOORS"],
+    "primaryMuscles": ["lats"],
+    "secondaryMuscles": ["biceps", "forearms"],
+    "equipment": ["pull-up-bar"],
+    "media": [],
+    "translations": {
+      "KA": {
+        "name": "ტურნიკზე აზიდვა ქვედა მოჭიდებით",
+        "description": "ზურგისა და ბიცეფსის კომპლექსური ვარჯიში.",
+        "instructions": [
+          "ტურნიკს ხელისგულებით თქვენკენ მოეჭიდეთ",
+          "აიზიდეთ სხეული ისე, რომ ნიკაპი ტურნიკს ასცდეს.",
+          "კონტროლირებულად დაეშვით."
+        ]
+      },
+      "EN": {
+        "name": "Chin Up",
+        "description": "A compound pulling exercise involving the back and biceps.",
+        "instructions": [
+          "Grip the overhead bar with palms toward you",
+          "Pull yourself up until your chin clears the bar.",
+          "Lower under control."
+        ]
+      }
+    }
+  },
+  {
+    "slug": "close-grip-chin-up",
+    "category": "strength",
+    "difficulty": "INTERMEDIATE",
+    "mechanic": "COMPOUND",
+    "force": "PULL",
+    "locations": ["GYM", "HOME", "OUTDOORS"],
+    "primaryMuscles": ["lats"],
+    "secondaryMuscles": ["biceps", "forearms"],
+    "equipment": ["pull-up-bar"],
+    "media": [],
+    "translations": {
+      "KA": {
+        "name": "ტურნიკზე აზიდვა ვიწრო ქვედა მოჭიდებით",
+        "description": "ზურგისა და ბიცეფსის კომპლექსური ვარჯიში.",
+        "instructions": [
+          "ტურნიკზე გამოიყენეთ ვიწრო ქვედა მოჭიდება",
+          "აიზიდეთ სხეული ისე, რომ ნიკაპი ტურნიკს ასცდეს.",
+          "კონტროლირებულად დაეშვით."
+        ]
+      },
+      "EN": {
+        "name": "Close Grip Chin Up",
+        "description": "A compound pulling exercise involving the back and biceps.",
+        "instructions": [
+          "Use a narrow underhand grip on an overhead bar",
+          "Pull yourself up until your chin clears the bar.",
+          "Lower under control."
+        ]
+      }
+    }
+  }
+]

@@ -1,8 +1,7 @@
 model ExerciseTranslation {
-  id         String   @id @default(uuid()) @db.Uuid
-  exerciseId String   @db.Uuid
-  language   Language
-
+  id             String   @id @default(uuid()) @db.Uuid
+  exerciseId     String   @db.Uuid
+  language       Language
   name           String
   description    String   @db.Text
   instructions   String[] @default([])

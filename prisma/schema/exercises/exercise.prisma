@@ -1,26 +1,25 @@
 model Exercise {
-  id         String @id @default(uuid()) @db.Uuid
-  slug       String @unique
-  categoryId String @db.Uuid
-
+  id         String             @id @default(uuid()) @db.Uuid
+  slug       String             @unique
+  categoryId String             @db.Uuid
   difficulty ExerciseDifficulty
   mechanic   ExerciseMechanic?
   force      ExerciseForce?
   locations  ExerciseLocation[]
+  isActive   Boolean            @default(true)
 
   source    String?
   sourceId  String?
   sourceUrl String?
 
-  isActive  Boolean  @default(true)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   category     ExerciseCategory      @relation(fields: [categoryId], references: [id])
   translations ExerciseTranslation[]
-  media        ExerciseMedia[]
   muscles      ExerciseMuscle[]
   equipment    ExerciseEquipment[]
+  media        ExerciseMedia[]
 
   @@unique([source, sourceId])
   @@index([categoryId, difficulty])
