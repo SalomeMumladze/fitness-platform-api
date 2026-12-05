@@ -8,6 +8,7 @@ import { PrismaModule } from './prisma/prisma.module';
 import { UsersModule } from './users/users.module';
 import { AuthModule } from './auth/auth.module';
 import { OnboardingModule } from './modules/onboarding/onboarding.module';
+import { ExercisesModule } from './exercises/exercises.module';
 
 @Module({
   imports: [
@@ -20,6 +21,7 @@ import { OnboardingModule } from './modules/onboarding/onboarding.module';
     UsersModule,
     AuthModule,
     OnboardingModule,
+    ExercisesModule
   ],
 
   controllers: [AppController],
