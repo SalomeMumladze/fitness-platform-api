@@ -69,3 +69,42 @@ enum Weekday {
   SATURDAY
   SUNDAY
 }
+
+enum Language {
+  KA
+  EN
+}
+
+enum ExerciseDifficulty {
+  BEGINNER
+  INTERMEDIATE
+  ADVANCED
+}
+
+enum ExerciseMediaType {
+  IMAGE
+  VIDEO
+  GIF
+}
+
+enum ExerciseMuscleRole {
+  PRIMARY
+  SECONDARY
+}
+
+enum ExerciseLocation {
+  HOME
+  GYM
+  OUTDOORS
+}
+
+enum ExerciseMechanic {
+  COMPOUND
+  ISOLATION
+}
+
+enum ExerciseForce {
+  PUSH
+  PULL
+  STATIC
+}

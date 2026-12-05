@@ -1,0 +1,11 @@
+model EquipmentTranslation {
+  id          String   @id @default(uuid()) @db.Uuid
+  equipmentId String   @db.Uuid
+  language    Language
+  name        String
+
+  equipment Equipment @relation(fields: [equipmentId], references: [id], onDelete: Cascade)
+
+  @@unique([equipmentId, language])
+  @@map("equipment_translations")
+}

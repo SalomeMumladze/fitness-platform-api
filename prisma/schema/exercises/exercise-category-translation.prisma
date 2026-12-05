@@ -1,0 +1,13 @@
+model ExerciseCategoryTranslation {
+  id         String   @id @default(uuid()) @db.Uuid
+  categoryId String   @db.Uuid
+  language   Language
+
+  name        String
+  description String? @db.Text
+
+  category ExerciseCategory @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@unique([categoryId, language])
+  @@map("exercise_category_translations")
+}

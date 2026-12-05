@@ -1,0 +1,11 @@
+model MuscleTranslation {
+  id       String   @id @default(uuid()) @db.Uuid
+  muscleId String   @db.Uuid
+  language Language
+  name     String
+
+  muscle Muscle @relation(fields: [muscleId], references: [id], onDelete: Cascade)
+
+  @@unique([muscleId, language])
+  @@map("muscle_translations")
+}

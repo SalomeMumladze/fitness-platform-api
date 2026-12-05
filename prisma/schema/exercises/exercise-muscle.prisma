@@ -1,0 +1,12 @@
+model ExerciseMuscle {
+  exerciseId String             @db.Uuid
+  muscleId   String             @db.Uuid
+  role       ExerciseMuscleRole
+
+  exercise Exercise @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
+  muscle   Muscle   @relation(fields: [muscleId], references: [id], onDelete: Cascade)
+
+  @@id([exerciseId, muscleId])
+  @@index([muscleId, role])
+  @@map("exercise_muscles")
+}

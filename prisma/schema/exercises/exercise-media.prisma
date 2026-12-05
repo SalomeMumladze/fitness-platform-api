@@ -1,0 +1,25 @@
+model ExerciseMedia {
+  id         String @id @default(uuid()) @db.Uuid
+  exerciseId String @db.Uuid
+
+  type         ExerciseMediaType
+  url          String
+  thumbnailUrl String?
+  duration     Int?
+  language     Language?
+
+  sortOrder Int     @default(0)
+  isPrimary Boolean @default(false)
+
+  sourceUrl   String?
+  license     String?
+  attribution String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  exercise Exercise @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
+
+  @@index([exerciseId, sortOrder])
+  @@map("exercise_media")
+}
