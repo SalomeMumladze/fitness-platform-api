@@ -1,22 +1,31 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 
 import { PrismaService } from '../prisma/prisma.service';
-import { Prisma } from '../generated/prisma/client';
+
+import { Language, Prisma } from '../generated/prisma/client';
 
 import {
   GetExercisesQueryDto,
   ExerciseSort,
 } from './dto/get-exercises-query.dto';
 
+import type { ExerciseDetailsDto } from './dto/exercise-details.dto';
+
 import {
   exerciseListSelect,
   mapExerciseListItem,
 } from './mappers/exercise-list.mapper';
 
+import {
+  exerciseDetailsSelect,
+  mapExerciseDetails,
+} from './mappers/exercise-details.mapper';
+
 @Injectable()
 export class ExercisesService {
   constructor(private readonly prisma: PrismaService) {}
 
+  // Return a paginated and filtered exercise list.
   async findAll(query: GetExercisesQueryDto) {
     const {
       language,
@@ -30,10 +39,9 @@ export class ExercisesService {
       limit,
     } = query;
 
-    // Normalize the search term.
     const searchTerm = search?.trim();
 
-    // Build dynamic database filters.
+    // Build database filters from query parameters.
     const where: Prisma.ExerciseWhereInput = {
       isActive: true,
 
@@ -78,7 +86,7 @@ export class ExercisesService {
       ...(difficulty && { difficulty }),
     };
 
-    // Query translations to sort by the localized exercise name.
+    // Fetch localized exercises and their total count.
     const [records, total] = await this.prisma.$transaction([
       this.prisma.exerciseTranslation.findMany({
         where: {
@@ -106,10 +114,9 @@ export class ExercisesService {
       this.prisma.exercise.count({ where }),
     ]);
 
-    // Calculate pagination metadata.
     const totalPages = Math.ceil(total / limit);
 
-    // Return normalized exercise items and pagination metadata.
+    // Return exercise items and pagination metadata.
     return {
       items: records.map(({ exercise }) => mapExerciseListItem(exercise)),
 
@@ -122,5 +129,30 @@ export class ExercisesService {
         hasPreviousPage: page > 1,
       },
     };
+  }
+
+  // Return complete details for a single exercise.
+  async findOne(id: string, language: Language): Promise<ExerciseDetailsDto> {
+    console.log('Exercise ID:', id);
+    console.log('Language:', language);
+
+    const exercise = await this.prisma.exercise.findFirst({
+      where: {
+        id,
+        isActive: true,
+        translations: {
+          some: { language },
+        },
+      },
+      select: exerciseDetailsSelect(language),
+    });
+
+    console.log('Exercise found:', Boolean(exercise));
+
+    if (!exercise) {
+      throw new NotFoundException('Exercise not found.');
+    }
+
+    return mapExerciseDetails(exercise);
   }
 }
