@@ -11,16 +11,17 @@ import {
   Delete,
 } from '@nestjs/common';
 
-import { ConfigService } from '@nestjs/config';
-
 import { ApiTags, ApiOperation, ApiBearerAuth } from '@nestjs/swagger';
 
-import type { Request, Response, CookieOptions } from 'express';
+import type { Request, Response } from 'express';
 
 import { AuthService } from './auth.service';
 
 import { LoginDto } from './dto/login.dto';
 import { RegisterDto } from './dto/register.dto';
+import { ForgotPasswordDto } from './dto/forgot-password.dto';
+import { ResetPasswordDto } from './dto/reset-password.dto';
+import { DeleteAccountDto } from './dto/delete-account.dto';
 
 import { Public } from './decorators/public.decorator';
 import { CurrentUser } from './decorators/current-user.decorator';
@@ -28,14 +29,12 @@ import { CurrentUser } from './decorators/current-user.decorator';
 import { AUTH_CONSTANTS } from './constants/auth.constants';
 
 import type { AuthenticatedUser } from './types/authenticated-user.type';
-import { ForgotPasswordDto } from './dto/forgot-password.dto';
-import { ResetPasswordDto } from './dto/reset-password.dto';
 
+import { AuthCookieService } from './services/auth-cookie.service';
 import { PasswordResetService } from './services/password-reset.service';
-import { SkipOnboarding } from '../modules/onboarding/decorators/skip-onboarding.decorator';
-
-import { DeleteAccountDto } from './dto/delete-account.dto';
 import { DeleteAccountService } from './services/delete-account.service';
+
+import { SkipOnboarding } from '../modules/onboarding/decorators/skip-onboarding.decorator';
 
 @ApiTags('Authentication')
 @SkipOnboarding()
@@ -43,36 +42,10 @@ import { DeleteAccountService } from './services/delete-account.service';
 export class AuthController {
   constructor(
     private readonly authService: AuthService,
-    private readonly config: ConfigService,
+    private readonly authCookieService: AuthCookieService,
     private readonly passwordResetService: PasswordResetService,
     private readonly deleteAccountService: DeleteAccountService,
   ) {}
-
-  private clearRefreshCookie(response: Response): void {
-    response.clearCookie(
-      AUTH_CONSTANTS.REFRESH_COOKIE_NAME,
-      this.getCookieOptions(),
-    );
-  }
-  private getCookieOptions(): CookieOptions {
-    return {
-      httpOnly: true,
-      secure: this.config.get<string>('NODE_ENV') === 'production',
-      sameSite: 'lax',
-      path: AUTH_CONSTANTS.REFRESH_COOKIE_PATH,
-    };
-  }
-
-  private setRefreshCookie(
-    response: Response,
-    token: string,
-    expiresAt: Date,
-  ): void {
-    response.cookie(AUTH_CONSTANTS.REFRESH_COOKIE_NAME, token, {
-      ...this.getCookieOptions(),
-      expires: expiresAt,
-    });
-  }
 
   @Public()
   @Post('register')
@@ -97,7 +70,11 @@ export class AuthController {
       request.ip,
     );
 
-    this.setRefreshCookie(response, result.refreshToken, result.expiresAt);
+    this.authCookieService.setRefreshCookie(
+      response,
+      result.refreshToken,
+      result.expiresAt,
+    );
 
     return {
       message: 'Login successful',
@@ -125,7 +102,11 @@ export class AuthController {
 
     const result = await this.authService.refresh(refreshToken);
 
-    this.setRefreshCookie(response, result.refreshToken, result.expiresAt);
+    this.authCookieService.setRefreshCookie(
+      response,
+      result.refreshToken,
+      result.expiresAt,
+    );
 
     return {
       message: 'Session refreshed successfully',
@@ -153,7 +134,7 @@ export class AuthController {
   ) {
     await this.authService.logout(user.sessionId);
 
-    this.clearRefreshCookie(response);
+    this.authCookieService.clearRefreshCookie(response);
 
     return {
       message: 'Logout successful',
@@ -163,12 +144,11 @@ export class AuthController {
   @Public()
   @Post('forgot-password')
   @HttpCode(HttpStatus.OK)
-  @ApiOperation({
-    summary: 'Request a password reset link',
-  })
+  @ApiOperation({ summary: 'Request a password reset link' })
   forgotPassword(@Body() dto: ForgotPasswordDto) {
     return this.passwordResetService.requestReset(dto.email);
   }
+
   @Public()
   @Post('reset-password')
   @HttpCode(HttpStatus.OK)
@@ -182,7 +162,7 @@ export class AuthController {
       dto.password,
     );
 
-    this.clearRefreshCookie(response);
+    this.authCookieService.clearRefreshCookie(response);
 
     return result;
   }
@@ -201,7 +181,7 @@ export class AuthController {
       dto.password,
     );
 
-    this.clearRefreshCookie(response);
+    this.authCookieService.clearRefreshCookie(response);
 
     return result;
   }

@@ -108,3 +108,9 @@ enum ExerciseForce {
   PULL
   STATIC
 }
+
+enum OAuthProvider {
+  GOOGLE
+  FACEBOOK
+  APPLE
+}

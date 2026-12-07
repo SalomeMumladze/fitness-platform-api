@@ -13,14 +13,19 @@ import { AuthService } from './auth.service';
 
 import { TokenService } from './services/token.service';
 import { SessionService } from './services/session.service';
+import { AuthCookieService } from './services/auth-cookie.service';
 import { PasswordResetService } from './services/password-reset.service';
+import { DeleteAccountService } from './services/delete-account.service';
+
+import { OAuthController } from './oauth/controllers/oauth.controller';
+import { OAuthService } from './oauth/services/oauth.service';
+import { OAuthStateService } from './oauth/services/oauth-state.service';
+import { GoogleProvider } from './oauth/providers/google.providers';
 
 import { JwtStrategy } from './strategies/jwt.strategy';
 import { JwtAuthGuard } from './guards/jwt-auth.guard';
 
 import { OnboardingGuard } from '../modules/onboarding/guards/onboarding.guard';
-
-import { DeleteAccountService } from './services/delete-account.service';
 
 @Module({
   imports: [
@@ -43,16 +48,22 @@ import { DeleteAccountService } from './services/delete-account.service';
     }),
   ],
 
-  controllers: [AuthController],
+  controllers: [AuthController, OAuthController],
 
   providers: [
     AuthService,
     TokenService,
     SessionService,
-    JwtStrategy,
+    AuthCookieService,
     PasswordResetService,
     DeleteAccountService,
-    
+
+    OAuthService,
+    OAuthStateService,
+    GoogleProvider,
+
+    JwtStrategy,
+
     {
       provide: APP_GUARD,
       useClass: JwtAuthGuard,

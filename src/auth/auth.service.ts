@@ -80,24 +80,7 @@ export class AuthService {
       throw new UnauthorizedException('Invalid email or password');
     }
 
-    const session = await this.sessionService.create(
-      user.id,
-      userAgent,
-      ipAddress,
-    );
-
-    const accessToken = await this.tokenService.generateAccessToken({
-      sub: user.id,
-      sid: session.sessionId,
-      role: user.role,
-    });
-
-    return {
-      user: toUserResponse(user),
-      accessToken,
-      refreshToken: session.refreshToken,
-      expiresAt: session.expiresAt,
-    };
+    return this.createAuthenticatedSession(user.id, userAgent, ipAddress);
   }
 
   async refresh(refreshToken: string) {
@@ -135,5 +118,37 @@ export class AuthService {
     }
 
     return toUserResponse(user);
+  }
+
+  // Creates a session for password and OAuth authentication.
+  async createAuthenticatedSession(
+    userId: string,
+    userAgent?: string,
+    ipAddress?: string,
+  ) {
+    const user = await this.usersService.findById(userId);
+
+    if (!user || !user.isActive) {
+      throw new UnauthorizedException('Account is unavailable');
+    }
+
+    const session = await this.sessionService.create(
+      user.id,
+      userAgent,
+      ipAddress,
+    );
+
+    const accessToken = await this.tokenService.generateAccessToken({
+      sub: user.id,
+      sid: session.sessionId,
+      role: user.role,
+    });
+
+    return {
+      user: toUserResponse(user),
+      accessToken,
+      refreshToken: session.refreshToken,
+      expiresAt: session.expiresAt,
+    };
   }
 }

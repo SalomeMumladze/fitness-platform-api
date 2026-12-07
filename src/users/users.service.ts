@@ -43,10 +43,22 @@ export class UsersService {
     });
   }
 
-  findById(id: string): Promise<PublicUser | null> {
+  async findById(id: string) {
     return this.prisma.user.findUnique({
       where: { id },
-      select: publicUserSelect,
+      select: {
+        id: true,
+        email: true,
+        firstName: true,
+        lastName: true,
+        avatarUrl: true,
+        role: true,
+        isActive: true,
+        emailVerifiedAt: true,
+        onboardingCompletedAt: true,
+        createdAt: true,
+        updatedAt: true,
+      },
     });
   }
 }

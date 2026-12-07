@@ -41,8 +41,11 @@ export class PasswordResetService {
       },
     });
 
+    // Prevent password reset for unknown or inactive accounts.
     if (!user || !user.isActive || !user.passwordHash) {
-      return response;
+      return {
+        message: 'If an account exists, a password reset link will be sent.',
+      };
     }
 
     const token = randomBytes(
