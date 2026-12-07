@@ -1,12 +1,12 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 
+import { Language } from '../generated/prisma/client';
+
 import { PrismaService } from '../prisma/prisma.service';
 
-import { Language, Prisma } from '../generated/prisma/client';
-
 import {
-  GetExercisesQueryDto,
   ExerciseSort,
+  GetExercisesQueryDto,
 } from './dto/get-exercises-query.dto';
 
 import type { ExerciseDetailsDto } from './dto/exercise-details.dto';
@@ -21,72 +21,20 @@ import {
   mapExerciseDetails,
 } from './mappers/exercise-details.mapper';
 
+import { buildExerciseFilters } from './utils/build-exercise-filters';
+
 @Injectable()
 export class ExercisesService {
   constructor(private readonly prisma: PrismaService) {}
 
-  // Return a paginated and filtered exercise list.
+  // Return filtered and paginated exercises.
   async findAll(query: GetExercisesQueryDto) {
-    const {
-      language,
-      search,
-      category,
-      muscle,
-      equipment,
-      difficulty,
-      sort,
-      page,
-      limit,
-    } = query;
+    const { language, sort, page, limit } = query;
 
-    const searchTerm = search?.trim();
+    const where = buildExerciseFilters(query);
 
-    // Build database filters from query parameters.
-    const where: Prisma.ExerciseWhereInput = {
-      isActive: true,
+    const skip = (page - 1) * limit;
 
-      translations: {
-        some: {
-          language,
-          ...(searchTerm && {
-            name: {
-              contains: searchTerm,
-              mode: 'insensitive',
-            },
-          }),
-        },
-      },
-
-      ...(category &&
-        category !== 'ALL' && {
-          category: { slug: category },
-        }),
-
-      ...(muscle &&
-        muscle !== 'ALL' && {
-          muscles: {
-            some: {
-              muscle: { slug: muscle },
-            },
-          },
-        }),
-
-      ...(equipment &&
-        equipment !== 'ALL' && {
-          equipment:
-            equipment === 'BODYWEIGHT'
-              ? { none: {} }
-              : {
-                  some: {
-                    equipment: { slug: equipment },
-                  },
-                },
-        }),
-
-      ...(difficulty && { difficulty }),
-    };
-
-    // Fetch localized exercises and their total count.
     const [records, total] = await this.prisma.$transaction([
       this.prisma.exerciseTranslation.findMany({
         where: {
@@ -104,19 +52,22 @@ export class ExercisesService {
           {
             name: sort === ExerciseSort.NAME_DESC ? 'desc' : 'asc',
           },
-          { exerciseId: 'asc' },
+          {
+            exerciseId: 'asc',
+          },
         ],
 
-        skip: (page - 1) * limit,
+        skip,
         take: limit,
       }),
 
-      this.prisma.exercise.count({ where }),
+      this.prisma.exercise.count({
+        where,
+      }),
     ]);
 
     const totalPages = Math.ceil(total / limit);
 
-    // Return exercise items and pagination metadata.
     return {
       items: records.map(({ exercise }) => mapExerciseListItem(exercise)),
 
@@ -131,23 +82,21 @@ export class ExercisesService {
     };
   }
 
-  // Return complete details for a single exercise.
+  // Return localized exercise details.
   async findOne(id: string, language: Language): Promise<ExerciseDetailsDto> {
-    console.log('Exercise ID:', id);
-    console.log('Language:', language);
-
     const exercise = await this.prisma.exercise.findFirst({
       where: {
         id,
         isActive: true,
         translations: {
-          some: { language },
+          some: {
+            language,
+          },
         },
       },
+
       select: exerciseDetailsSelect(language),
     });
-
-    console.log('Exercise found:', Boolean(exercise));
 
     if (!exercise) {
       throw new NotFoundException('Exercise not found.');

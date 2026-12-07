@@ -1,5 +1,8 @@
-import { Type } from 'class-transformer';
+import { Transform, Type } from 'class-transformer';
+
 import {
+  ArrayMaxSize,
+  IsArray,
   IsEnum,
   IsInt,
   IsOptional,
@@ -9,7 +12,16 @@ import {
   Min,
 } from 'class-validator';
 
-import { Language, ExerciseDifficulty } from '../../generated/prisma/client';
+import {
+  Language,
+  ExerciseDifficulty,
+  ExerciseMuscleRole,
+  ExerciseLocation,
+  ExerciseMechanic,
+  ExerciseForce,
+} from '../../generated/prisma/client';
+
+import { parseCsvQuery } from '../../common/utils/parse-csv-query';
 
 export enum ExerciseSort {
   NAME_ASC = 'NAME_ASC',
@@ -17,47 +29,66 @@ export enum ExerciseSort {
 }
 
 export class GetExercisesQueryDto {
-  // Response language.
   @IsEnum(Language)
   language: Language = Language.KA;
 
-  // Search exercises by name.
   @IsOptional()
   @IsString()
   @MaxLength(100)
   search?: string;
 
-  // Filter by category slug.
   @IsOptional()
   @IsString()
+  @MaxLength(100)
   category?: string;
 
-  // Filter by muscle slug.
   @IsOptional()
-  @IsString()
-  muscle?: string;
+  @Transform(({ value }) => parseCsvQuery(value))
+  @IsArray()
+  @ArrayMaxSize(30)
+  @IsString({ each: true })
+  @MaxLength(100, { each: true })
+  muscle?: string[];
 
-  // Filter by equipment slug.
   @IsOptional()
-  @IsString()
-  equipment?: string;
+  @Transform(({ value }) => parseCsvQuery(value))
+  @IsArray()
+  @ArrayMaxSize(30)
+  @IsString({ each: true })
+  @MaxLength(100, { each: true })
+  equipment?: string[];
 
-  // Filter by difficulty level.
   @IsOptional()
   @IsEnum(ExerciseDifficulty)
   difficulty?: ExerciseDifficulty;
 
-  // Control alphabetical ordering.
+  @IsOptional()
+  @IsEnum(ExerciseMuscleRole)
+  muscleRole?: ExerciseMuscleRole;
+
+  @IsOptional()
+  @Transform(({ value }) => parseCsvQuery(value))
+  @IsArray()
+  @ArrayMaxSize(3)
+  @IsEnum(ExerciseLocation, { each: true })
+  location?: ExerciseLocation[];
+
+  @IsOptional()
+  @IsEnum(ExerciseMechanic)
+  mechanic?: ExerciseMechanic;
+
+  @IsOptional()
+  @IsEnum(ExerciseForce)
+  force?: ExerciseForce;
+
   @IsEnum(ExerciseSort)
   sort: ExerciseSort = ExerciseSort.NAME_ASC;
 
-  // Current page number.
   @Type(() => Number)
   @IsInt()
   @Min(1)
   page = 1;
 
-  // Maximum number of items per page.
   @Type(() => Number)
   @IsInt()
   @Min(1)
