@@ -1,0 +1,11 @@
+model FoodServingTranslation {
+  id        String   @id @default(uuid()) @db.Uuid
+  servingId String   @db.Uuid
+  language  Language
+  name      String
+
+  serving FoodServing @relation(fields: [servingId], references: [id], onDelete: Cascade)
+
+  @@unique([servingId, language])
+  @@map("food_serving_translations")
+}

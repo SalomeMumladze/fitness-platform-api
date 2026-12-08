@@ -1,0 +1,34 @@
+enum FoodPreparation {
+  RAW
+  BOILED
+  STEAMED
+  GRILLED
+  BAKED
+  FRIED
+  DRIED
+  PROCESSED
+  OTHER
+}
+
+enum NutrientGroup {
+  ENERGY
+  MACRONUTRIENT
+  VITAMIN
+  MINERAL
+  OTHER
+}
+
+enum NutrientUnit {
+  KCAL
+  KJ
+  G
+  MG
+  MCG
+}
+
+enum FoodSource {
+  USDA
+  OPEN_FOOD_FACTS
+  CUSTOM
+  VERIFIED_RECIPE
+}

@@ -1,0 +1,13 @@
+model FoodCategoryTranslation {
+  id          String   @id @default(uuid()) @db.Uuid
+  categoryId  String   @db.Uuid
+  language    Language
+  name        String
+  description String?
+
+  category FoodCategory @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@unique([categoryId, language])
+  @@index([language, name])
+  @@map("food_category_translations")
+}

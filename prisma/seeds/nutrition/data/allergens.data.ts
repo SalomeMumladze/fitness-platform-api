@@ -1,0 +1,20 @@
+export const ALLERGENS = [
+  {
+    code: 'gluten',
+    en: 'Cereals containing gluten',
+    ka: 'გლუტენის შემცველი მარცვლეული',
+  },
+  { code: 'milk', en: 'Milk', ka: 'რძე' },
+  { code: 'eggs', en: 'Eggs', ka: 'კვერცხი' },
+  { code: 'fish', en: 'Fish', ka: 'თევზი' },
+  { code: 'crustaceans', en: 'Crustaceans', ka: 'კიბოსნაირები' },
+  { code: 'molluscs', en: 'Molluscs', ka: 'მოლუსკები' },
+  { code: 'peanuts', en: 'Peanuts', ka: 'არაქისი' },
+  { code: 'tree-nuts', en: 'Tree nuts', ka: 'თხილეული' },
+  { code: 'soy', en: 'Soybeans', ka: 'სოია' },
+  { code: 'sesame', en: 'Sesame', ka: 'სეზამი' },
+  { code: 'celery', en: 'Celery', ka: 'ნიახური' },
+  { code: 'mustard', en: 'Mustard', ka: 'მდოგვი' },
+  { code: 'sulphites', en: 'Sulphites', ka: 'სულფიტები' },
+  { code: 'lupin', en: 'Lupin', ka: 'ხანჭკოლა' },
+] as const;

@@ -1,0 +1,13 @@
+model FoodServing {
+  id        String  @id @default(uuid()) @db.Uuid
+  foodId    String  @db.Uuid
+  code      String
+  grams     Float
+  isDefault Boolean @default(false)
+
+  food         Food                     @relation(fields: [foodId], references: [id], onDelete: Cascade)
+  translations FoodServingTranslation[]
+
+  @@unique([foodId, code])
+  @@map("food_servings")
+}

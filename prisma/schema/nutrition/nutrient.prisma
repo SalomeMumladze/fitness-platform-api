@@ -1,0 +1,14 @@
+model Nutrient {
+  id   String @id @default(uuid()) @db.Uuid
+  code String @unique
+
+  group     NutrientGroup
+  unit      NutrientUnit
+  sortOrder Int           @default(0)
+
+  translations NutrientTranslation[]
+  foods        FoodNutrient[]
+
+  @@index([group])
+  @@map("nutrients")
+}

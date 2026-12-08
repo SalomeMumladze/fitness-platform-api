@@ -1,0 +1,15 @@
+model FoodNutrient {
+  id         String @id @default(uuid()) @db.Uuid
+  foodId     String @db.Uuid
+  nutrientId String @db.Uuid
+
+  // Nutrient amount per 100 grams.
+  amount Float
+
+  food     Food     @relation(fields: [foodId], references: [id], onDelete: Cascade)
+  nutrient Nutrient @relation(fields: [nutrientId], references: [id], onDelete: Cascade)
+
+  @@unique([foodId, nutrientId])
+  @@index([nutrientId])
+  @@map("food_nutrients")
+}

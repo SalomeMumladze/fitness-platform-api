@@ -10,6 +10,7 @@ import { AuthModule } from './auth/auth.module';
 import { OnboardingModule } from './modules/onboarding/onboarding.module';
 import { ExercisesModule } from './exercises/exercises.module';
 import { ProfileModule } from './modules/profile/profile.module';
+import { FoodsModule } from './modules/foods/foods.module';
 
 @Module({
   imports: [
@@ -25,6 +26,7 @@ import { ProfileModule } from './modules/profile/profile.module';
     OnboardingModule,
     ExercisesModule,
     ProfileModule,
+    FoodsModule,
   ],
 
   controllers: [AppController],

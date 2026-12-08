@@ -1,0 +1,43 @@
+model Food {
+  id         String @id @default(uuid()) @db.Uuid
+  categoryId String @db.Uuid
+  slug       String @unique
+
+  imageUrl String?
+  brand    String?
+  barcode  String?
+
+  preparation FoodPreparation @default(RAW)
+
+  // Nutritional values per 100 grams.
+  calories      Float?
+  protein       Float?
+  carbohydrates Float?
+  fat           Float?
+  fiber         Float?
+  sugar         Float?
+
+  source     FoodSource
+  externalId String?
+  sourceUrl  String?
+
+  isVerified Boolean @default(false)
+  isActive   Boolean @default(true)
+
+  category     FoodCategory      @relation(fields: [categoryId], references: [id])
+  translations FoodTranslation[]
+  nutrients    FoodNutrient[]
+  servings     FoodServing[]
+  allergens    FoodAllergen[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([source, externalId])
+  @@index([categoryId])
+  @@index([barcode])
+  @@index([calories])
+  @@index([protein])
+  @@index([isActive, categoryId])
+  @@map("foods")
+}

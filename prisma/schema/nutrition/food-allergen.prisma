@@ -1,0 +1,20 @@
+enum AllergenPresence {
+  CONTAINS
+  MAY_CONTAIN
+  FREE_FROM
+  UNKNOWN
+}
+
+model FoodAllergen {
+  id         String           @id @default(uuid()) @db.Uuid
+  foodId     String           @db.Uuid
+  allergenId String           @db.Uuid
+  presence   AllergenPresence @default(UNKNOWN)
+
+  food     Food     @relation(fields: [foodId], references: [id], onDelete: Cascade)
+  allergen Allergen @relation(fields: [allergenId], references: [id], onDelete: Cascade)
+
+  @@unique([foodId, allergenId])
+  @@index([allergenId])
+  @@map("food_allergens")
+}

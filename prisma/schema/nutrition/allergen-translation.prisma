@@ -1,0 +1,11 @@
+model AllergenTranslation {
+  id         String   @id @default(uuid()) @db.Uuid
+  allergenId String   @db.Uuid
+  language   Language
+  name       String
+
+  allergen Allergen @relation(fields: [allergenId], references: [id], onDelete: Cascade)
+
+  @@unique([allergenId, language])
+  @@map("allergen_translations")
+}

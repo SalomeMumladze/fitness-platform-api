@@ -6,7 +6,8 @@ import { PrismaClient } from '../../src/generated/prisma/client';
 import { seedCategories } from './categories.seed';
 import { seedMuscles } from './muscles.seed';
 import { seedEquipment } from './equipment.seed';
-import { seedExercises } from "./exercises/exercises.seed";
+import { seedExercises } from './exercises/exercises.seed';
+import { seedNutrition } from './nutrition';
 
 const connectionString = process.env.DATABASE_URL;
 
@@ -24,6 +25,7 @@ async function main() {
   await seedMuscles(prisma);
   await seedEquipment(prisma);
   await seedExercises(prisma);
+  await seedNutrition(prisma);
 
   console.log('Database seeding completed.');
 }

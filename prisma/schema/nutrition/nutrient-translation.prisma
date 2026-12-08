@@ -1,0 +1,12 @@
+model NutrientTranslation {
+  id          String   @id @default(uuid()) @db.Uuid
+  nutrientId  String   @db.Uuid
+  language    Language
+  name        String
+  description String?
+
+  nutrient Nutrient @relation(fields: [nutrientId], references: [id], onDelete: Cascade)
+
+  @@unique([nutrientId, language])
+  @@map("nutrient_translations")
+}
