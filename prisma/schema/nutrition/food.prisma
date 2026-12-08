@@ -30,6 +30,8 @@ model Food {
   servings     FoodServing[]
   allergens    FoodAllergen[]
 
+  favorites FavoriteFood[]
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 

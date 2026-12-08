@@ -18,5 +18,7 @@ model User {
   oauthAccounts       OAuthAccount[]
   onboardingDraft     OnboardingDraft?
 
+  favoriteFoods FavoriteFood[]
+
   @@map("users")
 }

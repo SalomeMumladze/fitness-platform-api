@@ -1,10 +1,4 @@
-import {
-  Controller,
-  Get,
-  Param,
-  ParseUUIDPipe,
-  Query,
-} from '@nestjs/common';
+import { Controller, Get, Param, ParseUUIDPipe, Query } from '@nestjs/common';
 
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 
@@ -12,6 +6,8 @@ import { FoodsService } from './foods.service';
 
 import { GetFoodsQueryDto } from './dto/get-foods-query.dto';
 import { GetFoodQueryDto } from './dto/get-food-query.dto';
+
+import { CurrentUser } from '../../auth/decorators/current-user.decorator';
 
 @ApiTags('Foods')
 @ApiBearerAuth()
@@ -21,8 +17,8 @@ export class FoodsController {
 
   // Return a paginated and filtered food list.
   @Get()
-  findAll(@Query() query: GetFoodsQueryDto) {
-    return this.foodsService.findAll(query);
+  findAll(@Query() query: GetFoodsQueryDto, @CurrentUser('id') userId: string) {
+    return this.foodsService.findAll(query, userId);
   }
 
   // Return complete food details by UUID.

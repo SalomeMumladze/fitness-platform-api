@@ -5,6 +5,7 @@ import { FoodSort, GetFoodsQueryDto } from '../dto/get-foods-query.dto';
 // Build database filters from validated query parameters.
 export const buildFoodFilters = (
   query: GetFoodsQueryDto,
+  userId: string,
 ): Prisma.FoodWhereInput => {
   const {
     language,
@@ -15,6 +16,7 @@ export const buildFoodFilters = (
     minProtein,
     maxCarbohydrates,
     maxFat,
+    favoritesOnly,
   } = query;
 
   const searchTerm = search?.trim();
@@ -107,6 +109,16 @@ export const buildFoodFilters = (
   if (maxFat !== undefined) {
     filters.push({
       fat: { lte: maxFat },
+    });
+  }
+
+  // Filter foods by the current user's favorites.
+  // Apply favorites filter only when explicitly enabled.
+  if (favoritesOnly === true) {
+    filters.push({
+      favorites: {
+        some: { userId },
+      },
     });
   }
 

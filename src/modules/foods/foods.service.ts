@@ -22,10 +22,10 @@ export class FoodsService {
   constructor(private readonly prisma: PrismaService) {}
 
   // Return filtered and paginated foods.
-  async findAll(query: GetFoodsQueryDto) {
+  async findAll(query: GetFoodsQueryDto, userId: string) {
     const { language, page, limit } = query;
 
-    const where = buildFoodFilters(query);
+    const where = buildFoodFilters(query, userId);
     const orderBy = buildFoodOrderBy(query);
 
     const skip = (page - 1) * limit;
@@ -33,15 +33,13 @@ export class FoodsService {
     const [records, total] = await this.prisma.$transaction([
       this.prisma.food.findMany({
         where,
-        select: foodListSelect(language),
         orderBy,
         skip,
         take: limit,
+        select: foodListSelect(language),
       }),
 
-      this.prisma.food.count({
-        where,
-      }),
+      this.prisma.food.count({ where }),
     ]);
 
     const totalPages = Math.ceil(total / limit);
@@ -72,9 +70,7 @@ export class FoodsService {
         },
 
         translations: {
-          some: {
-            language,
-          },
+          some: { language },
         },
       },
 

@@ -10,7 +10,8 @@ import {
   MaxLength,
   Min,
 } from 'class-validator';
-
+import { Transform } from 'class-transformer';
+import { IsBoolean } from 'class-validator';
 import { Language, FoodPreparation } from '../../../generated/prisma/client';
 
 export enum FoodSort {
@@ -67,6 +68,13 @@ export class GetFoodsQueryDto {
   @IsNumber()
   @Min(0)
   maxFat?: number;
+
+  @IsOptional()
+  @Transform(({ value }) =>
+    value === 'true' ? true : value === 'false' ? false : value,
+  )
+  @IsBoolean()
+  favoritesOnly: boolean = false;
 
   @IsEnum(FoodSort)
   sortBy: FoodSort = FoodSort.CREATED_AT;
