@@ -9,10 +9,12 @@ import cookieParser from 'cookie-parser';
 
 import { AppModule } from './app.module';
 
+import { NestExpressApplication } from '@nestjs/platform-express';
+import { join } from 'node:path';
+
 async function bootstrap(): Promise<void> {
-  const app = await NestFactory.create(AppModule, {
-    logger: ['error', 'warn', 'log', 'debug', 'verbose'],
-  });
+  const app = await NestFactory.create<NestExpressApplication>(AppModule);
+
   const config = app.get(ConfigService);
 
   const port = Number(config.get('PORT', 3000));
@@ -38,6 +40,13 @@ async function bootstrap(): Promise<void> {
   );
 
   app.enableShutdownHooks();
+
+  app.useStaticAssets(join(process.cwd(), 'uploads', 'avatars'), {
+    prefix: '/uploads/avatars/',
+    setHeaders: (res) => {
+      res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin');
+    },
+  });
 
   if (!isProduction) {
     const swaggerConfig = new DocumentBuilder()

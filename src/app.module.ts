@@ -9,19 +9,22 @@ import { UsersModule } from './users/users.module';
 import { AuthModule } from './auth/auth.module';
 import { OnboardingModule } from './modules/onboarding/onboarding.module';
 import { ExercisesModule } from './exercises/exercises.module';
+import { ProfileModule } from './modules/profile/profile.module';
 
 @Module({
   imports: [
     ConfigModule.forRoot({
       isGlobal: true,
       cache: true,
+      envFilePath: '.env',
     }),
 
     PrismaModule,
     UsersModule,
     AuthModule,
     OnboardingModule,
-    ExercisesModule
+    ExercisesModule,
+    ProfileModule,
   ],
 
   controllers: [AppController],
