@@ -1,0 +1,19 @@
+model PendingOAuthRegistration {
+  id                String        @id @default(uuid()) @db.Uuid
+  provider          OAuthProvider
+  providerAccountId String
+  email             String
+  firstName         String?
+  lastName          String?
+  avatarUrl         String?
+  tokenHash         String        @unique
+  expiresAt         DateTime
+  usedAt            DateTime?
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+
+  @@unique([provider, providerAccountId])
+  @@index([expiresAt])
+  @@index([email])
+  @@map("pending_oauth_registrations")
+}

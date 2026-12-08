@@ -7,6 +7,12 @@ export const OAUTH_CONSTANTS = {
     SCOPES: ['openid', 'email', 'profile'],
   },
 
+  FACEBOOK: {
+    SCOPES: ['email', 'public_profile'],
+    AUTH_URL: 'https://www.facebook.com',
+    GRAPH_URL: 'https://graph.facebook.com',
+  },
+
   ERRORS: {
     INVALID_STATE: 'Invalid or expired authentication state.',
     INVALID_PROFILE: 'Unable to verify your social account.',
@@ -15,5 +21,13 @@ export const OAUTH_CONSTANTS = {
     ACCOUNT_INACTIVE: 'Your account is inactive.',
     ACCOUNT_EXISTS: 'Please sign in to link your social account.',
     AUTHENTICATION_FAILED: 'Social authentication failed.',
+    INVALID_VERIFICATION_TOKEN: 'Invalid or expired email verification token.',
+    VERIFICATION_EMAIL_FAILED: 'Unable to send verification email.',
+  },
+
+  EMAIL_VERIFICATION: {
+    TOKEN_BYTES: 32,
+    TOKEN_TTL: 15 * 60 * 1000,
+    RESEND_COOLDOWN: 60 * 1000,
   },
 } as const;

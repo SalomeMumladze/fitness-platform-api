@@ -21,12 +21,25 @@ export class MailService {
     });
   }
 
-  async sendPasswordReset(email: string, resetUrl: string): Promise<void> {
+  // Sends a plain-text transactional email.
+  private async send(
+    email: string,
+    subject: string,
+    text: string,
+  ): Promise<void> {
     await this.transporter.sendMail({
       from: this.config.getOrThrow<string>('MAIL_FROM'),
       to: email,
-      subject: 'Reset your FitTrack Pro password',
-      text: [
+      subject,
+      text,
+    });
+  }
+
+  async sendPasswordReset(email: string, resetUrl: string): Promise<void> {
+    await this.send(
+      email,
+      'Reset your FitTrack Pro password',
+      [
         'We received a password reset request.',
         '',
         `Reset your password: ${resetUrl}`,
@@ -34,6 +47,26 @@ export class MailService {
         'This link expires in 15 minutes.',
         'If you did not request this, ignore this email.',
       ].join('\n'),
-    });
+    );
+  }
+
+  async sendOAuthVerification(
+    email: string,
+    verificationUrl: string,
+  ): Promise<void> {
+    await this.send(
+      email,
+      'Verify your FitTrack Pro email address',
+      [
+        'Welcome to FitTrack Pro!',
+        '',
+        'Please verify your email to complete your registration.',
+        '',
+        `Verify your email: ${verificationUrl}`,
+        '',
+        'This link expires in 15 minutes.',
+        'If you did not request this, ignore this email.',
+      ].join('\n'),
+    );
   }
 }

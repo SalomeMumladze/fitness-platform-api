@@ -20,12 +20,15 @@ import { DeleteAccountService } from './services/delete-account.service';
 import { OAuthController } from './oauth/controllers/oauth.controller';
 import { OAuthService } from './oauth/services/oauth.service';
 import { OAuthStateService } from './oauth/services/oauth-state.service';
+
 import { GoogleProvider } from './oauth/providers/google.providers';
+import { FacebookProvider } from './oauth/providers/facebook.provider';
 
 import { JwtStrategy } from './strategies/jwt.strategy';
 import { JwtAuthGuard } from './guards/jwt-auth.guard';
 
 import { OnboardingGuard } from '../modules/onboarding/guards/onboarding.guard';
+import { OAuthVerificationService } from './oauth/services/oauth-verification.service';
 
 @Module({
   imports: [
@@ -61,6 +64,8 @@ import { OnboardingGuard } from '../modules/onboarding/guards/onboarding.guard';
     OAuthService,
     OAuthStateService,
     GoogleProvider,
+    FacebookProvider,
+    OAuthVerificationService,
 
     JwtStrategy,
 
