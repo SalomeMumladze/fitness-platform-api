@@ -31,11 +31,14 @@ model Food {
   allergens    FoodAllergen[]
 
   favorites FavoriteFood[]
+  ownerId   String?        @db.Uuid
+  owner     User?          @relation("CustomFoods", fields: [ownerId], references: [id], onDelete: Cascade)
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   @@unique([source, externalId])
+  @@index([ownerId, isActive])
   @@index([categoryId])
   @@index([barcode])
   @@index([calories])

@@ -19,6 +19,7 @@ model User {
   onboardingDraft     OnboardingDraft?
 
   favoriteFoods FavoriteFood[]
+  customFoods   Food[]         @relation("CustomFoods")
 
   @@map("users")
 }

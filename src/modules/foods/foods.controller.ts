@@ -23,10 +23,12 @@ export class FoodsController {
 
   // Return complete food details by UUID.
   @Get('details/:id')
+  @Get('details/:id')
   findOne(
     @Param('id', ParseUUIDPipe) id: string,
     @Query() query: GetFoodQueryDto,
+    @CurrentUser('id') userId: string,
   ) {
-    return this.foodsService.findOne(id, query.language);
+    return this.foodsService.findOne(id, query.language, userId);
   }
 }

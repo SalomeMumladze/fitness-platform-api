@@ -93,4 +93,11 @@ export class GetFoodsQueryDto {
   @Min(1)
   @Max(100)
   limit = 30;
+
+  @IsOptional()
+  @Transform(({ value }) =>
+    value === 'true' ? true : value === 'false' ? false : value,
+  )
+  @IsBoolean()
+  customOnly = false;
 }

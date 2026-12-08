@@ -6,12 +6,17 @@ import { Language } from '../../../generated/prisma/client';
 
 import type { FoodCategoryDto } from '../dto/food-list-item.dto';
 
+import { buildFoodAccess } from '../custom/utils/build-food-access';
+
 @Injectable()
 export class CategoriesService {
   constructor(private readonly prisma: PrismaService) {}
 
-  // Return active and localized food categories.
-  async findAll(language: Language): Promise<FoodCategoryDto[]> {
+  // Return active and localized categories with accessible food counts.
+  async findAll(
+    language: Language,
+    userId: string,
+  ): Promise<FoodCategoryDto[]> {
     const categories = await this.prisma.foodCategory.findMany({
       where: {
         isActive: true,
@@ -39,6 +44,8 @@ export class CategoriesService {
             foods: {
               where: {
                 isActive: true,
+
+                ...buildFoodAccess(userId),
 
                 translations: {
                   some: { language },

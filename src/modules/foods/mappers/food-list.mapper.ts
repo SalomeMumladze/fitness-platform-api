@@ -18,6 +18,7 @@ export const foodListSelect = (language: Language) =>
     fat: true,
     fiber: true,
     sugar: true,
+    ownerId: true,
 
     translations: {
       where: { language },
@@ -74,6 +75,8 @@ export const mapFoodListItem = (food: FoodListRecord): FoodListItemDto => {
     sugar: food.sugar,
 
     servingGrams: 100,
+
+    isCustom: food.ownerId !== null,
 
     category: {
       id: food.category.id,

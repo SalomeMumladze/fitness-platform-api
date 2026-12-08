@@ -16,6 +16,7 @@ import {
 } from './mappers/food-details.mapper';
 
 import { buildFoodFilters, buildFoodOrderBy } from './utils/build-food-filters';
+import { buildFoodAccess } from './custom/utils/build-food-access';
 
 @Injectable()
 export class FoodsService {
@@ -59,11 +60,17 @@ export class FoodsService {
   }
 
   // Return localized food details by UUID.
-  async findOne(id: string, language: Language): Promise<FoodDetailsDto> {
+  async findOne(
+    id: string,
+    language: Language,
+    userId: string,
+  ): Promise<FoodDetailsDto> {
     const food = await this.prisma.food.findFirst({
       where: {
         id,
         isActive: true,
+
+        ...buildFoodAccess(userId),
 
         category: {
           isActive: true,

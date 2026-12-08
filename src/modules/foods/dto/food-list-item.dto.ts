@@ -29,4 +29,5 @@ export interface FoodListItemDto extends FoodNutritionDto {
   servingGrams: number;
   isVerified: boolean;
   category: FoodCategoryDto;
+  isCustom: boolean;
 }

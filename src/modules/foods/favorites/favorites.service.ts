@@ -1,6 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 
 import { PrismaService } from '../../../prisma/prisma.service';
+import { buildFoodAccess } from '../custom/utils/build-food-access';
 
 @Injectable()
 export class FavoritesService {
@@ -13,6 +14,7 @@ export class FavoritesService {
         userId,
         food: {
           isActive: true,
+          ...buildFoodAccess(userId),
           category: { isActive: true },
         },
       },
@@ -29,6 +31,7 @@ export class FavoritesService {
       where: {
         id: foodId,
         isActive: true,
+        ...buildFoodAccess(userId),
         category: { isActive: true },
       },
       select: { id: true },

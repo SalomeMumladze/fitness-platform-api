@@ -2,6 +2,8 @@ import { Prisma } from '../../../generated/prisma/client';
 
 import { FoodSort, GetFoodsQueryDto } from '../dto/get-foods-query.dto';
 
+import { buildFoodAccess } from '../custom/utils/build-food-access';
+
 // Build database filters from validated query parameters.
 export const buildFoodFilters = (
   query: GetFoodsQueryDto,
@@ -17,11 +19,14 @@ export const buildFoodFilters = (
     maxCarbohydrates,
     maxFat,
     favoritesOnly,
+    customOnly,
   } = query;
 
   const searchTerm = search?.trim();
 
   const filters: Prisma.FoodWhereInput[] = [
+    buildFoodAccess(userId),
+
     {
       isActive: true,
 
@@ -113,12 +118,18 @@ export const buildFoodFilters = (
   }
 
   // Filter foods by the current user's favorites.
-  // Apply favorites filter only when explicitly enabled.
   if (favoritesOnly === true) {
     filters.push({
       favorites: {
         some: { userId },
       },
+    });
+  }
+
+  // Filter foods created by the current user.
+  if (customOnly === true) {
+    filters.push({
+      ownerId: userId,
     });
   }
 
@@ -134,7 +145,10 @@ export const buildFoodOrderBy = (
   const { sortBy, sortOrder } = query;
 
   if (sortBy === FoodSort.CREATED_AT) {
-    return [{ createdAt: sortOrder }, { id: 'asc' }];
+    return [
+      { createdAt: sortOrder },
+      { id: 'asc' },
+    ];
   }
 
   return [

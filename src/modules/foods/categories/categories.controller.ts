@@ -10,6 +10,8 @@ import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 
 import { Language } from '../../../generated/prisma/client';
 
+import { CurrentUser } from '../../../auth/decorators/current-user.decorator';
+
 import { CategoriesService } from './categories.service';
 
 @ApiTags('Food Categories')
@@ -20,6 +22,7 @@ export class CategoriesController {
 
   @Get()
   findAll(
+    @CurrentUser('id') userId: string,
     @Query(
       'language',
       new DefaultValuePipe(Language.KA),
@@ -27,6 +30,6 @@ export class CategoriesController {
     )
     language: Language,
   ) {
-    return this.categoriesService.findAll(language);
+    return this.categoriesService.findAll(language, userId);
   }
 }
