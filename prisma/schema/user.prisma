@@ -15,8 +15,8 @@ model User {
   sessions            Session[]
   passwordResetTokens PasswordResetToken[]
   profile             UserProfile?
-
-  oauthAccounts OAuthAccount[]
+  oauthAccounts       OAuthAccount[]
+  onboardingDraft     OnboardingDraft?
 
   @@map("users")
 }

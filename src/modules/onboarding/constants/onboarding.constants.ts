@@ -41,3 +41,15 @@ export const WORKOUT_EQUIPMENT = [
   'MACHINES',
   'CARDIO_MACHINES',
 ] as const;
+
+export const PERSONAL_INFO_LIMITS = {
+  HEIGHT_CM: {
+    MIN: 100,
+    MAX: 250,
+  },
+
+  WEIGHT_KG: {
+    MIN: 30,
+    MAX: 350,
+  },
+} as const;

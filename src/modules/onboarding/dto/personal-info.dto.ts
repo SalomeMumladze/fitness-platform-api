@@ -4,6 +4,7 @@ import {
   IsNumber,
   IsOptional,
   IsPositive,
+  Matches,
   Min,
   Max,
 } from 'class-validator';
@@ -15,6 +16,9 @@ import {
 
 export class PersonalInfoDto {
   @IsDateString({ strict: true })
+  @Matches(/^\d{4}-\d{2}-\d{2}$/, {
+    message: 'Date of birth must use YYYY-MM-DD format.',
+  })
   dateOfBirth!: string;
 
   @IsEnum(BiologicalSex)
@@ -23,16 +27,25 @@ export class PersonalInfoDto {
   @IsEnum(MeasurementSystem)
   measurementSystem!: MeasurementSystem;
 
-  @IsNumber()
+  @IsNumber({
+    allowNaN: false,
+    allowInfinity: false,
+  })
   @IsPositive()
   height!: number;
 
-  @IsNumber()
+  @IsNumber({
+    allowNaN: false,
+    allowInfinity: false,
+  })
   @IsPositive()
   weight!: number;
 
   @IsOptional()
-  @IsNumber()
+  @IsNumber({
+    allowNaN: false,
+    allowInfinity: false,
+  })
   @Min(0.1)
   @Max(99.9)
   bodyFatPercentage?: number | null;

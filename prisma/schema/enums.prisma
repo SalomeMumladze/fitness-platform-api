@@ -112,5 +112,4 @@ enum ExerciseForce {
 enum OAuthProvider {
   GOOGLE
   FACEBOOK
-  APPLE
 }

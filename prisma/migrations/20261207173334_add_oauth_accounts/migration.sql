@@ -1,5 +1,5 @@
 -- CreateEnum
-CREATE TYPE "OAuthProvider" AS ENUM ('GOOGLE', 'FACEBOOK', 'APPLE');
+CREATE TYPE "OAuthProvider" AS ENUM ('GOOGLE', 'FACEBOOK');
 
 -- CreateTable
 CREATE TABLE "oauth_accounts" (

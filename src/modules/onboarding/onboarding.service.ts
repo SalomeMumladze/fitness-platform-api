@@ -7,6 +7,8 @@ import {
 import { PrismaService } from '../../prisma/prisma.service';
 import { HealthAnswer } from '../../generated/prisma/enums';
 
+import { NutritionCalculatorService } from '../nutrition/services/nutrition-calculator.service';
+
 import { CompleteOnboardingDto } from './dto/complete-onboarding.dto';
 
 import { validateOnboarding } from './utils/onboarding.validation';
@@ -19,8 +21,19 @@ import {
 
 @Injectable()
 export class OnboardingService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly nutritionCalculator: NutritionCalculatorService,
+  ) {}
 
+  // Generates personalized nutrition estimates without persisting data.
+  preview(dto: CompleteOnboardingDto) {
+    validateOnboarding(dto);
+
+    return this.calculateNutritionTargets(dto);
+  }
+
+  // Completes onboarding and persists the personalized user profile.
   async complete(userId: string, dto: CompleteOnboardingDto) {
     validateOnboarding(dto);
 
@@ -37,6 +50,12 @@ export class OnboardingService {
     const { measurementSystem } = personalInfo;
     const { wantsWorkoutPlan } = workoutExperience;
     const { wantsNutritionPlan } = nutrition;
+
+    const heightCm = toCentimeters(personalInfo.height, measurementSystem);
+
+    const weightKg = toKilograms(personalInfo.weight, measurementSystem);
+
+    const nutritionResult = this.calculateNutritionTargets(dto);
 
     const completedAt = new Date();
 
@@ -58,6 +77,7 @@ export class OnboardingService {
         throw new ConflictException('Onboarding has already been completed.');
       }
 
+      // Prevents concurrent onboarding completion.
       const result = await tx.user.updateMany({
         where: {
           id: userId,
@@ -73,20 +93,19 @@ export class OnboardingService {
         throw new ConflictException('Unable to complete onboarding.');
       }
 
-      await tx.userProfile.create({
+      const profile = await tx.userProfile.create({
         data: {
           userId,
 
+          // Personal information
           dateOfBirth: new Date(personalInfo.dateOfBirth),
           biologicalSex: personalInfo.biologicalSex,
           measurementSystem,
-
-          heightCm: toCentimeters(personalInfo.height, measurementSystem),
-
-          weightKg: toKilograms(personalInfo.weight, measurementSystem),
-
+          heightCm,
+          weightKg,
           bodyFatPercentage: personalInfo.bodyFatPercentage,
 
+          // Fitness goals
           goal: fitnessGoal.goal,
 
           targetWeightKg: toOptionalKilograms(
@@ -100,10 +119,12 @@ export class OnboardingService {
 
           focusAreas: fitnessGoal.focusAreas,
 
+          // Activity information
           activityLevel: activity.level,
           dailySteps: activity.dailySteps,
           currentWorkoutsPerWeek: activity.currentWorkoutsPerWeek,
 
+          // Workout preferences
           workoutPreferences: {
             create: {
               wantsWorkoutPlan,
@@ -134,6 +155,7 @@ export class OnboardingService {
             },
           },
 
+          // Nutrition preferences
           nutritionPreferences: {
             create: {
               wantsNutritionPlan,
@@ -148,6 +170,7 @@ export class OnboardingService {
             },
           },
 
+          // Health information
           healthProfile: {
             create: {
               hasLimitations: health.hasLimitations,
@@ -162,24 +185,47 @@ export class OnboardingService {
             },
           },
         },
+
+        select: {
+          id: true,
+        },
+      });
+
+      // Persists nutrition targets only for eligible profiles.
+      if (nutritionResult.status === 'AVAILABLE') {
+        await tx.nutritionTargets.create({
+          data: {
+            profileId: profile.id,
+            ...nutritionResult.targets,
+            calculatedAt: completedAt,
+          },
+        });
+      }
+
+      // Removes saved onboarding progress after completion.
+      await tx.onboardingDraft.deleteMany({
+        where: { userId },
       });
 
       return {
         onboardingCompleted: true,
         onboardingCompletedAt: completedAt,
+        nutrition: nutritionResult,
       };
     });
   }
 
+  // Returns the current onboarding completion status.
   async getStatus(userId: string) {
     const user = await this.prisma.user.findUnique({
       where: { id: userId },
       select: {
+        isActive: true,
         onboardingCompletedAt: true,
       },
     });
 
-    if (!user) {
+    if (!user || !user.isActive) {
       throw new NotFoundException('User not found.');
     }
 
@@ -187,5 +233,42 @@ export class OnboardingService {
       onboardingCompleted: user.onboardingCompletedAt !== null,
       onboardingCompletedAt: user.onboardingCompletedAt,
     };
+  }
+
+  // Centralizes nutrition eligibility and calculation logic.
+  private calculateNutritionTargets(dto: CompleteOnboardingDto) {
+    const { personalInfo, fitnessGoal, activity, nutrition, health } = dto;
+
+    if (!nutrition.wantsNutritionPlan) {
+      return {
+        status: 'NOT_REQUESTED',
+      } as const;
+    }
+
+    if (health.hasLimitations !== HealthAnswer.NO) {
+      return {
+        status: 'REVIEW_REQUIRED',
+        reason: 'Nutrition recommendations require individual health review.',
+      } as const;
+    }
+
+    return this.nutritionCalculator.calculate({
+      biologicalSex: personalInfo.biologicalSex,
+
+      dateOfBirth: new Date(personalInfo.dateOfBirth),
+
+      heightCm: toCentimeters(
+        personalInfo.height,
+        personalInfo.measurementSystem,
+      ),
+
+      weightKg: toKilograms(
+        personalInfo.weight,
+        personalInfo.measurementSystem,
+      ),
+
+      activityLevel: activity.level,
+      goal: fitnessGoal.goal,
+    });
   }
 }
