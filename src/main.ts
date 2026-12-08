@@ -48,6 +48,14 @@ async function bootstrap(): Promise<void> {
     },
   });
 
+  app.useStaticAssets(join(process.cwd(), 'uploads', 'foods'), {
+    prefix: '/uploads/foods/',
+
+    setHeaders: (response) => {
+      response.setHeader('Cross-Origin-Resource-Policy', 'cross-origin');
+    },
+  });
+
   if (!isProduction) {
     const swaggerConfig = new DocumentBuilder()
       .setTitle('Fitness Platform API')
