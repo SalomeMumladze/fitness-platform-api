@@ -1,0 +1,4196 @@
+[
+  {
+    "name": "აჩმა",
+    "calories": 305,
+    "category": "georgian-cuisine",
+    "code": "af71080b772742c94cfd6530",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "აჯაფსანდალი",
+    "calories": 47,
+    "category": "georgian-cuisine",
+    "code": "aec9ae48d96773637811ba77",
+    "matches": 1,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ბადრიჯანი გაწეწილი მაიონეზი",
+    "calories": 143,
+    "category": "georgian-cuisine",
+    "code": "9f78615760acc8fe486bee6f",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ბადრიჯანი ნიგვზით",
+    "calories": 112,
+    "category": "georgian-cuisine",
+    "code": "b00d7ef7d6d804f10d53084b",
+    "matches": 1,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ბაჟე",
+    "calories": 161,
+    "category": "georgian-cuisine",
+    "code": "e550bf8031aeff5b09cfd1ce",
+    "matches": 1,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ბარდა მშრალი",
+    "calories": 293,
+    "category": "georgian-cuisine",
+    "code": "843582fd404b62376ec0319e",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ბარდა მწვანე",
+    "calories": 52,
+    "category": "georgian-cuisine",
+    "code": "1dcc1d353071efe6cfbf6a85",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ბარდას წვნიანი",
+    "calories": 35,
+    "category": "georgian-cuisine",
+    "code": "025e43b9f7bdb7af2377a7d7",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ბაქლავა აჭარული",
+    "calories": 310,
+    "category": "georgian-cuisine",
+    "code": "45b10261a5b4c729521f5fc8",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ბლინი კარტოფილით",
+    "calories": 128,
+    "category": "georgian-cuisine",
+    "code": "c189e07e68213f2cd1f1982b",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ბლინი ხორცით",
+    "calories": 136,
+    "category": "georgian-cuisine",
+    "code": "8c43eb6c66d52cffc12348c8",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ბორში",
+    "calories": 20,
+    "category": "georgian-cuisine",
+    "code": "29d4eadbe15666f4e4bfff7e",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ბორში ხორცით",
+    "calories": 45,
+    "category": "georgian-cuisine",
+    "code": "84d1f92e834358beaa54acd9",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "გოჭი",
+    "calories": 234,
+    "category": "georgian-cuisine",
+    "code": "04f9087fffab3b6a79a300f7",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ელარჯი",
+    "calories": 142,
+    "category": "georgian-cuisine",
+    "code": "83cec6ebcee4ae9fec6ad2d6",
+    "matches": 1,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ისპანახი ნიგვზით",
+    "calories": 61,
+    "category": "georgian-cuisine",
+    "code": "4f7c0a29e2a99942314aab2b",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "კარტოფილი ახალი",
+    "calories": 36,
+    "category": "georgian-cuisine",
+    "code": "6cdb01868cfc79f7a40ee9b2",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "კარტოფილი შემწვარი ახალი",
+    "calories": 56,
+    "category": "georgian-cuisine",
+    "code": "efffd73f6dba19b82da640a9",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "კარტოფილი შემწვარი ძველი",
+    "calories": 120,
+    "category": "georgian-cuisine",
+    "code": "7ea214d02d5a517c13e77592",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "კარტოფილი ძველი",
+    "calories": 60,
+    "category": "georgian-cuisine",
+    "code": "ee80cd21b1580e3a6c203900",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "კარტოფილის ხინკალი",
+    "calories": 54,
+    "category": "georgian-cuisine",
+    "code": "d20fd67ccc7f07114da6b0ec",
+    "matches": 1,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "კატლეტი საქონლის",
+    "calories": 152,
+    "category": "georgian-cuisine",
+    "code": "fc7fe8eb3cf9f02042217027",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "კატლეტი ქათმის",
+    "calories": 140,
+    "category": "georgian-cuisine",
+    "code": "590e045ac3f687858ed33768",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "კატლეტი ღორის",
+    "calories": 356,
+    "category": "georgian-cuisine",
+    "code": "610936aaea36c9737a4d3577",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "კატლეტიტი საქონელს+ღორი",
+    "calories": 185,
+    "category": "georgian-cuisine",
+    "code": "53b4b8e13a5b56cdad8a6047",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "კუბდარი",
+    "calories": 128,
+    "category": "georgian-cuisine",
+    "code": "d8592ac982f751cb990b0929",
+    "matches": 1,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "კუპატი ღორის",
+    "calories": 356,
+    "category": "georgian-cuisine",
+    "code": "98e7c4032851085436b4691d",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "კუპატი ღორის ღვიძლის",
+    "calories": 124,
+    "category": "georgian-cuisine",
+    "code": "d2307de2c8603ee630732839",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "კუპატი ძროხის",
+    "calories": 128,
+    "category": "georgian-cuisine",
+    "code": "cd87e5bebaf926cf2f1b7924",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ლიბიო ხმელი შეკმაზული",
+    "calories": 81,
+    "category": "georgian-cuisine",
+    "code": "d3aca40c76cd1762dda2f2cd",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ლობიანი იმერული",
+    "calories": 220,
+    "category": "georgian-cuisine",
+    "code": "de1b46229d2f581c592e471f",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ლობიანი ფენოვანი",
+    "calories": 275,
+    "category": "georgian-cuisine",
+    "code": "a71455c11d3cd24acf2e6f5e",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ლობიო მწვანე შეკაზმული",
+    "calories": 60,
+    "category": "georgian-cuisine",
+    "code": "0c7b43ecc3b389388fc82f34",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "მწვადი ტაფაზე",
+    "calories": 265,
+    "category": "georgian-cuisine",
+    "code": "b677eda730a5c7e975992843",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "მწვანე ლობიო ნიგვზით",
+    "calories": 74,
+    "category": "georgian-cuisine",
+    "code": "b2dff493ffbef8f498fd4f91",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "მჭადი ზეთიანი",
+    "calories": 180,
+    "category": "georgian-cuisine",
+    "code": "ffc202b8c72c4e69c3606914",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "მჭადი უზეთოთ",
+    "calories": 140,
+    "category": "georgian-cuisine",
+    "code": "df885339f61ec13dd5ddb514",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ნადუღი",
+    "calories": 152,
+    "category": "georgian-cuisine",
+    "code": "9b363071e11bb41b82317ce8",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ოსტრი",
+    "calories": 93,
+    "category": "georgian-cuisine",
+    "code": "d780110f724a4278061d89dc",
+    "matches": 1,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "პიურე",
+    "calories": 50,
+    "category": "georgian-cuisine",
+    "code": "bb377211d8771c73c4713e29",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "საქონლის ხორცის სალათი",
+    "calories": 180,
+    "category": "georgian-cuisine",
+    "code": "2f763bf15c20984f1ef24dba",
+    "matches": 1,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "საქონლის ხორცის ჩახოხბილი",
+    "calories": 70,
+    "category": "georgian-cuisine",
+    "code": "3a1ea382664b80ed5100859a",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ტოლმა",
+    "calories": 54,
+    "category": "georgian-cuisine",
+    "code": "4f3d7ebc2e15e57efa4cfa1d",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ტოლმა ვაზის ფოთლის",
+    "calories": 56,
+    "category": "georgian-cuisine",
+    "code": "6e81982345e398b557942eb9",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ღომი",
+    "calories": 69,
+    "category": "georgian-cuisine",
+    "code": "b78af5575930f9cdc860f0e2",
+    "matches": 1,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ყაურმა",
+    "calories": 84,
+    "category": "georgian-cuisine",
+    "code": "2b6570913e294692f4d759c7",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ყველი აჭარული",
+    "calories": 120,
+    "category": "georgian-cuisine",
+    "code": "99d46f0c11543d5fc6a350fc",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ყველი იმერული",
+    "calories": 240,
+    "category": "georgian-cuisine",
+    "code": "c9a37f5e4fb9f0a5e22525b0",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ყველი სულგინი",
+    "calories": 260,
+    "category": "georgian-cuisine",
+    "code": "841f38532853020e7723e6b5",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ყიყლიყო",
+    "calories": 224,
+    "category": "georgian-cuisine",
+    "code": "c5ca3ffbd15c814072715b99",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "შებოლილი სულგუნი",
+    "calories": 390,
+    "category": "georgian-cuisine",
+    "code": "4799a17a8b76bbd4fc05e831",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ჩაქაფული ბატკნის",
+    "calories": 88,
+    "category": "georgian-cuisine",
+    "code": "d0690a5f79f33e789919600b",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ჩაქაფული ხბოს",
+    "calories": 70,
+    "category": "georgian-cuisine",
+    "code": "bbedeaf9ca491f735ec01c33",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ჩიხირთმა",
+    "calories": 34,
+    "category": "georgian-cuisine",
+    "code": "c8f81840d3d9202810532596",
+    "matches": 1,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ჭვიშტარი",
+    "calories": 195,
+    "category": "georgian-cuisine",
+    "code": "54c0027580c5368e4aefeb8d",
+    "matches": 1,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ჭინჭარი",
+    "calories": 26,
+    "category": "georgian-cuisine",
+    "code": "bf1c2d9515833db67807954e",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ხაში",
+    "calories": 56,
+    "category": "georgian-cuisine",
+    "code": "a57b038934d5246d57c9d654",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ხაჭაპური აჭარული",
+    "calories": 277,
+    "category": "georgian-cuisine",
+    "code": "5dca836fea3feb29a7005167",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ხაჭაპური იმერული",
+    "calories": 210,
+    "category": "georgian-cuisine",
+    "code": "8d34f7d51db05f1108eb0607",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ხაჭაპური ფენოვანი",
+    "calories": 284,
+    "category": "georgian-cuisine",
+    "code": "6c274b414b4e0211a8f33971",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ხაჭოს ხინკალი",
+    "calories": 54,
+    "category": "georgian-cuisine",
+    "code": "97983a48fa221a95cf149c33",
+    "matches": 1,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ხინკალი (საქ. ხორცის)",
+    "calories": 60,
+    "category": "georgian-cuisine",
+    "code": "16934bdf9eae87cbbea47dfd",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ხინკალი (საქ.+ღორის)",
+    "calories": 98,
+    "category": "georgian-cuisine",
+    "code": "272f4064e43d0b010b346ac6",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ჯიგარი მოხრაკული",
+    "calories": 114,
+    "category": "georgian-cuisine",
+    "code": "4b104c92a33eba2673393a8c",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ჯონჯოლი",
+    "calories": 68,
+    "category": "georgian-cuisine",
+    "code": "123efd2c5bb9dcf0f530b910",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ავოკადო",
+    "calories": 160,
+    "category": "fruits",
+    "code": "e48248884da836481a7060b1",
+    "matches": 1,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "აკაჟუ",
+    "calories": 572,
+    "category": "fruits",
+    "code": "e491738ffe40cf3b74ed7223",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ალუჩა",
+    "calories": 38,
+    "category": "fruits",
+    "code": "1e4ca8bd2dcc90b2e1dc7607",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ანანასი",
+    "calories": 40,
+    "category": "fruits",
+    "code": "de1ca70c6bc875b05045fbc4",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ატამი",
+    "calories": 44,
+    "category": "fruits",
+    "code": "a00d217a2a056277d3b5ad9a",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ბალი",
+    "calories": 52,
+    "category": "fruits",
+    "code": "2f74669ed4ca8f58e98556d2",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ბანანი",
+    "calories": 60,
+    "category": "fruits",
+    "code": "7589183113c6b7266446fa36",
+    "matches": 1,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ბროწეული",
+    "calories": 52,
+    "category": "fruits",
+    "code": "41a6827ff242852412bd4150",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ბუშმალა",
+    "calories": 35,
+    "category": "fruits",
+    "code": "0139739ba622c432a0c45658",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "გარგარი",
+    "calories": 44,
+    "category": "fruits",
+    "code": "b8809331fb8422f3a42d6c76",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "გოგრა",
+    "calories": 28,
+    "category": "fruits",
+    "code": "3a0d999e0954409ea4a8f5b5",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "გოგრა კვახი",
+    "calories": 270,
+    "category": "fruits",
+    "code": "24370149ea12ac4089d2caf6",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "გრეიფრუტი",
+    "calories": 35,
+    "category": "fruits",
+    "code": "56a502af755f7219ea4577ac",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ვაშლატამა",
+    "calories": 45,
+    "category": "fruits",
+    "code": "7d8327f13f6a718212171fb3",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ვაშლი",
+    "calories": 44,
+    "category": "fruits",
+    "code": "ce3161f5c146f802e0def402",
+    "matches": 1,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ზღმარტლი",
+    "calories": 52,
+    "category": "fruits",
+    "code": "d2e72b20a84347277bd47fd0",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "თუთა თეთრი",
+    "calories": 53,
+    "category": "fruits",
+    "code": "0d29931a818a185b6fbeb5d0",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "თუთა შავი",
+    "calories": 48,
+    "category": "fruits",
+    "code": "559b2a3885eff29e1a830923",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "კივი",
+    "calories": 46,
+    "category": "fruits",
+    "code": "fa409feeb9d8f8397bf4dbe6",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "კომში",
+    "calories": 30,
+    "category": "fruits",
+    "code": "758c47c4436e2d685d07f3eb",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ლიმონი",
+    "calories": 21,
+    "category": "fruits",
+    "code": "dcd99ce35a97d42fbaf3c29c",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "მანგო",
+    "calories": 56,
+    "category": "fruits",
+    "code": "7e87145e43b1ce41bd6bb313",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "მანდარინი",
+    "calories": 32,
+    "category": "fruits",
+    "code": "43b158ebadb11462d76a15a2",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ლეღვი",
+    "calories": 62,
+    "category": "fruits",
+    "code": "69bac6538afdf6f5a588833b",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "მარწყვი ბაღის",
+    "calories": 33,
+    "category": "fruits",
+    "code": "e862f7989232788746ab97c2",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "მარწყვი სათბური",
+    "calories": 28,
+    "category": "fruits",
+    "code": "3eea720fb3b450a9b1ad54b5",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "მაყვალი",
+    "calories": 44,
+    "category": "fruits",
+    "code": "0bc6a2f29ab87471166d6cec",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "მოცხარი თეთრი",
+    "calories": 31,
+    "category": "fruits",
+    "code": "1b67e6770436b09abc54ddaa",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "მოცხარი შავი",
+    "calories": 34,
+    "category": "fruits",
+    "code": "157e449c3103bdad37feaca3",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "მოცხარი წითელი",
+    "calories": 32,
+    "category": "fruits",
+    "code": "299d8537efad84987c1dd4f3",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "მსხალი",
+    "calories": 47,
+    "category": "fruits",
+    "code": "df21c23fdfc425ef367c4d3e",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "პაპაია",
+    "calories": 41,
+    "category": "fruits",
+    "code": "1062ac683da9387766b54512",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ჟოლო",
+    "calories": 18,
+    "category": "fruits",
+    "code": "bfa1dbf5e1e407a5eda830d4",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ტყემალი",
+    "calories": 38,
+    "category": "fruits",
+    "code": "3cf0482957486fd1d5104f06",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ალუბალი",
+    "calories": 47,
+    "category": "fruits",
+    "code": "43324dc5842c529c4af12ac0",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ფეიხოა",
+    "calories": 46,
+    "category": "fruits",
+    "code": "4d78ab0be050144a49737299",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ფორთოხალი",
+    "calories": 33,
+    "category": "fruits",
+    "code": "56dfcbf1f8a69779f95e37fb",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ქაცვი",
+    "calories": 30,
+    "category": "fruits",
+    "code": "ed70a810a55130eab9a2f0b9",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "საზამთრო",
+    "calories": 21,
+    "category": "fruits",
+    "code": "9549e714236516c6b0b18940",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ქლიავი",
+    "calories": 47,
+    "category": "fruits",
+    "code": "3deac13723349ba8fa52a4c9",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ქლიავი შავი",
+    "calories": 45,
+    "category": "fruits",
+    "code": "377222dba967d432682a8822",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ყურძენი",
+    "calories": 69,
+    "category": "fruits",
+    "code": "e019e381ef9b791038eab487",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "შტოში (სმაროდინა)",
+    "calories": 35,
+    "category": "fruits",
+    "code": "3564b87a2efd55bc202f4c64",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ცირცელი შავი",
+    "calories": 54,
+    "category": "fruits",
+    "code": "b4070ec6361209afede59ac2",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ძახველი",
+    "calories": 32,
+    "category": "fruits",
+    "code": "00c44a659f2bc1aeab119213",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ნესვი",
+    "calories": 25,
+    "category": "fruits",
+    "code": "53ec762bb94cdd8b2233101f",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "შინდი",
+    "calories": 41,
+    "category": "fruits",
+    "code": "7968d3962f8285c479d70b71",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ჩინური ქლიავი",
+    "calories": 74,
+    "category": "fruits",
+    "code": "bcdba1654460acdc06e0432f",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ცირცელი ბაღის",
+    "calories": 55,
+    "category": "fruits",
+    "code": "1bb2ad410750119d22f0d413",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ხურმა",
+    "calories": 69,
+    "category": "fruits",
+    "code": "a33b1fc47f4dda6dec512745",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ხურტკმელი",
+    "calories": 40,
+    "category": "fruits",
+    "code": "646f61b1ff21dd31f6abe030",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "აკროშკა",
+    "calories": 79,
+    "category": "vegetables",
+    "code": "9061027afa8acfe9125695ca",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "არტიშოკი",
+    "calories": 45,
+    "category": "vegetables",
+    "code": "641ae45ae53b6c9fa7a9fe93",
+    "matches": 1,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ბადრიჯანი",
+    "calories": 21,
+    "category": "vegetables",
+    "code": "7ee02bfb36100777641fa41b",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ბოლოკი",
+    "calories": 14,
+    "category": "vegetables",
+    "code": "7ffd9c3d93660b57195b1e14",
+    "matches": 1,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ბოლოკი შავი",
+    "calories": 19,
+    "category": "vegetables",
+    "code": "86fa9e53e0fe65d2be87c9ca",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ბროკოლი",
+    "calories": 27,
+    "category": "vegetables",
+    "code": "69fba4465e3fd35195d028d6",
+    "matches": 1,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "თალგამი",
+    "calories": 26,
+    "category": "vegetables",
+    "code": "5753f6a01e58f1815ba88d04",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "თეთრი სოკო",
+    "calories": 23,
+    "category": "vegetables",
+    "code": "4fb88371e54aae93d6f03903",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "თეთრი სოკო გამხმარი",
+    "calories": 152,
+    "category": "vegetables",
+    "code": "2f609be56d1b69ca73db0ceb",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ისპანახი",
+    "calories": 16,
+    "category": "vegetables",
+    "code": "45b489e863a8174b7c9e7d47",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ბულგარული წიწაკა",
+    "calories": 22,
+    "category": "vegetables",
+    "code": "d8b1bc1bc4c57c9f5e30a344",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "კამა",
+    "calories": 49,
+    "category": "vegetables",
+    "code": "8f52c41f19bcabe0da8eb7ad",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "კიტრი",
+    "calories": 13,
+    "category": "vegetables",
+    "code": "0ab8f3ac0252f69b7aee36e4",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "კიტრი სათბურის",
+    "calories": 10,
+    "category": "vegetables",
+    "code": "12bed9a61bc861e90c6ac55f",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "კომბოსტო თეთრთავა",
+    "calories": 24,
+    "category": "vegetables",
+    "code": "ea67f2cef729870112daec92",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "კომბოსტო ბრიუსელური",
+    "calories": 37,
+    "category": "vegetables",
+    "code": "8f4cdd931909b0dcbb6a55be",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "კომბოსტო სავოისური",
+    "calories": 33,
+    "category": "vegetables",
+    "code": "700999c81ef6c50a9156bb89",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "კომბოსტო ყვავილოვანი",
+    "calories": 22,
+    "category": "vegetables",
+    "code": "db18419affdec9e3aceb3184",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "კომბოსტო ჩინური",
+    "calories": 12,
+    "category": "vegetables",
+    "code": "f18f8ff75736957bdffb56f0",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ლობიო",
+    "calories": 288,
+    "category": "vegetables",
+    "code": "e853e2deee0ac77dbf95810e",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ლობიო მწვანე",
+    "calories": 31,
+    "category": "vegetables",
+    "code": "3feb4047cd8899f45674fb29",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "მჟაუნა",
+    "calories": 21,
+    "category": "vegetables",
+    "code": "c11e52d8b60a344b13d92ab9",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "კომბოსტო წითელთავა",
+    "calories": 27,
+    "category": "vegetables",
+    "code": "8955a369b4c605cc5c8a67cf",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ნიახურის ფოთოლი",
+    "calories": 13,
+    "category": "vegetables",
+    "code": "e95cd851e69312f8a419abcd",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ნიახურის ძირი",
+    "calories": 21,
+    "category": "vegetables",
+    "code": "15f7ebc0d3f04f11c07196bf",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ნიორი",
+    "calories": 89,
+    "category": "vegetables",
+    "code": "51e535e0cccbe6375c692de6",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ოხრახუშის ფოთოლი",
+    "calories": 41,
+    "category": "vegetables",
+    "code": "4a0ed81ec768f301a9cd176c",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ოხრახუშის ძირი",
+    "calories": 38,
+    "category": "vegetables",
+    "code": "37a885f677f7b415e6b871ee",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "პომიდორი",
+    "calories": 17,
+    "category": "vegetables",
+    "code": "6c4b05b1765e8edb076f1cae",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "პომიდორი სათბურის",
+    "calories": 14,
+    "category": "vegetables",
+    "code": "adaa79813cdf151a0bb8f0e3",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "რეჰანი",
+    "calories": 23,
+    "category": "vegetables",
+    "code": "f110ea6a9c561bba02495bda",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "სალათის ფოთლები",
+    "calories": 11,
+    "category": "vegetables",
+    "code": "53998d7d316dc62b91c1fb5d",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "სოიოს მარცვალი",
+    "calories": 322,
+    "category": "vegetables",
+    "code": "47850c6fa4678055e9073452",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "არყის სოკო",
+    "calories": 23,
+    "category": "vegetables",
+    "code": "46cc90b7467b4acfc1ebb9ce",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "სტაფილო",
+    "calories": 27,
+    "category": "vegetables",
+    "code": "bf2b606de560ab6a66f477f6",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ტარხუნა",
+    "calories": 42,
+    "category": "vegetables",
+    "code": "aaf6fccffccf3958182857ba",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ქინძი",
+    "calories": 16,
+    "category": "vegetables",
+    "code": "c65ee9ef18314c95d6ea0d38",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "სატაცური",
+    "calories": 18,
+    "category": "vegetables",
+    "code": "0faa60ac706091b3731c1423",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ქონდარი",
+    "calories": 19,
+    "category": "vegetables",
+    "code": "028b29cf35e400c8cc0bbe7e",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ყაბაყი",
+    "calories": 17,
+    "category": "vegetables",
+    "code": "ce21905f20758012a4318beb",
+    "matches": 1,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ხახვი",
+    "calories": 30,
+    "category": "vegetables",
+    "code": "8deaeee9e1470d3c32f739d7",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ხახვი მწვანე",
+    "calories": 22,
+    "category": "vegetables",
+    "code": "29697a2631f891422e03ad48",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "წიწიბურა",
+    "calories": 326,
+    "category": "vegetables",
+    "code": "c8de3979f523df8a0bb65e70",
+    "matches": 1,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ჭარხალი",
+    "calories": 37,
+    "category": "vegetables",
+    "code": "a23cb0f0ba4cbd38bf6397dd",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "წიწაკა მწვანე ტკბილი",
+    "calories": 23,
+    "category": "vegetables",
+    "code": "19b01f4fa64fee4e328ffab9",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "პრასი",
+    "calories": 24,
+    "category": "vegetables",
+    "code": "fd954bd80e2c35bc0a94b967",
+    "matches": 1,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "წიწაკა წითელი ტკბილი",
+    "calories": 27,
+    "category": "vegetables",
+    "code": "6654c080c0b529663b8ac072",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ძირთეთრა",
+    "calories": 57,
+    "category": "vegetables",
+    "code": "6eb1a0f43e77c91450c0556a",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ბიგმაკი",
+    "calories": 546,
+    "category": "fast-food",
+    "code": "086f21a47371f6e429247413",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ორმაგი ჩისბურგერი",
+    "calories": 540,
+    "category": "fast-food",
+    "code": "5b8c438388f36f66b1f31bb8",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "პიცა მარგარიტა",
+    "calories": 184,
+    "category": "fast-food",
+    "code": "c5e9326506969a789c412011",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "პიცა პეპერონი",
+    "calories": 238,
+    "category": "fast-food",
+    "code": "c628e14255680106085fac4d",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "როიალ ჩისბურგერი",
+    "calories": 567,
+    "category": "fast-food",
+    "code": "9900747bc13f9cab8be79896",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "სარდელი საქონლის",
+    "calories": 124,
+    "category": "fast-food",
+    "code": "22120a6adee98dfa7997137e",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "სარდელი ღორის",
+    "calories": 332,
+    "category": "fast-food",
+    "code": "eade811f35fb42484c5cc6d2",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "სერველადი",
+    "calories": 322,
+    "category": "fast-food",
+    "code": "a775240aed7516401bfa09f3",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "სოსისი ინდაურის",
+    "calories": 155,
+    "category": "fast-food",
+    "code": "78fc8b30eaadcfd5b82c3d7f",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "სოსისი რძიანი",
+    "calories": 241,
+    "category": "fast-food",
+    "code": "33b849d77744d14b24e8909c",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "სოსისი საექიმო",
+    "calories": 221,
+    "category": "fast-food",
+    "code": "a9ce0af2f21678d307201b8c",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "სოსისი ყველით",
+    "calories": 256,
+    "category": "fast-food",
+    "code": "3024aaf35de85608220cc879",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "სოსისი ხბოს",
+    "calories": 298,
+    "category": "fast-food",
+    "code": "9c1c4afdbc2dcf9124a002b2",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "შაურმა",
+    "calories": 100,
+    "category": "fast-food",
+    "code": "0bff4366f6a6511138b42a48",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ჩისბურგერი",
+    "calories": 350,
+    "category": "fast-food",
+    "code": "7b7334d2a050a1b19663ceef",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ჩისქეიქი",
+    "calories": 319,
+    "category": "fast-food",
+    "code": "a14d6386f1f93c8f62272da5",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ჩიქენ მაკნაგეტსი",
+    "calories": 187,
+    "category": "fast-food",
+    "code": "0073fd0b39adbbd13e9f82f7",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ძეხვი დიეტური",
+    "calories": 58,
+    "category": "fast-food",
+    "code": "4635c233aaac0d170d20bd9e",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ძეხვი მოყვარული",
+    "calories": 301,
+    "category": "fast-food",
+    "code": "4ecc48d429647c76a510d736",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ძეხვი საექიმო",
+    "calories": 260,
+    "category": "fast-food",
+    "code": "259f5336fea95f275f36d758",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ხილის გაზიანი სასმელები",
+    "calories": 41,
+    "category": "fast-food",
+    "code": "9163984aec06e0ba8d26b3d2",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ჰამბურგერი",
+    "calories": 300,
+    "category": "fast-food",
+    "code": "1951606fa4fa569771c08dba",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ჰოდ-დოგის ფუნთუშა",
+    "calories": 339,
+    "category": "fast-food",
+    "code": "f766ea46f89ed8a266649790",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ჰოთ-დოგი",
+    "calories": 270,
+    "category": "fast-food",
+    "code": "b1e46510230a1dae381e57f9",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ბატი",
+    "calories": 257,
+    "category": "meat",
+    "code": "fb8e90ffa12c3662e7139d62",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ბოცვერის ხორცი",
+    "calories": 156,
+    "category": "meat",
+    "code": "262ffd00430ed34ccf71d12e",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ინდაური",
+    "calories": 129,
+    "category": "meat",
+    "code": "88cf68a49dcafc0a3d7721b8",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ინდაურის ბარკალი თეძო",
+    "calories": 104,
+    "category": "meat",
+    "code": "36ef0939d6143b83f104661e",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ინდაურის ბარკალი წვივი",
+    "calories": 100,
+    "category": "meat",
+    "code": "63b580a8b12a105abc2ce30e",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ინდაურის საცივი",
+    "calories": 105,
+    "category": "meat",
+    "code": "5dd393ac76ac2834890c87b8",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ინდაურის ფილე",
+    "calories": 84,
+    "category": "meat",
+    "code": "9958e1ab386a7dc1092bb2ba",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ინდაურის ფრთა",
+    "calories": 147,
+    "category": "meat",
+    "code": "c55c3bf499115bbebac7c362",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "იხვი",
+    "calories": 214,
+    "category": "meat",
+    "code": "81531786ac126c2a2e33bf0f",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "კაკაბის ხორცი",
+    "calories": 98,
+    "category": "meat",
+    "code": "4b573cdffe45e9ff710f3a3a",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "კურდღლის ხორცი",
+    "calories": 124,
+    "category": "meat",
+    "code": "74dc38d9e01e8440cd3f9da4",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "მწყერის ხორცი",
+    "calories": 80,
+    "category": "meat",
+    "code": "dbe8ebb5c3c2c230e922c7eb",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ქათამი",
+    "calories": 141,
+    "category": "meat",
+    "code": "dd2f8301ea848006cb6f6b30",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ქათმის ბარკალი",
+    "calories": 108,
+    "category": "meat",
+    "code": "169fdef02887dd577a31d3d7",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ქათმის კუჭი",
+    "calories": 95,
+    "category": "meat",
+    "code": "02565d1a6322712d84154ed8",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ქათმის ფილე",
+    "calories": 86,
+    "category": "meat",
+    "code": "7abb7661ff0095d219a06a61",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ქათმის ფრთა",
+    "calories": 150,
+    "category": "meat",
+    "code": "4c898f982be96ab612b14295",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ქათმის ღვიძლი",
+    "calories": 92,
+    "category": "meat",
+    "code": "0ceb826c389661fc99329c3a",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ქათმის წვივი",
+    "calories": 102,
+    "category": "meat",
+    "code": "7cced3e02f428470a1f4b17d",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ცხვრის ბარკალი",
+    "calories": 157,
+    "category": "meat",
+    "code": "f20fcdcc48e8bf4d255d821b",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ცხვრის ბეჭი",
+    "calories": 165,
+    "category": "meat",
+    "code": "5b500fa8c0315d824f433093",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ცხვრის ნეკნი",
+    "calories": 182,
+    "category": "meat",
+    "code": "e6b3360858995af66d5a4e91",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ცხვრის ფილე სუკი",
+    "calories": 121,
+    "category": "meat",
+    "code": "eee1acfa3698ae90819517f7",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ძროხის ბეჭი",
+    "calories": 182,
+    "category": "meat",
+    "code": "6281456bde9c7af34d72bb3f",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ძროხის გული",
+    "calories": 87,
+    "category": "meat",
+    "code": "1ce57b8cbbc5726e7bc7bff7",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ძროხის ენა",
+    "calories": 112,
+    "category": "meat",
+    "code": "ef7398968a0b49220019bf02",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ძროხის თირკმელი",
+    "calories": 94,
+    "category": "meat",
+    "code": "ca8aec0df399770d87ebb9f6",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ძროხის მკერდი",
+    "calories": 258,
+    "category": "meat",
+    "code": "033e9d9f2e96f6116f039ad2",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ძროხის მჭლე ხორცი",
+    "calories": 148,
+    "category": "meat",
+    "code": "a2b046daed99795ce98e3ea9",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ძროხის ტვინი",
+    "calories": 121,
+    "category": "meat",
+    "code": "579f1ea3607700480cab4c42",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ძროხის ფილტვი",
+    "calories": 69,
+    "category": "meat",
+    "code": "79a25fea439c538d447abee8",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ძროხის ღვიძლი",
+    "calories": 96,
+    "category": "meat",
+    "code": "5c994ecc1ba8c11ee7888d4b",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ძროხის ცხიმიანი ხორცი",
+    "calories": 202,
+    "category": "meat",
+    "code": "75cf4bcdebccd4670a1e3ad5",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ხბოს ამონაჭერი",
+    "calories": 94,
+    "category": "meat",
+    "code": "73a43b585409c56e786dcf93",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ხბოს ბარკალი",
+    "calories": 108,
+    "category": "meat",
+    "code": "269a15e5fa7b036bcd1a0630",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ხბოს ბეჭი",
+    "calories": 105,
+    "category": "meat",
+    "code": "fe07e35fbaa0cfdcb3800104",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ხბოს ღვიძლი",
+    "calories": 96,
+    "category": "meat",
+    "code": "89de1565efb1bdd75a47276a",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ღორის ბეჭი",
+    "calories": 257,
+    "category": "meat",
+    "code": "478d3c9479097076a63c5ec1",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ღორის ენა",
+    "calories": 115,
+    "category": "meat",
+    "code": "0012de7ea9a0ad712003b6c2",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ღორის თირკმელი",
+    "calories": 102,
+    "category": "meat",
+    "code": "e6af9c48c2785f32ad9dc8e2",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ღორის მკერდი",
+    "calories": 439,
+    "category": "meat",
+    "code": "2f5be9590189e06af5f5142d",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ღორის მჭლე ხორცი",
+    "calories": 137,
+    "category": "meat",
+    "code": "1a7bf0ce7268b357e04b187c",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ღორის ნეკნი",
+    "calories": 291,
+    "category": "meat",
+    "code": "628be3dd7fac36e6710a2162",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ღორის ნეკნი შებოლილი",
+    "calories": 395,
+    "category": "meat",
+    "code": "cee4742543783da32e71f386",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ღორის სალა დამარილებული",
+    "calories": 778,
+    "category": "meat",
+    "code": "731710bcff71b9c762da53cb",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ღორის ღვიძლი",
+    "calories": 114,
+    "category": "meat",
+    "code": "64a0af9f812084ce89eb9d12",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ღორის ყელი",
+    "calories": 234,
+    "category": "meat",
+    "code": "a98ec0bf55c570eb5b9b8f20",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ღორის შაშხი",
+    "calories": 242,
+    "category": "meat",
+    "code": "9b0d53386d8c19b7902c0b44",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ღორის ცხიმიანი ხორცი",
+    "calories": 339,
+    "category": "meat",
+    "code": "30f8b57a769c811c63653717",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ბაიკალის ომული",
+    "calories": 78,
+    "category": "seafood",
+    "code": "09b7b3b3221d759d0d0c4bde",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "გველთევზა",
+    "calories": 140,
+    "category": "seafood",
+    "code": "285434897cf37a08dc164527",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ვირთევზა",
+    "calories": 56,
+    "category": "seafood",
+    "code": "7421fa4fee2913e0ba0c5144",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "თართი ზუთხი",
+    "calories": 140,
+    "category": "seafood",
+    "code": "544887de3743415d4e71d1a3",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "თინუსი",
+    "calories": 99,
+    "category": "seafood",
+    "code": "a22a1b73ba6aad0067abb094",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "კალმარი",
+    "calories": 75,
+    "category": "seafood",
+    "code": "f5771ac7fe90c421f3984752",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "კალმახი ზღვის",
+    "calories": 164,
+    "category": "seafood",
+    "code": "b0bc8b79797616c7f66ecfae",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "კალმახი მდინარის",
+    "calories": 97,
+    "category": "seafood",
+    "code": "0c969296123424aff7a635e6",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "კამბალა სვია",
+    "calories": 60,
+    "category": "seafood",
+    "code": "8c9ae1f80284ce3416d6d8d0",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "კაპარჭინა დამარი",
+    "calories": 72,
+    "category": "seafood",
+    "code": "91266a33a9134041f98b2f01",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "კარჩხანა გოჭა თევზი",
+    "calories": 56,
+    "category": "seafood",
+    "code": "eec98b4c3d2c70b5a927dfd4",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "კეფალი",
+    "calories": 124,
+    "category": "seafood",
+    "code": "0f43db87c3c98cb33e6aa771",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "კიბორჩხალა",
+    "calories": 140,
+    "category": "seafood",
+    "code": "a8df31814ed356eb2ab6dbf2",
+    "matches": 1,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "კობრი ჭანარი",
+    "calories": 59,
+    "category": "seafood",
+    "code": "a9520754a5a17409cf535a3f",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ლოქო",
+    "calories": 80,
+    "category": "seafood",
+    "code": "fbb4bd58bd95c97e84a321a9",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ლოქო ღლავი",
+    "calories": 107,
+    "category": "seafood",
+    "code": "ce40923cb0008a630917a5e7",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "მაკრურუსი",
+    "calories": 60,
+    "category": "seafood",
+    "code": "724ed290349bffea968439fe",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "მინტაი",
+    "calories": 45,
+    "category": "seafood",
+    "code": "2e12b4f1ec99052fcaada38a",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "მოივა",
+    "calories": 159,
+    "category": "seafood",
+    "code": "2cca9e8327367f8d63f17e82",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "მოლუსკი",
+    "calories": 83,
+    "category": "seafood",
+    "code": "b0ecafe62b5f35082bda72ac",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ნაფოტა",
+    "calories": 60,
+    "category": "seafood",
+    "code": "e2fbdb91611f13b449f0ff39",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ნოტოტენია",
+    "calories": 124,
+    "category": "seafood",
+    "code": "76078a96bb2f2826ddfd7224",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "პანგასიუსი",
+    "calories": 89,
+    "category": "seafood",
+    "code": "b452d8f633bd7e63fd2c71be",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "პუტასუ",
+    "calories": 72,
+    "category": "seafood",
+    "code": "dca002544b6884b0b8a334e6",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "რვაფეხა",
+    "calories": 73,
+    "category": "seafood",
+    "code": "c5970ee70f415c211eab57ea",
+    "matches": 1,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "საირა",
+    "calories": 81,
+    "category": "seafood",
+    "code": "7c13d620d3f0b783a0a70459",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "სარდინი",
+    "calories": 144,
+    "category": "seafood",
+    "code": "9cd915ba0a5ecebe3c2cca8d",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "სიგა",
+    "calories": 102,
+    "category": "seafood",
+    "code": "20f2f5daf5c922970f24593e",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "სკუმბრია",
+    "calories": 156,
+    "category": "seafood",
+    "code": "e97c8a8fabe461caba22eb71",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "სტავრიდა",
+    "calories": 90,
+    "category": "seafood",
+    "code": "48e144a735cb1b765b83a338",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ტარაღარა წვრილი ზუთხი",
+    "calories": 101,
+    "category": "seafood",
+    "code": "cf2dd6ea0703109b0cfd2b6d",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ქარიყლაპია ქორჭილა",
+    "calories": 64,
+    "category": "seafood",
+    "code": "5273abc7d9bf6359e4194966",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ქარიყლაპია წერი",
+    "calories": 72,
+    "category": "seafood",
+    "code": "8007410ff162ac0e3af6e3d2",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ქაშაყი ატლანტიკური",
+    "calories": 154,
+    "category": "seafood",
+    "code": "dd94fb7b41ce4e08821f6b29",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ქაშაყი უცხიმო",
+    "calories": 68,
+    "category": "seafood",
+    "code": "f45e169389a508aead89ea25",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ქორჭილა ზღვის",
+    "calories": 108,
+    "category": "seafood",
+    "code": "84c0e20b83dabf19cd9ceaf5",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ქორჭილა მდინარის",
+    "calories": 71,
+    "category": "seafood",
+    "code": "d3b6875083e42104a193d700",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ღლაპუტა თავდიდა",
+    "calories": 86,
+    "category": "seafood",
+    "code": "7bd8fdf06ea0084a09bfa1fd",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ღორჯო",
+    "calories": 59,
+    "category": "seafood",
+    "code": "b73eae29d252ec5820fbe19c",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "შებოლილი თევზი",
+    "calories": 234,
+    "category": "seafood",
+    "code": "1dcdd8ce46b9556a70299adb",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ციმბირული ორაგული კეტა",
+    "calories": 110,
+    "category": "seafood",
+    "code": "f8df00cedd087bf8869128ec",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ცქიმურა",
+    "calories": 91,
+    "category": "seafood",
+    "code": "5cc6c33131e5a20ed56d232b",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ჭანარი",
+    "calories": 58,
+    "category": "seafood",
+    "code": "7b0343105fd9594a9e714880",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ჭიჭყინა",
+    "calories": 95,
+    "category": "seafood",
+    "code": "a053a3c3080020c8c0fa77d2",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ხამანწკა",
+    "calories": 66,
+    "category": "seafood",
+    "code": "436742a96008260b68cc48d9",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ხეკი",
+    "calories": 54,
+    "category": "seafood",
+    "code": "a188a8c72b001e9d42d987e3",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ხიზილალა შავი",
+    "calories": 203,
+    "category": "seafood",
+    "code": "2a5c1ad161e0744484b52b94",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ხიზილალა წითელი",
+    "calories": 251,
+    "category": "seafood",
+    "code": "32161bd4304c387052b13f1b",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "არაჟანი ასაწონი",
+    "calories": 160,
+    "category": "dairy",
+    "code": "70bd8cfb76a127b3b79233ee",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "მაწვნის წვნიანი",
+    "calories": 37,
+    "category": "dairy",
+    "code": "aff1864088df57b3adda6fc6",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "მაწონი ძროხის",
+    "calories": 64,
+    "category": "dairy",
+    "code": "c3aae181db1b933538b3549a",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ნაღების კარაქი",
+    "calories": 659,
+    "category": "dairy",
+    "code": "3a161ac594ea10c0541db86b",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ნაღების მარგარინი",
+    "calories": 585,
+    "category": "dairy",
+    "code": "25cc3b97dabf80393ace5897",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "რძე თხის",
+    "calories": 68,
+    "category": "dairy",
+    "code": "d9ceee678bc55b372c62b975",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "რძე მოხარშული",
+    "calories": 313,
+    "category": "dairy",
+    "code": "dbdd651444bc92269d7d4b4d",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "რძე შესქელებული",
+    "calories": 315,
+    "category": "dairy",
+    "code": "e1632b4121375b1da1ce26f4",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "რძე ძროხის",
+    "calories": 64,
+    "category": "dairy",
+    "code": "cd5b89a7b37857b09deb6cc1",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "რძე ძროხის უცხიმო",
+    "calories": 33,
+    "category": "dairy",
+    "code": "3056ae0416f59549e289e9b2",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "რძის ფხვნილი",
+    "calories": 479,
+    "category": "dairy",
+    "code": "909eabd7c15b7160370a18cd",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "რძის ფხვნილი უცხიმო",
+    "calories": 360,
+    "category": "dairy",
+    "code": "4adb871e90e148bc93a98a9b",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "უცხიმო ხაჭო",
+    "calories": 61,
+    "category": "dairy",
+    "code": "220e788ce0457a1edbebefea",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ყველი ბელორუსიის",
+    "calories": 342,
+    "category": "dairy",
+    "code": "35a96a08992efc2d31512cda",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ყველი ბრინზა ცხვრის",
+    "calories": 298,
+    "category": "dairy",
+    "code": "02eb073f404f094242c61304",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ყველი გერმანული",
+    "calories": 298,
+    "category": "dairy",
+    "code": "f5b349bbaa31e99062feddd9",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ყველი დანიური",
+    "calories": 284,
+    "category": "dairy",
+    "code": "0bc9adc3f819524a9f22c752",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ყველი ინგლისური ჩედერი",
+    "calories": 391,
+    "category": "dairy",
+    "code": "e973f88275a5e73469353b17",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ყველი იტალიური \"მოცარელა\"",
+    "calories": 299,
+    "category": "dairy",
+    "code": "a18a204920c09e494a3d65bc",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ყველი იტალიური პარმეზანი",
+    "calories": 382,
+    "category": "dairy",
+    "code": "c463834ea33f3b39b91abc69",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ყველი კასტრომიის",
+    "calories": 345,
+    "category": "dairy",
+    "code": "c720799db76758075126c5a1",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ყველი ლიტვური",
+    "calories": 258,
+    "category": "dairy",
+    "code": "eb6677fd3e1c7670301a47aa",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ყველი ლიტვური \"სვალია\"",
+    "calories": 370,
+    "category": "dairy",
+    "code": "af1e329bdf58a1071a0476ef",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ყველი ლიტვური ცხიმიანი",
+    "calories": 334,
+    "category": "dairy",
+    "code": "759c11653dd51cbdf4f9a902",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ყველი მდნარი",
+    "calories": 366,
+    "category": "dairy",
+    "code": "87b4ccb104cc4feb692b8fb8",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ყველი მოხაჭოებული უცხიმო",
+    "calories": 99,
+    "category": "dairy",
+    "code": "9ec3485b037fa160f6602490",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ყველი მოხაჭოებული ცხიმიანი",
+    "calories": 175,
+    "category": "dairy",
+    "code": "3e5830f399c0f31aa2f8575b",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ყველი რუსული",
+    "calories": 360,
+    "category": "dairy",
+    "code": "68562fecde43117df936ce21",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ყველი ფეტა",
+    "calories": 290,
+    "category": "dairy",
+    "code": "a097783d6d58f93911f359d0",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ყველი ფრანგული",
+    "calories": 346,
+    "category": "dairy",
+    "code": "dd766380a192721a712b32d7",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ყველი ფრანგული \"ცისფერი ობით\"",
+    "calories": 363,
+    "category": "dairy",
+    "code": "7fe2db74697bcb4dd586b9ef",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ყველი ფრანგული ბრი",
+    "calories": 329,
+    "category": "dairy",
+    "code": "a4954e73233f77af31d4733a",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ყველი ქარხნული",
+    "calories": 275,
+    "category": "dairy",
+    "code": "79452a1587cc139614e3773e",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ყველი შვეიცარული",
+    "calories": 346,
+    "category": "dairy",
+    "code": "6c302d6435cfc86f8b7efe1f",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ყველი შვეიცარული ემენტალი",
+    "calories": 380,
+    "category": "dairy",
+    "code": "f045a40ae5b1f1b71ccb07cf",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ყველი ცხვრის",
+    "calories": 370,
+    "category": "dairy",
+    "code": "f028ddfa10b74118409d3dd2",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ყველი ძხვისებური მოხარშული",
+    "calories": 352,
+    "category": "dairy",
+    "code": "323d3ca86c30955d37577f30",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ყველი ჰოლანდიური",
+    "calories": 357,
+    "category": "dairy",
+    "code": "dc480ee5c6433a346b006757",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ყველი ჰოლანდიური \"გაუდა\"",
+    "calories": 365,
+    "category": "dairy",
+    "code": "c609c7cae50d285408f60391",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ყველი ჰოლანდიური \"მააზდამი\"",
+    "calories": 314,
+    "category": "dairy",
+    "code": "c99742a88233ff04483106db",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ყველი ჰოლანდიური ედემი",
+    "calories": 313,
+    "category": "dairy",
+    "code": "7f425e70a43245387f9846e9",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ხაჭო ასაწონი",
+    "calories": 156,
+    "category": "dairy",
+    "code": "981766c24764ce8ce456a465",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ალუბლის მურაბა",
+    "calories": 297,
+    "category": "desserts",
+    "code": "ec90a3e2c65cbe344c8f1072",
+    "matches": 1,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ალუბლის ჩირი",
+    "calories": 291,
+    "category": "desserts",
+    "code": "c635d56160c3cdb6a0a6cafb",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ატმის ჩირი",
+    "calories": 275,
+    "category": "desserts",
+    "code": "42c2f1becbc76b4acde4fd4a",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ბლინი ხილით და შოკოლადით",
+    "calories": 350,
+    "category": "desserts",
+    "code": "01b9b779c8e489c989aeda12",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ბლის მურაბა",
+    "calories": 299,
+    "category": "desserts",
+    "code": "9c43867c8b40d177a313b8f6",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ბრაუნი",
+    "calories": 183,
+    "category": "desserts",
+    "code": "3ce39f80a85e7a313fdff730",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "გალეტი (ფხვიერი ნამცხვარი)",
+    "calories": 355,
+    "category": "desserts",
+    "code": "9732a64965282c11c3dade39",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "გარგლის ჩირი",
+    "calories": 284,
+    "category": "desserts",
+    "code": "fd991bcdefde47b52ca39eae",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "გოზინაყი",
+    "calories": 382,
+    "category": "desserts",
+    "code": "67ff5a2e8f4b77ec28b200f5",
+    "matches": 1,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "გრილიაჟი შოკოლადში",
+    "calories": 445,
+    "category": "desserts",
+    "code": "e7dbbd5271bcd8d1dd40d62f",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "დონატი",
+    "calories": 419,
+    "category": "desserts",
+    "code": "3f8323b890ecfd00a158840a",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ეკლერი ნაღებით",
+    "calories": 294,
+    "category": "desserts",
+    "code": "2ca4d4f522fbdac6a15c4b96",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ვაფლი შიგთავსით",
+    "calories": 421,
+    "category": "desserts",
+    "code": "d15cb1b8314914c32692746e",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ვაფლი შოკოლადში",
+    "calories": 435,
+    "category": "desserts",
+    "code": "eafad853c85fada021fa9a1e",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ვაშლის ნამცხვარი პეროგი",
+    "calories": 401,
+    "category": "desserts",
+    "code": "83326b5f81e9ad519a0f8b0e",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ვაშლის ჩირი",
+    "calories": 238,
+    "category": "desserts",
+    "code": "71122f3fd6739c46e9e043b1",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ვაშლის ჯემი",
+    "calories": 264,
+    "category": "desserts",
+    "code": "16ae2644c590c714338d579e",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ზეფირი",
+    "calories": 299,
+    "category": "desserts",
+    "code": "5d6fd67855a8e3c6fd520352",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "თათარა",
+    "calories": 75,
+    "category": "desserts",
+    "code": "108adf7560a94eecd4b4e575",
+    "matches": 1,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "თაფლაკვერი",
+    "calories": 356,
+    "category": "desserts",
+    "code": "d52e3fec37fa78e7a04a40a2",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "თაფლაკვერი ქიშმიშით",
+    "calories": 322,
+    "category": "desserts",
+    "code": "dd681ac8541702a2e1fce078",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "თაფლაკვერი შოკოლადის",
+    "calories": 374,
+    "category": "desserts",
+    "code": "6997699856e4c381d0a5daf9",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "თაფლი ნატურალური",
+    "calories": 308,
+    "category": "desserts",
+    "code": "afabe8cf7d8f40589f0e98fc",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "იდეალი",
+    "calories": 265,
+    "category": "desserts",
+    "code": "a6b2b9cae1d8b598f994bbf1",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ირისი",
+    "calories": 429,
+    "category": "desserts",
+    "code": "a8719dcd7351654933af36e2",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "კარამელი რძის შიგთავსით",
+    "calories": 354,
+    "category": "desserts",
+    "code": "13338a04ee18ca24367e5d4b",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "კარამელი ხილის შიგთავსით",
+    "calories": 348,
+    "category": "desserts",
+    "code": "066364ba80496c49b9338708",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "კექსი ქიშმიშით",
+    "calories": 302,
+    "category": "desserts",
+    "code": "a2e05a860a6450a0e3efee4b",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "კოლიო",
+    "calories": 335,
+    "category": "desserts",
+    "code": "418b4bf567e41a53c2334565",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "კრევეტი",
+    "calories": 74,
+    "category": "desserts",
+    "code": "2e2f6ba60408e9d14a2f3645",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "კრუასანი",
+    "calories": 326,
+    "category": "desserts",
+    "code": "1f955dcad82c896ec9600004",
+    "matches": 1,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "კურაგა",
+    "calories": 285,
+    "category": "desserts",
+    "code": "0430ea686fab313ba3617dd0",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ლეღვის მურაბა",
+    "calories": 230,
+    "category": "desserts",
+    "code": "497e9c48be770b8ba312a5a0",
+    "matches": 1,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ლეღვის ჩირი",
+    "calories": 264,
+    "category": "desserts",
+    "code": "6a984faad8c11a75157b684d",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "მარმელადი",
+    "calories": 296,
+    "category": "desserts",
+    "code": "b7a9f850b9e0b1dcd1a1e96d",
+    "matches": 1,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "მარწყვის მურაბა",
+    "calories": 309,
+    "category": "desserts",
+    "code": "d9b7296e478847524d5a36a5",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "მაფინები",
+    "calories": 360,
+    "category": "desserts",
+    "code": "a79fc4c92d048bb62d15148f",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "მოცხარის მურაბა",
+    "calories": 290,
+    "category": "desserts",
+    "code": "1dcce429dabe28937f13d3c2",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "მსხალის ჩირი",
+    "calories": 246,
+    "category": "desserts",
+    "code": "d778757b833cdfdbb5b475d3",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ნაპოლეონი",
+    "calories": 313,
+    "category": "desserts",
+    "code": "8d1a7d982ce20a7fe848f864",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ნაყინი პლომბის",
+    "calories": 187,
+    "category": "desserts",
+    "code": "3d1f6b6582970e9d1242633d",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ნაყინი ხილის",
+    "calories": 102,
+    "category": "desserts",
+    "code": "444ae54e3e9dc806b836b125",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ორცხობილა ასაწონი",
+    "calories": 417,
+    "category": "desserts",
+    "code": "2f620f8189c14c4fd9e6a747",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ორცხობილა ვანილით",
+    "calories": 371,
+    "category": "desserts",
+    "code": "9556ceafdbfb4ab218d7d22a",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ორცხობილა კაკაოს",
+    "calories": 431,
+    "category": "desserts",
+    "code": "8ab3bbe0df96125fd14828d4",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ორცხობილა ნიგვზით შოკოლადში",
+    "calories": 457,
+    "category": "desserts",
+    "code": "21f09a68bd20ebbad9a8878a",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ორცხობილა ქოქოსის",
+    "calories": 429,
+    "category": "desserts",
+    "code": "b2e2619a0111e9fe793d11d6",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ორცხობილა შოკოლადის",
+    "calories": 412,
+    "category": "desserts",
+    "code": "b6ccf537f2749ce52d23ed31",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ორცხობილა შოკოლადში",
+    "calories": 446,
+    "category": "desserts",
+    "code": "35e660a6bf57c52b6c612d3c",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ორცხობილა ცუკატებით",
+    "calories": 384,
+    "category": "desserts",
+    "code": "7d325209133cc509899ed5e3",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ორცხობილა ხილის შიგთავსით",
+    "calories": 399,
+    "category": "desserts",
+    "code": "f7e91fd64033ecdd12ffbef0",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "პასკა",
+    "calories": 360,
+    "category": "desserts",
+    "code": "09a91c5d4c105ae6e2c90d68",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "პონჩიკი",
+    "calories": 376,
+    "category": "desserts",
+    "code": "8653bcfa21f2cec70d9f92cb",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ჟელატინი",
+    "calories": 300,
+    "category": "desserts",
+    "code": "7eba30d45a597aff916f0637",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ჟოლოს მურაბა",
+    "calories": 284,
+    "category": "desserts",
+    "code": "540d143ad88fe20a54c55e59",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "რულეტი შოკოლადით",
+    "calories": 315,
+    "category": "desserts",
+    "code": "b6d1e5563ed3abdc22d86ad3",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "რულეტი ჯემით",
+    "calories": 288,
+    "category": "desserts",
+    "code": "efae27a8cf2e09e3688bbbdf",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "სამარხვო ტორტი ნიგვზით",
+    "calories": 159,
+    "category": "desserts",
+    "code": "8599a177397c0c547d9b80fa",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "სამარხვო ტორტი ხილით",
+    "calories": 145,
+    "category": "desserts",
+    "code": "8f0783449741abba87678eb8",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ტარტალეტკა",
+    "calories": 422,
+    "category": "desserts",
+    "code": "3c61804a8722288dcdf1ef5b",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ტირამისუ",
+    "calories": 282,
+    "category": "desserts",
+    "code": "3c5662cae9019c924f6ceb20",
+    "matches": 1,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ტკბილი ფალავი",
+    "calories": 354,
+    "category": "desserts",
+    "code": "a4a5d190436b9a9d659c2776",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ტორტი შოკოლადის",
+    "calories": 488,
+    "category": "desserts",
+    "code": "e04f3c3bd18be815bed6ee76",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ტორტი ხილის",
+    "calories": 355,
+    "category": "desserts",
+    "code": "9dc81afd4a037aba56eb4540",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ტორტის ბისკვიტი",
+    "calories": 344,
+    "category": "desserts",
+    "code": "86b0e6903848ad0a923f0e55",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ტრუბოჩკა",
+    "calories": 454,
+    "category": "desserts",
+    "code": "decbad30fd80634095755fb4",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ტყლაპი",
+    "calories": 305,
+    "category": "desserts",
+    "code": "9391b0e37193b70a411d436a",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ფეტვის ფუნთუშა",
+    "calories": 272,
+    "category": "desserts",
+    "code": "0a3cf0064281318c9e69b209",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ფინიკი ინდისხურმა",
+    "calories": 281,
+    "category": "desserts",
+    "code": "f2cd85e59477dc47b1cccb47",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ფუნთუშა",
+    "calories": 243,
+    "category": "desserts",
+    "code": "1249f5dfc51a048c40e9ce88",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ფუნთუშა თხილით გულსართით",
+    "calories": 420,
+    "category": "desserts",
+    "code": "15993ed75686bcdf12a58d1a",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ფუნთუშა ჯემით",
+    "calories": 220,
+    "category": "desserts",
+    "code": "2505e78f88aeab15d6357a1e",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ფუნთუშის ქადა",
+    "calories": 285,
+    "category": "desserts",
+    "code": "353f949fd582c17e3bccd267",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ქადა",
+    "calories": 304,
+    "category": "desserts",
+    "code": "8293b61f3ea7e51fc77a78f7",
+    "matches": 1,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ქერის ბურბუშელა",
+    "calories": 355,
+    "category": "desserts",
+    "code": "afdbe1f8215edc22a6d96957",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ქიშმიში",
+    "calories": 277,
+    "category": "desserts",
+    "code": "404e6438fcfcb3a2036238e0",
+    "matches": 1,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ყავა ნაყინით",
+    "calories": 100,
+    "category": "desserts",
+    "code": "8390cc78e16c7e14a0ed1012",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "შავი ქლიაბის ჯემი",
+    "calories": 265,
+    "category": "desserts",
+    "code": "f4c8949d504b1fdb9a59662d",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "შავი ქლიავის ჩირი",
+    "calories": 227,
+    "category": "desserts",
+    "code": "af876e5616da5fb5d38822ab",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "შავი შოკოლადი",
+    "calories": 549,
+    "category": "desserts",
+    "code": "c6e97d58328c9e75403b5fae",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "შვრიის ფუნთუშა",
+    "calories": 304,
+    "category": "desserts",
+    "code": "8cea6c08d4501c59ddcd528f",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "შინდის მურაბა",
+    "calories": 294,
+    "category": "desserts",
+    "code": "199e3f795d5b4e97a845faad",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "შოკოლადი ( მერცხალი)",
+    "calories": 364,
+    "category": "desserts",
+    "code": "ab0d050f5ea0a007aa54f13e",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "შოკოლადი მარმელადით",
+    "calories": 341,
+    "category": "desserts",
+    "code": "a933938353aa333b9c1e0d06",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "შოკოლადის კანფეტები (ბანბანერკის)",
+    "calories": 549,
+    "category": "desserts",
+    "code": "dce34fc9533be82eceb2fa1b",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "შოკოლადის ნაყინი",
+    "calories": 216,
+    "category": "desserts",
+    "code": "571bb514e974c045f959366d",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ჩურჩხელა",
+    "calories": 250,
+    "category": "desserts",
+    "code": "662e3493d838db7dea2fb36c",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ხალვა მზესუმზირით",
+    "calories": 546,
+    "category": "desserts",
+    "code": "de036df8b95921850e4f7d78",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ხალვა მიწისთხილით",
+    "calories": 546,
+    "category": "desserts",
+    "code": "9218bac1f72f141f6d808bc0",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ბაგეტი ფრანგული პური",
+    "calories": 283,
+    "category": "bakery",
+    "code": "30c57f0b347990f1d0dae12f",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "პური ბოროდინული",
+    "calories": 201,
+    "category": "bakery",
+    "code": "a51cd1f52c556748c823751e",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "პური თონის",
+    "calories": 235,
+    "category": "bakery",
+    "code": "2a21613a98215c6762558472",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "პური მხნეობა",
+    "calories": 200,
+    "category": "bakery",
+    "code": "2d0291694b45e37f5022f553",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "პური სახლში გამომცხვარი",
+    "calories": 305,
+    "category": "bakery",
+    "code": "d0d1a84a86ada2d1f94bdf87",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "სომხური ლავაში",
+    "calories": 230,
+    "category": "bakery",
+    "code": "414077321ce78d09dde99d82",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ხალა ებრაული პური",
+    "calories": 332,
+    "category": "bakery",
+    "code": "8331c9fa94d0057f16189b26",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ხორბლის პური 1 ხარისხის ფქვილით",
+    "calories": 226,
+    "category": "bakery",
+    "code": "fce2e9ebdf505459041aae59",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ხორბლის პური 2 ხარისხის ფქვილით",
+    "calories": 320,
+    "category": "bakery",
+    "code": "e0fa9a029eda4458d9e94e1a",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ხორბლის პური უმაღლესი ხარისხის ფქვილით",
+    "calories": 233,
+    "category": "bakery",
+    "code": "1c0bbbabc6e9f2a74b59cf34",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ხორბლის ფქვილი 1 ხარისხის",
+    "calories": 300,
+    "category": "bakery",
+    "code": "42826d11de453e7185d7e528",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ხორბლის ფქვილი 2 ხარისხის",
+    "calories": 292,
+    "category": "bakery",
+    "code": "32de47e126016a847ccf0b54",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ხორბლის ფქვილი უმაღლესი ხარისხის",
+    "calories": 320,
+    "category": "bakery",
+    "code": "bf2cb87db75dd4ff4847a379",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ხორბლის ქატო",
+    "calories": 154,
+    "category": "bakery",
+    "code": "a9d6ebf7d211520d841838d7",
+    "matches": 1,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ალუბლის წვენი",
+    "calories": 45,
+    "category": "beverages",
+    "code": "b6cd616de821fc2ddabfb643",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ანანასის წვენი",
+    "calories": 48,
+    "category": "beverages",
+    "code": "9d741c585db7cb99cdc99a00",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "არაყი ჭაჭა ჩამოსასხმელი",
+    "calories": 300,
+    "category": "beverages",
+    "code": "c01f63e9993c563b441e310f",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ატმის წვენი",
+    "calories": 48,
+    "category": "beverages",
+    "code": "60899db4dd0f68e94a7e1a3e",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ბალის წვენი",
+    "calories": 59,
+    "category": "beverages",
+    "code": "05279c8fa71a5e26d88b8567",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ბანანის წვენი",
+    "calories": 60,
+    "category": "beverages",
+    "code": "e7dbe081ff8e435b6756d443",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ბეილისი",
+    "calories": 262,
+    "category": "beverages",
+    "code": "e6985cfd39669ffaae64c78b",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ბროწეულის წვენი",
+    "calories": 52,
+    "category": "beverages",
+    "code": "f700a7ed291935a3ab5ea035",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "გარგარის წვენი",
+    "calories": 46,
+    "category": "beverages",
+    "code": "0ed94aa0b1dbf7ec3955d31c",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "გლიტვეინი",
+    "calories": 430,
+    "category": "beverages",
+    "code": "e7af1e14c87bcf206da92616",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "გრეიფრუტის წვენი",
+    "calories": 40,
+    "category": "beverages",
+    "code": "21ce17ef555ad33c29edb8fa",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ვაშლის წვენი",
+    "calories": 42,
+    "category": "beverages",
+    "code": "4b95f71f14fa4be76fd97303",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ვისკი",
+    "calories": 237,
+    "category": "beverages",
+    "code": "5c473353a8a17814e7779273",
+    "matches": 1,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "კოკა-კოლა",
+    "calories": 42,
+    "category": "beverages",
+    "code": "dd9242e6df01962604079b3a",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "კომშის წვენი",
+    "calories": 30,
+    "category": "beverages",
+    "code": "0d718881fcac7937771986f0",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "კონიაკი",
+    "calories": 239,
+    "category": "beverages",
+    "code": "68036de6bff5fe9fe2a01f16",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ლიმონის წვენი",
+    "calories": 30,
+    "category": "beverages",
+    "code": "f02af093d79dd31b96c25c49",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ლუდი ჩამოსასხმელი",
+    "calories": 46,
+    "category": "beverages",
+    "code": "b74d32a023b2984a26c1085b",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "მანგოს წვენი",
+    "calories": 55,
+    "category": "beverages",
+    "code": "9f44c56f5bbadcce84d963ad",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "მანდარინის წვენი",
+    "calories": 35,
+    "category": "beverages",
+    "code": "3a45801b1c192410bd02ab4f",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "მარტინი",
+    "calories": 139,
+    "category": "beverages",
+    "code": "594f33d6a94e62339764255c",
+    "matches": 1,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "მინერალური წყლები",
+    "calories": 0,
+    "category": "beverages",
+    "code": "af983e08073151a994fbb99c",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "მსხლის წვენი",
+    "calories": 33,
+    "category": "beverages",
+    "code": "9090ebda92aeddd4ce5767fc",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "მჩხვლეტავი ასთაკვი",
+    "calories": 87,
+    "category": "beverages",
+    "code": "3f28b470f0ea1bdc38296908",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ნავაგა",
+    "calories": 77,
+    "category": "beverages",
+    "code": "d4be96d2b74f8d0d104a0579",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "პეპსიკოლა",
+    "calories": 42,
+    "category": "beverages",
+    "code": "92b31bf1b58c0d13a2213d84",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ტეკილა",
+    "calories": 237,
+    "category": "beverages",
+    "code": "48167367179332deb5994e56",
+    "matches": 1,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ფორთოხალის წვენი",
+    "calories": 43,
+    "category": "beverages",
+    "code": "b81572e865ea88c49ca999ef",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ქლიავის წვენი",
+    "calories": 48,
+    "category": "beverages",
+    "code": "9156da928be8bcc7b7d4c4a3",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ღვინო თეთრი ჩამოსასხმელი",
+    "calories": 66,
+    "category": "beverages",
+    "code": "a3d20821fc2a1b547c3f30cd",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ღვინო წითელი ჩამოსასხმელი",
+    "calories": 76,
+    "category": "beverages",
+    "code": "beff4ad6b5e12f196d8b4012",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ყურძენის წვენი",
+    "calories": 44,
+    "category": "beverages",
+    "code": "8eeec86c85d208437339c145",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "შავი მოცხარის წვენი",
+    "calories": 53,
+    "category": "beverages",
+    "code": "dbd1a5ea638eb8d6d7444d2e",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "შამპანური",
+    "calories": 96,
+    "category": "beverages",
+    "code": "3686c594d4b7442cbe0eca16",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ჩაი უშაქრო",
+    "calories": 0,
+    "category": "beverages",
+    "code": "f69e4eb67149b749ea0c1072",
+    "matches": 0,
+    "approved": false,
+    "englishName": ""
+  },
+  {
+    "name": "ჯინი",
+    "calories": 243,
+    "category": "beverages",
+    "code": "b7896c9f56bb5db2e31f8434",
+    "matches": 1,
+    "approved": false,
+    "englishName": ""
+  }
+]

@@ -21,6 +21,7 @@ enum FoodDataType {
 }
 
 enum FoodSource {
+  LOCAL_REFERENCE
   USDA
   OPEN_FOOD_FACTS
   CUSTOM

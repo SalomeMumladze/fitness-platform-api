@@ -1,6 +1,6 @@
-import { Type } from 'class-transformer';
-
+import { Transform, Type } from 'class-transformer';
 import {
+  IsBoolean,
   IsEnum,
   IsInt,
   IsNumber,
@@ -10,9 +10,13 @@ import {
   MaxLength,
   Min,
 } from 'class-validator';
-import { Transform } from 'class-transformer';
-import { IsBoolean } from 'class-validator';
-import { Language, FoodPreparation } from '../../../generated/prisma/client';
+
+import {
+  Language,
+  FoodPreparation,
+  FoodSource,
+  FoodDataType,
+} from '../../../generated/prisma/client';
 
 export enum FoodSort {
   CREATED_AT = 'createdAt',
@@ -20,12 +24,19 @@ export enum FoodSort {
   PROTEIN = 'protein',
   CARBOHYDRATES = 'carbohydrates',
   FAT = 'fat',
+  FIBER = 'fiber',
+  SUGAR = 'sugar',
 }
 
 export enum FoodSortOrder {
   ASC = 'asc',
   DESC = 'desc',
 }
+
+const QueryBoolean = () =>
+  Transform(({ value }) =>
+    value === 'true' ? true : value === 'false' ? false : value,
+  );
 
 export class GetFoodsQueryDto {
   @IsEnum(Language)
@@ -42,8 +53,22 @@ export class GetFoodsQueryDto {
   category?: string;
 
   @IsOptional()
+  @IsEnum(FoodSource)
+  source?: FoodSource;
+
+  @IsOptional()
+  @IsEnum(FoodDataType)
+  dataType?: FoodDataType;
+
+  @IsOptional()
   @IsEnum(FoodPreparation)
   preparation?: FoodPreparation;
+
+  @IsOptional()
+  @Type(() => Number)
+  @IsNumber()
+  @Min(0)
+  minCalories?: number;
 
   @IsOptional()
   @Type(() => Number)
@@ -61,7 +86,25 @@ export class GetFoodsQueryDto {
   @Type(() => Number)
   @IsNumber()
   @Min(0)
+  maxProtein?: number;
+
+  @IsOptional()
+  @Type(() => Number)
+  @IsNumber()
+  @Min(0)
+  minCarbohydrates?: number;
+
+  @IsOptional()
+  @Type(() => Number)
+  @IsNumber()
+  @Min(0)
   maxCarbohydrates?: number;
+
+  @IsOptional()
+  @Type(() => Number)
+  @IsNumber()
+  @Min(0)
+  minFat?: number;
 
   @IsOptional()
   @Type(() => Number)
@@ -70,11 +113,43 @@ export class GetFoodsQueryDto {
   maxFat?: number;
 
   @IsOptional()
-  @Transform(({ value }) =>
-    value === 'true' ? true : value === 'false' ? false : value,
-  )
+  @Type(() => Number)
+  @IsNumber()
+  @Min(0)
+  minFiber?: number;
+
+  @IsOptional()
+  @Type(() => Number)
+  @IsNumber()
+  @Min(0)
+  maxFiber?: number;
+
+  @IsOptional()
+  @Type(() => Number)
+  @IsNumber()
+  @Min(0)
+  minSugar?: number;
+
+  @IsOptional()
+  @Type(() => Number)
+  @IsNumber()
+  @Min(0)
+  maxSugar?: number;
+
+  @IsOptional()
+  @QueryBoolean()
   @IsBoolean()
-  favoritesOnly: boolean = false;
+  favoritesOnly = false;
+
+  @IsOptional()
+  @QueryBoolean()
+  @IsBoolean()
+  customOnly = false;
+
+  @IsOptional()
+  @QueryBoolean()
+  @IsBoolean()
+  verifiedOnly = false;
 
   @IsEnum(FoodSort)
   sortBy: FoodSort = FoodSort.CREATED_AT;
@@ -93,11 +168,4 @@ export class GetFoodsQueryDto {
   @Min(1)
   @Max(100)
   limit = 30;
-
-  @IsOptional()
-  @Transform(({ value }) =>
-    value === 'true' ? true : value === 'false' ? false : value,
-  )
-  @IsBoolean()
-  customOnly = false;
 }

@@ -24,7 +24,9 @@
     "db:validate": "prisma validate --config prisma7.config.ts",
     "foods:import:usda": "tsx scripts/foods/usda/import.ts",
     "foods:translate": "tsx scripts/foods/usda/translate.cli.ts",
-    "foods:import:georgian": "tsx scripts/foods/georgian/import.ts"
+    "foods:import:georgian": "tsx scripts/foods/georgian/import.ts",
+    "foods:import:local": "tsx scripts/foods/local/import.ts",
+    "foods:prepare:local": "tsx scripts/foods/local/prepare-review.ts"
   },
   "dependencies": {
     "@nestjs/common": "^11.0.1",
