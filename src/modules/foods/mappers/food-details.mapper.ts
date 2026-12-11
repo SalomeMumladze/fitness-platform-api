@@ -4,7 +4,19 @@ import type { FoodDetailsDto } from '../dto/food-details.dto';
 
 import { mapFoodListItem, foodListSelect } from './food-list.mapper';
 
-// Select all fields required by the food details page.
+const translationWhere = (language: Language) => ({
+  language: {
+    in: [language, Language.EN],
+  },
+});
+
+const getTranslation = <T extends { language: Language }>(
+  translations: T[],
+  language: Language,
+): T | undefined =>
+  translations.find((item) => item.language === language) ??
+  translations.find((item) => item.language === Language.EN);
+
 export const foodDetailsSelect = (language: Language) =>
   ({
     ...foodListSelect(language),
@@ -14,7 +26,6 @@ export const foodDetailsSelect = (language: Language) =>
     sourceUrl: true,
     externalId: true,
 
-    // Select nutritional values and localized nutrient names.
     nutrients: {
       select: {
         amount: true,
@@ -26,8 +37,9 @@ export const foodDetailsSelect = (language: Language) =>
             unit: true,
 
             translations: {
-              where: { language },
+              where: translationWhere(language),
               select: {
+                language: true,
                 name: true,
                 description: true,
               },
@@ -39,7 +51,6 @@ export const foodDetailsSelect = (language: Language) =>
       orderBy: [{ nutrient: { sortOrder: 'asc' } }, { id: 'asc' }],
     },
 
-    // Select available serving sizes.
     servings: {
       select: {
         id: true,
@@ -48,8 +59,9 @@ export const foodDetailsSelect = (language: Language) =>
         isDefault: true,
 
         translations: {
-          where: { language },
+          where: translationWhere(language),
           select: {
+            language: true,
             name: true,
           },
         },
@@ -58,7 +70,6 @@ export const foodDetailsSelect = (language: Language) =>
       orderBy: [{ isDefault: 'desc' }, { grams: 'asc' }, { id: 'asc' }],
     },
 
-    // Select allergen information.
     allergens: {
       select: {
         presence: true,
@@ -68,8 +79,9 @@ export const foodDetailsSelect = (language: Language) =>
             code: true,
 
             translations: {
-              where: { language },
+              where: translationWhere(language),
               select: {
+                language: true,
                 name: true,
               },
             },
@@ -79,47 +91,53 @@ export const foodDetailsSelect = (language: Language) =>
     },
   }) satisfies Prisma.FoodSelect;
 
-// Infer the selected Prisma record type.
 type FoodDetailsRecord = Prisma.FoodGetPayload<{
   select: ReturnType<typeof foodDetailsSelect>;
 }>;
 
-// Transform the complete food record.
-export const mapFoodDetails = (food: FoodDetailsRecord): FoodDetailsDto => ({
-  ...mapFoodListItem(food),
+export const mapFoodDetails = (
+  food: FoodDetailsRecord,
+  language: Language,
+): FoodDetailsDto => ({
+  ...mapFoodListItem(food, language),
 
   barcode: food.barcode,
   source: food.source,
   sourceUrl: food.sourceUrl,
   externalId: food.externalId,
 
-  nutrients: food.nutrients.map(({ amount, nutrient }) => ({
-    code: nutrient.code,
+  nutrients: food.nutrients.map(({ amount, nutrient }) => {
+    const translation = getTranslation(nutrient.translations, language);
 
-    name: nutrient.translations[0]?.name ?? nutrient.code,
+    return {
+      code: nutrient.code,
+      name: translation?.name ?? nutrient.code,
+      description: translation?.description ?? null,
+      group: nutrient.group,
+      unit: nutrient.unit,
+      amount,
+    };
+  }),
 
-    description: nutrient.translations[0]?.description ?? null,
+  servings: food.servings.map((serving) => {
+    const translation = getTranslation(serving.translations, language);
 
-    group: nutrient.group,
-    unit: nutrient.unit,
-    amount,
-  })),
+    return {
+      id: serving.id,
+      code: serving.code,
+      name: translation?.name ?? serving.code,
+      grams: serving.grams,
+      isDefault: serving.isDefault,
+    };
+  }),
 
-  servings: food.servings.map((serving) => ({
-    id: serving.id,
-    code: serving.code,
+  allergens: food.allergens.map(({ presence, allergen }) => {
+    const translation = getTranslation(allergen.translations, language);
 
-    name: serving.translations[0]?.name ?? serving.code,
-
-    grams: serving.grams,
-    isDefault: serving.isDefault,
-  })),
-
-  allergens: food.allergens.map(({ presence, allergen }) => ({
-    code: allergen.code,
-
-    name: allergen.translations[0]?.name ?? allergen.code,
-
-    presence,
-  })),
+    return {
+      code: allergen.code,
+      name: translation?.name ?? allergen.code,
+      presence,
+    };
+  }),
 });

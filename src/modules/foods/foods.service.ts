@@ -84,6 +84,6 @@ export class FoodsService {
       throw new NotFoundException('Food not found.');
     }
 
-    return mapFoodDetails(food);
+    return mapFoodDetails(food, language);
   }
 }
