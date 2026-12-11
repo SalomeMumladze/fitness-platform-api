@@ -46,7 +46,7 @@ export class FoodsService {
     const totalPages = Math.ceil(total / limit);
 
     return {
-      items: records.map(mapFoodListItem),
+      items: records.map((food) => mapFoodListItem(food, language)),
 
       pagination: {
         total,
@@ -74,10 +74,6 @@ export class FoodsService {
 
         category: {
           isActive: true,
-        },
-
-        translations: {
-          some: { language },
         },
       },
 

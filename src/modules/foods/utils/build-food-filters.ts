@@ -29,11 +29,6 @@ export const buildFoodFilters = (
 
     {
       isActive: true,
-
-      translations: {
-        some: { language },
-      },
-
       category: {
         isActive: true,
       },
@@ -47,8 +42,6 @@ export const buildFoodFilters = (
         {
           translations: {
             some: {
-              language,
-
               OR: [
                 {
                   name: {
@@ -145,10 +138,7 @@ export const buildFoodOrderBy = (
   const { sortBy, sortOrder } = query;
 
   if (sortBy === FoodSort.CREATED_AT) {
-    return [
-      { createdAt: sortOrder },
-      { id: 'asc' },
-    ];
+    return [{ createdAt: sortOrder }, { id: 'asc' }];
   }
 
   return [

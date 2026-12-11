@@ -21,8 +21,13 @@ export const foodListSelect = (language: Language) =>
     ownerId: true,
 
     translations: {
-      where: { language },
+      where: {
+        language: {
+          in: [language, Language.EN],
+        },
+      },
       select: {
+        language: true,
         name: true,
         description: true,
       },
@@ -35,8 +40,13 @@ export const foodListSelect = (language: Language) =>
         imageUrl: true,
 
         translations: {
-          where: { language },
+          where: {
+            language: {
+              in: [language, Language.EN],
+            },
+          },
           select: {
+            language: true,
             name: true,
             description: true,
           },
@@ -51,9 +61,17 @@ type FoodListRecord = Prisma.FoodGetPayload<{
 }>;
 
 // Transform the database record into a flat API response.
-export const mapFoodListItem = (food: FoodListRecord): FoodListItemDto => {
-  const translation = food.translations[0];
-  const categoryTranslation = food.category.translations[0];
+export const mapFoodListItem = (
+  food: FoodListRecord,
+  language: Language,
+): FoodListItemDto => {
+  const translation =
+    food.translations.find((item) => item.language === language) ??
+    food.translations.find((item) => item.language === Language.EN);
+
+  const categoryTranslation =
+    food.category.translations.find((item) => item.language === language) ??
+    food.category.translations.find((item) => item.language === Language.EN);
 
   return {
     id: food.id,
