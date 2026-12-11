@@ -1,7 +1,10 @@
 model FoodCategory {
-  id        String  @id @default(uuid()) @db.Uuid
-  slug      String  @unique
-  imageUrl  String?
+  id   String @id @default(uuid()) @db.Uuid
+  slug String @unique
+
+  icon     String?
+  imageUrl String?
+
   sortOrder Int     @default(0)
   isActive  Boolean @default(true)
 

@@ -8,6 +8,24 @@ enum FoodPreparation {
   DRIED
   PROCESSED
   OTHER
+  UNKNOWN
+}
+
+enum FoodDataType {
+  FOUNDATION
+  SR_LEGACY
+  SURVEY
+  BRANDED
+  CUSTOM
+  OTHER
+}
+
+enum FoodSource {
+  USDA
+  OPEN_FOOD_FACTS
+  CUSTOM
+  VERIFIED_RECIPE
+  GEORGIAN
 }
 
 enum NutrientGroup {
@@ -16,6 +34,9 @@ enum NutrientGroup {
   VITAMIN
   MINERAL
   OTHER
+  AMINO_ACID
+  FATTY_ACID
+  CARBOHYDRATE
 }
 
 enum NutrientUnit {
@@ -24,11 +45,31 @@ enum NutrientUnit {
   G
   MG
   MCG
+  IU
+  MCG_RE
+  MG_ATE
+  MG_GAE
+  UMOL_TE
+  PH
+  SP_GR
+  OTHER
 }
 
-enum FoodSource {
-  USDA
+enum TranslationSource {
+  ORIGINAL
+  AUTOMATIC
+  MANUAL
+}
+
+enum TranslationStatus {
+  PENDING
+  TRANSLATED
+  VERIFIED
+  FAILED
+}
+
+enum FoodImageSource {
+  UPLOAD
   OPEN_FOOD_FACTS
-  CUSTOM
-  VERIFIED_RECIPE
+  WIKIMEDIA
 }

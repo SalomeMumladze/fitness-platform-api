@@ -3,13 +3,26 @@ model Food {
   categoryId String @db.Uuid
   slug       String @unique
 
-  imageUrl String?
-  brand    String?
-  barcode  String?
+  // Image metadata
+  imageUrl         String?
+  thumbnailUrl     String?
+  imageSource      FoodImageSource?
+  imageSourceUrl   String?
+  imageAttribution String?
+  imageLicense     String?
 
-  preparation FoodPreparation @default(RAW)
+  // Product information
+  brand          String?
+  barcode        String?
+  marketCountry  String?
+  publishedAt    DateTime?
+  discontinuedAt DateTime?
 
-  // Nutritional values per 100 grams.
+  // Classification
+  preparation FoodPreparation @default(UNKNOWN)
+  dataType    FoodDataType    @default(OTHER)
+
+  // Nutritional values per 100 grams
   calories      Float?
   protein       Float?
   carbohydrates Float?
@@ -17,23 +30,30 @@ model Food {
   fiber         Float?
   sugar         Float?
 
-  source     FoodSource
-  externalId String?
-  sourceUrl  String?
+  // Source and import metadata
+  source          FoodSource
+  externalId      String?
+  sourceUrl       String?
+  importedAt      DateTime?
+  sourceUpdatedAt DateTime?
 
+  // Status
   isVerified Boolean @default(false)
   isActive   Boolean @default(true)
 
+  // Ownership
+  ownerId String? @db.Uuid
+  owner   User?   @relation("CustomFoods", fields: [ownerId], references: [id], onDelete: Cascade)
+
+  // Relations
   category     FoodCategory      @relation(fields: [categoryId], references: [id])
   translations FoodTranslation[]
   nutrients    FoodNutrient[]
   servings     FoodServing[]
   allergens    FoodAllergen[]
+  favorites    FavoriteFood[]
 
-  favorites FavoriteFood[]
-  ownerId   String?        @db.Uuid
-  owner     User?          @relation("CustomFoods", fields: [ownerId], references: [id], onDelete: Cascade)
-
+  // Timestamps
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -44,5 +64,6 @@ model Food {
   @@index([calories])
   @@index([protein])
   @@index([isActive, categoryId])
+  @@index([source, dataType])
   @@map("foods")
 }

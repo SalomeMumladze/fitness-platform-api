@@ -23,7 +23,6 @@ export class FoodsController {
 
   // Return complete food details by UUID.
   @Get('details/:id')
-  @Get('details/:id')
   findOne(
     @Param('id', ParseUUIDPipe) id: string,
     @Query() query: GetFoodQueryDto,
