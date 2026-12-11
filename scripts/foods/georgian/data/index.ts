@@ -1,4 +1,10 @@
 import { bakeryFoods } from './bakery';
-import type { GeorgianFood } from '../georgian.types';
-
-export const georgianFoods: GeorgianFood[] = [...bakeryFoods];
+import { dumplingsFoods } from './dumplings';
+import { meatFoods } from './meat';
+import { vegetablesFoods } from './vegetables';
+import { soupsFoods } from './soups';
+import { dairyFoods } from './dairy';
+import { saucesFoods } from './sauces';
+import { dessertsFoods } from './desserts';
+import { otherFoods } from './other';
+export const georgianFoods = [...bakeryFoods,...dumplingsFoods,...meatFoods,...vegetablesFoods,...soupsFoods,...dairyFoods,...saucesFoods,...dessertsFoods,...otherFoods];
