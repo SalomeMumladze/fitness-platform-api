@@ -1,7 +1,6 @@
 import { Injectable } from '@nestjs/common';
 
 import { PrismaService } from '../../../prisma/prisma.service';
-
 import { Language } from '../../../generated/prisma/client';
 
 import type { FoodCategoryDto } from '../dto/food-list-item.dto';
@@ -12,7 +11,6 @@ import { buildFoodAccess } from '../custom/utils/build-food-access';
 export class CategoriesService {
   constructor(private readonly prisma: PrismaService) {}
 
-  // Return active and localized categories with accessible food counts.
   async findAll(
     language: Language,
     userId: string,
@@ -20,20 +18,22 @@ export class CategoriesService {
     const categories = await this.prisma.foodCategory.findMany({
       where: {
         isActive: true,
-
-        translations: {
-          some: { language },
-        },
       },
 
       select: {
         id: true,
         slug: true,
         imageUrl: true,
+        icon: true,
 
         translations: {
-          where: { language },
+          where: {
+            language: {
+              in: [Language.KA, Language.EN],
+            },
+          },
           select: {
+            language: true,
             name: true,
             description: true,
           },
@@ -44,33 +44,33 @@ export class CategoriesService {
             foods: {
               where: {
                 isActive: true,
-
                 ...buildFoodAccess(userId),
-
-                translations: {
-                  some: { language },
-                },
               },
             },
           },
         },
       },
 
-      orderBy: [{ sortOrder: 'asc' }, { slug: 'asc' }],
+      orderBy: [
+        { sortOrder: 'asc' },
+        { slug: 'asc' },
+      ],
     });
 
-    return categories.flatMap(({ translations, _count, ...category }) => {
-      const translation = translations[0];
+    return categories.map(
+      ({ translations, _count, ...category }) => {
+        const translation =
+          translations.find((item) => item.language === language) ??
+          translations.find((item) => item.language === Language.EN) ??
+          translations[0];
 
-      return translation
-        ? [
-            {
-              ...category,
-              ...translation,
-              foodCount: _count.foods,
-            },
-          ]
-        : [];
-    });
+        return {
+          ...category,
+          name: translation?.name ?? category.slug,
+          description: translation?.description ?? null,
+          foodCount: _count.foods,
+        };
+      },
+    );
   }
 }

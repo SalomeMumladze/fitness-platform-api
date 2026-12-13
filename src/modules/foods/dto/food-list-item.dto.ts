@@ -1,4 +1,8 @@
-import type { FoodPreparation } from '../../../generated/prisma/client';
+import type {
+  FoodPreparation,
+  FoodSource,
+  FoodDataType,
+} from '../../../generated/prisma/client';
 
 export interface FoodCategoryDto {
   id: string;
@@ -6,6 +10,7 @@ export interface FoodCategoryDto {
   name: string;
   description: string | null;
   imageUrl: string | null;
+  icon: string | null;
   foodCount?: number;
 }
 
@@ -26,6 +31,8 @@ export interface FoodListItemDto extends FoodNutritionDto {
   imageUrl: string | null;
   brand: string | null;
   preparation: FoodPreparation;
+  source: FoodSource;
+  dataType: FoodDataType;
   servingGrams: number;
   isVerified: boolean;
   category: FoodCategoryDto;

@@ -2,7 +2,6 @@ import { Language, Prisma } from '../../../generated/prisma/client';
 
 import type { FoodListItemDto } from '../dto/food-list-item.dto';
 
-// Select only fields required by the food list.
 export const foodListSelect = (language: Language) =>
   ({
     id: true,
@@ -10,6 +9,8 @@ export const foodListSelect = (language: Language) =>
     imageUrl: true,
     brand: true,
     preparation: true,
+    source: true,
+    dataType: true,
     isVerified: true,
 
     calories: true,
@@ -18,12 +19,13 @@ export const foodListSelect = (language: Language) =>
     fat: true,
     fiber: true,
     sugar: true,
+
     ownerId: true,
 
     translations: {
       where: {
         language: {
-          in: [language, Language.EN],
+          in: [Language.KA, Language.EN],
         },
       },
       select: {
@@ -38,11 +40,12 @@ export const foodListSelect = (language: Language) =>
         id: true,
         slug: true,
         imageUrl: true,
+        icon: true,
 
         translations: {
           where: {
             language: {
-              in: [language, Language.EN],
+              in: [Language.KA, Language.EN],
             },
           },
           select: {
@@ -55,23 +58,28 @@ export const foodListSelect = (language: Language) =>
     },
   }) satisfies Prisma.FoodSelect;
 
-// Infer the selected database record.
 type FoodListRecord = Prisma.FoodGetPayload<{
   select: ReturnType<typeof foodListSelect>;
 }>;
 
-// Transform the database record into a flat API response.
+const getTranslation = <T extends { language: Language }>(
+  translations: T[],
+  language: Language,
+): T | undefined =>
+  translations.find((item) => item.language === language) ??
+  translations.find((item) => item.language === Language.EN) ??
+  translations[0];
+
 export const mapFoodListItem = (
   food: FoodListRecord,
   language: Language,
 ): FoodListItemDto => {
-  const translation =
-    food.translations.find((item) => item.language === language) ??
-    food.translations.find((item) => item.language === Language.EN);
+  const translation = getTranslation(food.translations, language);
 
-  const categoryTranslation =
-    food.category.translations.find((item) => item.language === language) ??
-    food.category.translations.find((item) => item.language === Language.EN);
+  const categoryTranslation = getTranslation(
+    food.category.translations,
+    language,
+  );
 
   return {
     id: food.id,
@@ -83,6 +91,8 @@ export const mapFoodListItem = (
     imageUrl: food.imageUrl,
     brand: food.brand,
     preparation: food.preparation,
+    source: food.source,
+    dataType: food.dataType,
     isVerified: food.isVerified,
 
     calories: food.calories,
@@ -100,6 +110,7 @@ export const mapFoodListItem = (
       id: food.category.id,
       slug: food.category.slug,
       imageUrl: food.category.imageUrl,
+      icon: food.category.icon,
       name: categoryTranslation?.name ?? food.category.slug,
       description: categoryTranslation?.description ?? null,
     },
