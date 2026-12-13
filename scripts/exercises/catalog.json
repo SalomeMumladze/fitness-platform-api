@@ -1,0 +1,2257 @@
+[
+  {
+    "name": "21s Bicep Curl",
+    "group": "Biceps",
+    "slug": "21s-bicep-curl"
+  },
+  {
+    "name": "Ab Scissors",
+    "group": "Abdominals",
+    "slug": "ab-scissors"
+  },
+  {
+    "name": "Ab Wheel",
+    "group": "Abdominals",
+    "slug": "ab-wheel"
+  },
+  {
+    "name": "Aerobics",
+    "group": "Cardio",
+    "slug": "aerobics"
+  },
+  {
+    "name": "Air Bike",
+    "group": "Cardio",
+    "slug": "air-bike"
+  },
+  {
+    "name": "Arnold Press (Dumbbell)",
+    "group": "Shoulders",
+    "slug": "arnold-press-dumbbell"
+  },
+  {
+    "name": "Around The World",
+    "group": "Chest",
+    "slug": "around-the-world"
+  },
+  {
+    "name": "Assisted Pistol Squats",
+    "group": "Quadriceps",
+    "slug": "assisted-pistol-squats"
+  },
+  {
+    "name": "Back Extension (Hyperextension)",
+    "group": "Lower Back",
+    "slug": "back-extension-hyperextension"
+  },
+  {
+    "name": "Back Extension (Machine)",
+    "group": "Lower Back",
+    "slug": "back-extension-machine"
+  },
+  {
+    "name": "Back Extension (Weighted Hyperextension)",
+    "group": "Lower Back",
+    "slug": "back-extension-weighted-hyperextension"
+  },
+  {
+    "name": "Ball Slams",
+    "group": "Full Body",
+    "slug": "ball-slams"
+  },
+  {
+    "name": "Band Pullaparts",
+    "group": "Shoulders",
+    "slug": "band-pullaparts"
+  },
+  {
+    "name": "Battle Ropes",
+    "group": "Cardio",
+    "slug": "battle-ropes"
+  },
+  {
+    "name": "Bear Crawl",
+    "group": "Full Body",
+    "slug": "bear-crawl"
+  },
+  {
+    "name": "Behind the Back Curl (Cable)",
+    "group": "Biceps",
+    "slug": "behind-the-back-curl-cable"
+  },
+  {
+    "name": "Behind the Back Wrist Curl (Barbell)",
+    "group": "Forearms",
+    "slug": "behind-the-back-wrist-curl-barbell"
+  },
+  {
+    "name": "Belt Squat (Machine)",
+    "group": "Quadriceps",
+    "slug": "belt-squat-machine"
+  },
+  {
+    "name": "Bench Dip",
+    "group": "Triceps",
+    "slug": "bench-dip"
+  },
+  {
+    "name": "Bench Press (Barbell)",
+    "group": "Chest",
+    "slug": "bench-press-barbell"
+  },
+  {
+    "name": "Bench Press (Cable)",
+    "group": "Chest",
+    "slug": "bench-press-cable"
+  },
+  {
+    "name": "Bench Press (Dumbbell)",
+    "group": "Chest",
+    "slug": "bench-press-dumbbell"
+  },
+  {
+    "name": "Bench Press (Smith Machine)",
+    "group": "Chest",
+    "slug": "bench-press-smith-machine"
+  },
+  {
+    "name": "Bench Press - Close Grip (Barbell)",
+    "group": "Triceps",
+    "slug": "bench-press-close-grip-barbell"
+  },
+  {
+    "name": "Bench Press - Wide Grip (Barbell)",
+    "group": "Chest",
+    "slug": "bench-press-wide-grip-barbell"
+  },
+  {
+    "name": "Bent Over Row (Band)",
+    "group": "Upper Back",
+    "slug": "bent-over-row-band"
+  },
+  {
+    "name": "Bent Over Row (Barbell)",
+    "group": "Upper Back",
+    "slug": "bent-over-row-barbell"
+  },
+  {
+    "name": "Bent Over Row (Dumbbell)",
+    "group": "Upper Back",
+    "slug": "bent-over-row-dumbbell"
+  },
+  {
+    "name": "Bent Over Row (Smith Machine)",
+    "group": "Upper Back",
+    "slug": "bent-over-row-smith-machine"
+  },
+  {
+    "name": "Bicep Curl (Barbell)",
+    "group": "Biceps",
+    "slug": "bicep-curl-barbell"
+  },
+  {
+    "name": "Bicep Curl (Cable)",
+    "group": "Biceps",
+    "slug": "bicep-curl-cable"
+  },
+  {
+    "name": "Bicep Curl (Dumbbell)",
+    "group": "Biceps",
+    "slug": "bicep-curl-dumbbell"
+  },
+  {
+    "name": "Bicep Curl (Machine)",
+    "group": "Biceps",
+    "slug": "bicep-curl-machine"
+  },
+  {
+    "name": "Bicep Curl (Suspension)",
+    "group": "Biceps",
+    "slug": "bicep-curl-suspension"
+  },
+  {
+    "name": "Bicycle Crunch",
+    "group": "Abdominals",
+    "slug": "bicycle-crunch"
+  },
+  {
+    "name": "Bicycle Crunch Raised Legs",
+    "group": "Abdominals",
+    "slug": "bicycle-crunch-raised-legs"
+  },
+  {
+    "name": "Bird Dog",
+    "group": "Glutes",
+    "slug": "bird-dog"
+  },
+  {
+    "name": "Box Jump",
+    "group": "Quadriceps",
+    "slug": "box-jump"
+  },
+  {
+    "name": "Box Squat (Barbell)",
+    "group": "Quadriceps",
+    "slug": "box-squat-barbell"
+  },
+  {
+    "name": "Boxing",
+    "group": "Cardio",
+    "slug": "boxing"
+  },
+  {
+    "name": "Bulgarian Split Squat (Barbell)",
+    "group": "Quadriceps",
+    "slug": "bulgarian-split-squat-barbell"
+  },
+  {
+    "name": "Bulgarian Split Squat (Dumbbell)",
+    "group": "Quadriceps",
+    "slug": "bulgarian-split-squat-dumbbell"
+  },
+  {
+    "name": "Burpee",
+    "group": "Full Body",
+    "slug": "burpee"
+  },
+  {
+    "name": "Burpee Broad Jumps",
+    "group": "Full Body",
+    "slug": "burpee-broad-jumps"
+  },
+  {
+    "name": "Burpee Over the Bar",
+    "group": "Full Body",
+    "slug": "burpee-over-the-bar"
+  },
+  {
+    "name": "Butterfly (Pec Deck)",
+    "group": "Chest",
+    "slug": "butterfly-pec-deck"
+  },
+  {
+    "name": "Cable Core Pallof Press",
+    "group": "Abdominals",
+    "slug": "cable-core-pallof-press"
+  },
+  {
+    "name": "Cable Crunch",
+    "group": "Abdominals",
+    "slug": "cable-crunch"
+  },
+  {
+    "name": "Cable Fly Crossovers",
+    "group": "Chest",
+    "slug": "cable-fly-crossovers"
+  },
+  {
+    "name": "Cable Pull Through",
+    "group": "Glutes",
+    "slug": "cable-pull-through"
+  },
+  {
+    "name": "Cable Twist (Down to up)",
+    "group": "Abdominals",
+    "slug": "cable-twist-down-to-up"
+  },
+  {
+    "name": "Cable Twist (Up to down)",
+    "group": "Abdominals",
+    "slug": "cable-twist-up-to-down"
+  },
+  {
+    "name": "Calf Extension (Machine)",
+    "group": "Calves",
+    "slug": "calf-extension-machine"
+  },
+  {
+    "name": "Calf Press (Machine)",
+    "group": "Calves",
+    "slug": "calf-press-machine"
+  },
+  {
+    "name": "Chest Dip",
+    "group": "Chest",
+    "slug": "chest-dip"
+  },
+  {
+    "name": "Chest Dip (Assisted)",
+    "group": "Chest",
+    "slug": "chest-dip-assisted"
+  },
+  {
+    "name": "Chest Dip (Weighted)",
+    "group": "Chest",
+    "slug": "chest-dip-weighted"
+  },
+  {
+    "name": "Chest Fly (Band)",
+    "group": "Chest",
+    "slug": "chest-fly-band"
+  },
+  {
+    "name": "Chest Fly (Dumbbell)",
+    "group": "Chest",
+    "slug": "chest-fly-dumbbell"
+  },
+  {
+    "name": "Chest Fly (Machine)",
+    "group": "Chest",
+    "slug": "chest-fly-machine"
+  },
+  {
+    "name": "Chest Fly (Suspension)",
+    "group": "Chest",
+    "slug": "chest-fly-suspension"
+  },
+  {
+    "name": "Chest Press (Band)",
+    "group": "Chest",
+    "slug": "chest-press-band"
+  },
+  {
+    "name": "Chest Press (Machine)",
+    "group": "Chest",
+    "slug": "chest-press-machine"
+  },
+  {
+    "name": "Chest Supported Incline Row (Dumbbell)",
+    "group": "Upper Back",
+    "slug": "chest-supported-incline-row-dumbbell"
+  },
+  {
+    "name": "Chest Supported Reverse Fly (Dumbbell)",
+    "group": "Shoulders",
+    "slug": "chest-supported-reverse-fly-dumbbell"
+  },
+  {
+    "name": "Chest Supported T Bar Row",
+    "group": "Upper Back",
+    "slug": "chest-supported-t-bar-row"
+  },
+  {
+    "name": "Chest Supported Y Raise (Dumbbell)",
+    "group": "Shoulders",
+    "slug": "chest-supported-y-raise-dumbbell"
+  },
+  {
+    "name": "Chin Up",
+    "group": "Lats",
+    "slug": "chin-up"
+  },
+  {
+    "name": "Chin Up (Assisted)",
+    "group": "Lats",
+    "slug": "chin-up-assisted"
+  },
+  {
+    "name": "Chin Up (Weighted)",
+    "group": "Lats",
+    "slug": "chin-up-weighted"
+  },
+  {
+    "name": "Clamshell",
+    "group": "Glutes",
+    "slug": "clamshell"
+  },
+  {
+    "name": "Clap Push Ups",
+    "group": "Chest",
+    "slug": "clap-push-ups"
+  },
+  {
+    "name": "Clean",
+    "group": "Full Body",
+    "slug": "clean"
+  },
+  {
+    "name": "Clean and Jerk",
+    "group": "Full Body",
+    "slug": "clean-and-jerk"
+  },
+  {
+    "name": "Clean and Press",
+    "group": "Full Body",
+    "slug": "clean-and-press"
+  },
+  {
+    "name": "Clean Pull",
+    "group": "Full Body",
+    "slug": "clean-pull"
+  },
+  {
+    "name": "Climbing",
+    "group": "Cardio",
+    "slug": "climbing"
+  },
+  {
+    "name": "Concentration Curl",
+    "group": "Biceps",
+    "slug": "concentration-curl"
+  },
+  {
+    "name": "Cross Body Hammer Curl",
+    "group": "Biceps",
+    "slug": "cross-body-hammer-curl"
+  },
+  {
+    "name": "Crunch",
+    "group": "Abdominals",
+    "slug": "crunch"
+  },
+  {
+    "name": "Crunch (Machine)",
+    "group": "Abdominals",
+    "slug": "crunch-machine"
+  },
+  {
+    "name": "Crunch (Weighted)",
+    "group": "Abdominals",
+    "slug": "crunch-weighted"
+  },
+  {
+    "name": "Curtsy Lunge (Dumbbell)",
+    "group": "Quadriceps",
+    "slug": "curtsy-lunge-dumbbell"
+  },
+  {
+    "name": "Cycling",
+    "group": "Cardio",
+    "slug": "cycling"
+  },
+  {
+    "name": "Dead Bug",
+    "group": "Abdominals",
+    "slug": "dead-bug"
+  },
+  {
+    "name": "Dead Hang",
+    "group": "Upper Back",
+    "slug": "dead-hang"
+  },
+  {
+    "name": "Deadlift (Band)",
+    "group": "Glutes",
+    "slug": "deadlift-band"
+  },
+  {
+    "name": "Deadlift (Barbell)",
+    "group": "Glutes",
+    "slug": "deadlift-barbell"
+  },
+  {
+    "name": "Deadlift (Dumbbell)",
+    "group": "Glutes",
+    "slug": "deadlift-dumbbell"
+  },
+  {
+    "name": "Deadlift (Smith Machine)",
+    "group": "Glutes",
+    "slug": "deadlift-smith-machine"
+  },
+  {
+    "name": "Deadlift (Trap bar)",
+    "group": "Glutes",
+    "slug": "deadlift-trap-bar"
+  },
+  {
+    "name": "Deadlift High Pull",
+    "group": "Full Body",
+    "slug": "deadlift-high-pull"
+  },
+  {
+    "name": "Decline Bench Press (Barbell)",
+    "group": "Chest",
+    "slug": "decline-bench-press-barbell"
+  },
+  {
+    "name": "Decline Bench Press (Dumbbell)",
+    "group": "Chest",
+    "slug": "decline-bench-press-dumbbell"
+  },
+  {
+    "name": "Decline Bench Press (Machine)",
+    "group": "Chest",
+    "slug": "decline-bench-press-machine"
+  },
+  {
+    "name": "Decline Bench Press (Smith Machine)",
+    "group": "Chest",
+    "slug": "decline-bench-press-smith-machine"
+  },
+  {
+    "name": "Decline Chest Fly (Dumbbell)",
+    "group": "Chest",
+    "slug": "decline-chest-fly-dumbbell"
+  },
+  {
+    "name": "Decline Crunch",
+    "group": "Abdominals",
+    "slug": "decline-crunch"
+  },
+  {
+    "name": "Decline Crunch (Weighted)",
+    "group": "Abdominals",
+    "slug": "decline-crunch-weighted"
+  },
+  {
+    "name": "Decline Push Up",
+    "group": "Chest",
+    "slug": "decline-push-up"
+  },
+  {
+    "name": "Diamond Push Up",
+    "group": "Triceps",
+    "slug": "diamond-push-up"
+  },
+  {
+    "name": "Downward Dog",
+    "group": "Full Body",
+    "slug": "downward-dog"
+  },
+  {
+    "name": "Drag Curl",
+    "group": "Biceps",
+    "slug": "drag-curl"
+  },
+  {
+    "name": "Dragon Flag",
+    "group": "Abdominals",
+    "slug": "dragon-flag"
+  },
+  {
+    "name": "Dragonfly",
+    "group": "Abdominals",
+    "slug": "dragonfly"
+  },
+  {
+    "name": "Dumbbell Row",
+    "group": "Lats",
+    "slug": "dumbbell-row"
+  },
+  {
+    "name": "Dumbbell Snatch",
+    "group": "Full Body",
+    "slug": "dumbbell-snatch"
+  },
+  {
+    "name": "Dumbbell Squeeze Press",
+    "group": "Chest",
+    "slug": "dumbbell-squeeze-press"
+  },
+  {
+    "name": "Dumbbell Step Up",
+    "group": "Quadriceps",
+    "slug": "dumbbell-step-up"
+  },
+  {
+    "name": "Elbow to Knee",
+    "group": "Abdominals",
+    "slug": "elbow-to-knee"
+  },
+  {
+    "name": "Elliptical Trainer",
+    "group": "Cardio",
+    "slug": "elliptical-trainer"
+  },
+  {
+    "name": "EZ Bar Biceps Curl",
+    "group": "Biceps",
+    "slug": "ez-bar-biceps-curl"
+  },
+  {
+    "name": "Face Pull",
+    "group": "Shoulders",
+    "slug": "face-pull"
+  },
+  {
+    "name": "Farmers Walk",
+    "group": "Full Body",
+    "slug": "farmers-walk"
+  },
+  {
+    "name": "Feet Up Bench Press (Barbell)",
+    "group": "Chest",
+    "slug": "feet-up-bench-press-barbell"
+  },
+  {
+    "name": "Fire Hydrants",
+    "group": "Glutes",
+    "slug": "fire-hydrants"
+  },
+  {
+    "name": "Floor Press (Barbell)",
+    "group": "Chest",
+    "slug": "floor-press-barbell"
+  },
+  {
+    "name": "Floor Press (Dumbbell)",
+    "group": "Chest",
+    "slug": "floor-press-dumbbell"
+  },
+  {
+    "name": "Floor Triceps Dip",
+    "group": "Triceps",
+    "slug": "floor-triceps-dip"
+  },
+  {
+    "name": "Flutter Kicks",
+    "group": "Abdominals",
+    "slug": "flutter-kicks"
+  },
+  {
+    "name": "Frog Jumps",
+    "group": "Quadriceps",
+    "slug": "frog-jumps"
+  },
+  {
+    "name": "Frog Pumps (Dumbbell)",
+    "group": "Glutes",
+    "slug": "frog-pumps-dumbbell"
+  },
+  {
+    "name": "Front Lever Hold",
+    "group": "Full Body",
+    "slug": "front-lever-hold"
+  },
+  {
+    "name": "Front Lever Raise",
+    "group": "Full Body",
+    "slug": "front-lever-raise"
+  },
+  {
+    "name": "Front Raise (Band)",
+    "group": "Shoulders",
+    "slug": "front-raise-band"
+  },
+  {
+    "name": "Front Raise (Barbell)",
+    "group": "Shoulders",
+    "slug": "front-raise-barbell"
+  },
+  {
+    "name": "Front Raise (Cable)",
+    "group": "Shoulders",
+    "slug": "front-raise-cable"
+  },
+  {
+    "name": "Front Raise (Dumbbell)",
+    "group": "Shoulders",
+    "slug": "front-raise-dumbbell"
+  },
+  {
+    "name": "Front Raise (Suspension)",
+    "group": "Shoulders",
+    "slug": "front-raise-suspension"
+  },
+  {
+    "name": "Front Squat",
+    "group": "Quadriceps",
+    "slug": "front-squat"
+  },
+  {
+    "name": "Full Squat",
+    "group": "Quadriceps",
+    "slug": "full-squat"
+  },
+  {
+    "name": "Glute Bridge",
+    "group": "Glutes",
+    "slug": "glute-bridge"
+  },
+  {
+    "name": "Glute Bridge (Barbell)",
+    "group": "Glutes",
+    "slug": "glute-bridge-barbell"
+  },
+  {
+    "name": "Glute Ham Raise",
+    "group": "Hamstrings",
+    "slug": "glute-ham-raise"
+  },
+  {
+    "name": "Glute Kickback (Machine)",
+    "group": "Glutes",
+    "slug": "glute-kickback-machine"
+  },
+  {
+    "name": "Glute Kickback on Floor",
+    "group": "Glutes",
+    "slug": "glute-kickback-on-floor"
+  },
+  {
+    "name": "Goblet Squat",
+    "group": "Quadriceps",
+    "slug": "goblet-squat"
+  },
+  {
+    "name": "Good Morning (Barbell)",
+    "group": "Hamstrings",
+    "slug": "good-morning-barbell"
+  },
+  {
+    "name": "Gorilla Row (Kettlebell)",
+    "group": "Upper Back",
+    "slug": "gorilla-row-kettlebell"
+  },
+  {
+    "name": "Hack Squat",
+    "group": "Quadriceps",
+    "slug": "hack-squat"
+  },
+  {
+    "name": "Hack Squat (Machine)",
+    "group": "Quadriceps",
+    "slug": "hack-squat-machine"
+  },
+  {
+    "name": "Hammer Curl (Band)",
+    "group": "Biceps",
+    "slug": "hammer-curl-band"
+  },
+  {
+    "name": "Hammer Curl (Cable)",
+    "group": "Biceps",
+    "slug": "hammer-curl-cable"
+  },
+  {
+    "name": "Hammer Curl (Dumbbell)",
+    "group": "Biceps",
+    "slug": "hammer-curl-dumbbell"
+  },
+  {
+    "name": "Handstand Hold",
+    "group": "Full Body",
+    "slug": "handstand-hold"
+  },
+  {
+    "name": "Handstand Push Up",
+    "group": "Shoulders",
+    "slug": "handstand-push-up"
+  },
+  {
+    "name": "Hang Clean",
+    "group": "Full Body",
+    "slug": "hang-clean"
+  },
+  {
+    "name": "Hang Snatch",
+    "group": "Full Body",
+    "slug": "hang-snatch"
+  },
+  {
+    "name": "Hanging Knee Raise",
+    "group": "Abdominals",
+    "slug": "hanging-knee-raise"
+  },
+  {
+    "name": "Hanging Leg Raise",
+    "group": "Abdominals",
+    "slug": "hanging-leg-raise"
+  },
+  {
+    "name": "Heel Taps",
+    "group": "Abdominals",
+    "slug": "heel-taps"
+  },
+  {
+    "name": "Hex Press (Dumbbell)",
+    "group": "Chest",
+    "slug": "hex-press-dumbbell"
+  },
+  {
+    "name": "High Knee Skips",
+    "group": "Full Body",
+    "slug": "high-knee-skips"
+  },
+  {
+    "name": "High Knees",
+    "group": "Full Body",
+    "slug": "high-knees"
+  },
+  {
+    "name": "HIIT",
+    "group": "Cardio",
+    "slug": "hiit"
+  },
+  {
+    "name": "Hiking",
+    "group": "Cardio",
+    "slug": "hiking"
+  },
+  {
+    "name": "Hip Abduction (Cable)",
+    "group": "Abductors",
+    "slug": "hip-abduction-cable"
+  },
+  {
+    "name": "Hip Abduction (Machine)",
+    "group": "Abductors",
+    "slug": "hip-abduction-machine"
+  },
+  {
+    "name": "Hip Adduction (Cable)",
+    "group": "Adductors",
+    "slug": "hip-adduction-cable"
+  },
+  {
+    "name": "Hip Adduction (Machine)",
+    "group": "Adductors",
+    "slug": "hip-adduction-machine"
+  },
+  {
+    "name": "Hip Thrust",
+    "group": "Glutes",
+    "slug": "hip-thrust"
+  },
+  {
+    "name": "Hip Thrust (Barbell)",
+    "group": "Glutes",
+    "slug": "hip-thrust-barbell"
+  },
+  {
+    "name": "Hip Thrust (Dumbbell)",
+    "group": "Glutes",
+    "slug": "hip-thrust-dumbbell"
+  },
+  {
+    "name": "Hip Thrust (Machine)",
+    "group": "Glutes",
+    "slug": "hip-thrust-machine"
+  },
+  {
+    "name": "Hip Thrust (Smith Machine)",
+    "group": "Glutes",
+    "slug": "hip-thrust-smith-machine"
+  },
+  {
+    "name": "Hollow Rock",
+    "group": "Abdominals",
+    "slug": "hollow-rock"
+  },
+  {
+    "name": "Incline Bench Press (Barbell)",
+    "group": "Chest",
+    "slug": "incline-bench-press-barbell"
+  },
+  {
+    "name": "Incline Bench Press (Dumbbell)",
+    "group": "Chest",
+    "slug": "incline-bench-press-dumbbell"
+  },
+  {
+    "name": "Incline Bench Press (Smith Machine)",
+    "group": "Chest",
+    "slug": "incline-bench-press-smith-machine"
+  },
+  {
+    "name": "Incline Chest Fly (Dumbbell)",
+    "group": "Chest",
+    "slug": "incline-chest-fly-dumbbell"
+  },
+  {
+    "name": "Incline Chest Press (Machine)",
+    "group": "Chest",
+    "slug": "incline-chest-press-machine"
+  },
+  {
+    "name": "Incline Push Ups",
+    "group": "Chest",
+    "slug": "incline-push-ups"
+  },
+  {
+    "name": "Inverted Row",
+    "group": "Upper Back",
+    "slug": "inverted-row"
+  },
+  {
+    "name": "Iso-Lateral Chest Press (Machine)",
+    "group": "Chest",
+    "slug": "iso-lateral-chest-press-machine"
+  },
+  {
+    "name": "Iso-Lateral High Row (Machine)",
+    "group": "Lats",
+    "slug": "iso-lateral-high-row-machine"
+  },
+  {
+    "name": "Iso-Lateral Low Row",
+    "group": "Upper Back",
+    "slug": "iso-lateral-low-row"
+  },
+  {
+    "name": "Iso-Lateral Row (Machine)",
+    "group": "Upper Back",
+    "slug": "iso-lateral-row-machine"
+  },
+  {
+    "name": "Jack Knife (Suspension)",
+    "group": "Abdominals",
+    "slug": "jack-knife-suspension"
+  },
+  {
+    "name": "Jackknife Sit Up",
+    "group": "Abdominals",
+    "slug": "jackknife-sit-up"
+  },
+  {
+    "name": "JM Press (Barbell)",
+    "group": "Triceps",
+    "slug": "jm-press-barbell"
+  },
+  {
+    "name": "Jump Rope",
+    "group": "Cardio",
+    "slug": "jump-rope"
+  },
+  {
+    "name": "Jump Shrug",
+    "group": "Full Body",
+    "slug": "jump-shrug"
+  },
+  {
+    "name": "Jump Squat",
+    "group": "Quadriceps",
+    "slug": "jump-squat"
+  },
+  {
+    "name": "Jumping Jack",
+    "group": "Full Body",
+    "slug": "jumping-jack"
+  },
+  {
+    "name": "Jumping Lunge",
+    "group": "Quadriceps",
+    "slug": "jumping-lunge"
+  },
+  {
+    "name": "Kettlebell Around the World",
+    "group": "Shoulders",
+    "slug": "kettlebell-around-the-world"
+  },
+  {
+    "name": "Kettlebell Clean",
+    "group": "Full Body",
+    "slug": "kettlebell-clean"
+  },
+  {
+    "name": "Kettlebell Curl",
+    "group": "Biceps",
+    "slug": "kettlebell-curl"
+  },
+  {
+    "name": "Kettlebell Goblet Squat",
+    "group": "Quadriceps",
+    "slug": "kettlebell-goblet-squat"
+  },
+  {
+    "name": "Kettlebell Halo",
+    "group": "Shoulders",
+    "slug": "kettlebell-halo"
+  },
+  {
+    "name": "Kettlebell High Pull",
+    "group": "Full Body",
+    "slug": "kettlebell-high-pull"
+  },
+  {
+    "name": "Kettlebell Shoulder Press",
+    "group": "Shoulders",
+    "slug": "kettlebell-shoulder-press"
+  },
+  {
+    "name": "Kettlebell Snatch",
+    "group": "Full Body",
+    "slug": "kettlebell-snatch"
+  },
+  {
+    "name": "Kettlebell Swing",
+    "group": "Full Body",
+    "slug": "kettlebell-swing"
+  },
+  {
+    "name": "Kettlebell Turkish Get Up",
+    "group": "Full Body",
+    "slug": "kettlebell-turkish-get-up"
+  },
+  {
+    "name": "Kipping Pull Up",
+    "group": "Lats",
+    "slug": "kipping-pull-up"
+  },
+  {
+    "name": "Knee Raise Parallel Bars",
+    "group": "Abdominals",
+    "slug": "knee-raise-parallel-bars"
+  },
+  {
+    "name": "Kneeling Pulldown (band)",
+    "group": "Lats",
+    "slug": "kneeling-pulldown-band"
+  },
+  {
+    "name": "Kneeling Push Up",
+    "group": "Chest",
+    "slug": "kneeling-push-up"
+  },
+  {
+    "name": "L-Sit Hold",
+    "group": "Abdominals",
+    "slug": "l-sit-hold"
+  },
+  {
+    "name": "Landmine 180",
+    "group": "Abdominals",
+    "slug": "landmine-180"
+  },
+  {
+    "name": "Landmine Row",
+    "group": "Upper Back",
+    "slug": "landmine-row"
+  },
+  {
+    "name": "Landmine Squat and Press",
+    "group": "Full Body",
+    "slug": "landmine-squat-and-press"
+  },
+  {
+    "name": "Lat Pulldown (Band)",
+    "group": "Lats",
+    "slug": "lat-pulldown-band"
+  },
+  {
+    "name": "Lat Pulldown (Cable)",
+    "group": "Lats",
+    "slug": "lat-pulldown-cable"
+  },
+  {
+    "name": "Lat Pulldown (Machine)",
+    "group": "Lats",
+    "slug": "lat-pulldown-machine"
+  },
+  {
+    "name": "Lat Pulldown - Close Grip (Cable)",
+    "group": "Lats",
+    "slug": "lat-pulldown-close-grip-cable"
+  },
+  {
+    "name": "Lateral Band Walks",
+    "group": "Glutes",
+    "slug": "lateral-band-walks"
+  },
+  {
+    "name": "Lateral Box Jump",
+    "group": "Quadriceps",
+    "slug": "lateral-box-jump"
+  },
+  {
+    "name": "Lateral Leg Raises",
+    "group": "Glutes",
+    "slug": "lateral-leg-raises"
+  },
+  {
+    "name": "Lateral Lunge",
+    "group": "Quadriceps",
+    "slug": "lateral-lunge"
+  },
+  {
+    "name": "Lateral Raise (Band)",
+    "group": "Shoulders",
+    "slug": "lateral-raise-band"
+  },
+  {
+    "name": "Lateral Raise (Cable)",
+    "group": "Shoulders",
+    "slug": "lateral-raise-cable"
+  },
+  {
+    "name": "Lateral Raise (Dumbbell)",
+    "group": "Shoulders",
+    "slug": "lateral-raise-dumbbell"
+  },
+  {
+    "name": "Lateral Raise (Machine)",
+    "group": "Shoulders",
+    "slug": "lateral-raise-machine"
+  },
+  {
+    "name": "Lateral Squat",
+    "group": "Quadriceps",
+    "slug": "lateral-squat"
+  },
+  {
+    "name": "Leg Extension (Machine)",
+    "group": "Quadriceps",
+    "slug": "leg-extension-machine"
+  },
+  {
+    "name": "Leg Press (Machine)",
+    "group": "Quadriceps",
+    "slug": "leg-press-machine"
+  },
+  {
+    "name": "Leg Press Horizontal (Machine)",
+    "group": "Quadriceps",
+    "slug": "leg-press-horizontal-machine"
+  },
+  {
+    "name": "Leg Raise Parallel Bars",
+    "group": "Abdominals",
+    "slug": "leg-raise-parallel-bars"
+  },
+  {
+    "name": "Low Cable Fly Crossovers",
+    "group": "Chest",
+    "slug": "low-cable-fly-crossovers"
+  },
+  {
+    "name": "Low Row (Suspension)",
+    "group": "Upper Back",
+    "slug": "low-row-suspension"
+  },
+  {
+    "name": "Lunge",
+    "group": "Quadriceps",
+    "slug": "lunge"
+  },
+  {
+    "name": "Lunge (Barbell)",
+    "group": "Quadriceps",
+    "slug": "lunge-barbell"
+  },
+  {
+    "name": "Lunge (Dumbbell)",
+    "group": "Quadriceps",
+    "slug": "lunge-dumbbell"
+  },
+  {
+    "name": "Lying Knee Raise",
+    "group": "Abdominals",
+    "slug": "lying-knee-raise"
+  },
+  {
+    "name": "Lying Leg Curl (Machine)",
+    "group": "Hamstrings",
+    "slug": "lying-leg-curl-machine"
+  },
+  {
+    "name": "Lying Leg Raise",
+    "group": "Abdominals",
+    "slug": "lying-leg-raise"
+  },
+  {
+    "name": "Lying Neck Curls",
+    "group": "Neck",
+    "slug": "lying-neck-curls"
+  },
+  {
+    "name": "Lying Neck Curls (Weighted)",
+    "group": "Neck",
+    "slug": "lying-neck-curls-weighted"
+  },
+  {
+    "name": "Lying Neck Extension",
+    "group": "Neck",
+    "slug": "lying-neck-extension"
+  },
+  {
+    "name": "Lying Neck Extension (Weighted)",
+    "group": "Neck",
+    "slug": "lying-neck-extension-weighted"
+  },
+  {
+    "name": "Meadows Rows (Barbell)",
+    "group": "Upper Back",
+    "slug": "meadows-rows-barbell"
+  },
+  {
+    "name": "Mountain Climber",
+    "group": "Full Body",
+    "slug": "mountain-climber"
+  },
+  {
+    "name": "Muscle Up",
+    "group": "Full Body",
+    "slug": "muscle-up"
+  },
+  {
+    "name": "Negative Pull Up",
+    "group": "Lats",
+    "slug": "negative-pull-up"
+  },
+  {
+    "name": "Nordic Hamstrings Curls",
+    "group": "Hamstrings",
+    "slug": "nordic-hamstrings-curls"
+  },
+  {
+    "name": "Oblique Crunch",
+    "group": "Abdominals",
+    "slug": "oblique-crunch"
+  },
+  {
+    "name": "One Arm Push Up",
+    "group": "Chest",
+    "slug": "one-arm-push-up"
+  },
+  {
+    "name": "Overhead Curl (Cable)",
+    "group": "Biceps",
+    "slug": "overhead-curl-cable"
+  },
+  {
+    "name": "Overhead Dumbbell Lunge",
+    "group": "Quadriceps",
+    "slug": "overhead-dumbbell-lunge"
+  },
+  {
+    "name": "Overhead Plate Raise",
+    "group": "Shoulders",
+    "slug": "overhead-plate-raise"
+  },
+  {
+    "name": "Overhead Press (Barbell)",
+    "group": "Shoulders",
+    "slug": "overhead-press-barbell"
+  },
+  {
+    "name": "Overhead Press (Dumbbell)",
+    "group": "Shoulders",
+    "slug": "overhead-press-dumbbell"
+  },
+  {
+    "name": "Overhead Press (Smith Machine)",
+    "group": "Shoulders",
+    "slug": "overhead-press-smith-machine"
+  },
+  {
+    "name": "Overhead Squat",
+    "group": "Full Body",
+    "slug": "overhead-squat"
+  },
+  {
+    "name": "Overhead Triceps Extension (Cable)",
+    "group": "Triceps",
+    "slug": "overhead-triceps-extension-cable"
+  },
+  {
+    "name": "Partial Glute Bridge (Barbell)",
+    "group": "Glutes",
+    "slug": "partial-glute-bridge-barbell"
+  },
+  {
+    "name": "Pause Squat (Barbell)",
+    "group": "Quadriceps",
+    "slug": "pause-squat-barbell"
+  },
+  {
+    "name": "Pendlay Row (Barbell)",
+    "group": "Upper Back",
+    "slug": "pendlay-row-barbell"
+  },
+  {
+    "name": "Pendulum Squat (Machine)",
+    "group": "Quadriceps",
+    "slug": "pendulum-squat-machine"
+  },
+  {
+    "name": "Pike Pushup",
+    "group": "Shoulders",
+    "slug": "pike-pushup"
+  },
+  {
+    "name": "Pilates",
+    "group": "Full Body",
+    "slug": "pilates"
+  },
+  {
+    "name": "Pinwheel Curl (Dumbbell)",
+    "group": "Biceps",
+    "slug": "pinwheel-curl-dumbbell"
+  },
+  {
+    "name": "Pistol Squat",
+    "group": "Quadriceps",
+    "slug": "pistol-squat"
+  },
+  {
+    "name": "Plank",
+    "group": "Abdominals",
+    "slug": "plank"
+  },
+  {
+    "name": "Plank Pushup",
+    "group": "Chest",
+    "slug": "plank-pushup"
+  },
+  {
+    "name": "Plate Curl",
+    "group": "Biceps",
+    "slug": "plate-curl"
+  },
+  {
+    "name": "Plate Front Raise",
+    "group": "Shoulders",
+    "slug": "plate-front-raise"
+  },
+  {
+    "name": "Plate Press",
+    "group": "Chest",
+    "slug": "plate-press"
+  },
+  {
+    "name": "Plate Squeeze (Svend Press)",
+    "group": "Chest",
+    "slug": "plate-squeeze-svend-press"
+  },
+  {
+    "name": "Power Clean",
+    "group": "Full Body",
+    "slug": "power-clean"
+  },
+  {
+    "name": "Power Snatch",
+    "group": "Full Body",
+    "slug": "power-snatch"
+  },
+  {
+    "name": "Preacher Curl (Barbell)",
+    "group": "Biceps",
+    "slug": "preacher-curl-barbell"
+  },
+  {
+    "name": "Preacher Curl (Dumbbell)",
+    "group": "Biceps",
+    "slug": "preacher-curl-dumbbell"
+  },
+  {
+    "name": "Preacher Curl (Machine)",
+    "group": "Biceps",
+    "slug": "preacher-curl-machine"
+  },
+  {
+    "name": "Press Under",
+    "group": "Full Body",
+    "slug": "press-under"
+  },
+  {
+    "name": "Pull Up",
+    "group": "Lats",
+    "slug": "pull-up"
+  },
+  {
+    "name": "Pull Up (Assisted)",
+    "group": "Lats",
+    "slug": "pull-up-assisted"
+  },
+  {
+    "name": "Pull Up (Band)",
+    "group": "Lats",
+    "slug": "pull-up-band"
+  },
+  {
+    "name": "Pull Up (Weighted)",
+    "group": "Lats",
+    "slug": "pull-up-weighted"
+  },
+  {
+    "name": "Pullover (Dumbbell)",
+    "group": "Lats",
+    "slug": "pullover-dumbbell"
+  },
+  {
+    "name": "Pullover (Machine)",
+    "group": "Lats",
+    "slug": "pullover-machine"
+  },
+  {
+    "name": "Push Press",
+    "group": "Shoulders",
+    "slug": "push-press"
+  },
+  {
+    "name": "Push Up",
+    "group": "Chest",
+    "slug": "push-up"
+  },
+  {
+    "name": "Push Up (Weighted)",
+    "group": "Chest",
+    "slug": "push-up-weighted"
+  },
+  {
+    "name": "Push Up - Close Grip",
+    "group": "Chest",
+    "slug": "push-up-close-grip"
+  },
+  {
+    "name": "Rack Pull",
+    "group": "Upper Back",
+    "slug": "rack-pull"
+  },
+  {
+    "name": "Rear Delt Reverse Fly (Cable)",
+    "group": "Shoulders",
+    "slug": "rear-delt-reverse-fly-cable"
+  },
+  {
+    "name": "Rear Delt Reverse Fly (Dumbbell)",
+    "group": "Shoulders",
+    "slug": "rear-delt-reverse-fly-dumbbell"
+  },
+  {
+    "name": "Rear Delt Reverse Fly (Machine)",
+    "group": "Shoulders",
+    "slug": "rear-delt-reverse-fly-machine"
+  },
+  {
+    "name": "Rear Kick (Machine)",
+    "group": "Glutes",
+    "slug": "rear-kick-machine"
+  },
+  {
+    "name": "Recumbent Bike",
+    "group": "Cardio",
+    "slug": "recumbent-bike"
+  },
+  {
+    "name": "Renegade Row (Dumbbell)",
+    "group": "Upper Back",
+    "slug": "renegade-row-dumbbell"
+  },
+  {
+    "name": "Reverse Crunch",
+    "group": "Abdominals",
+    "slug": "reverse-crunch"
+  },
+  {
+    "name": "Reverse Curl (Barbell)",
+    "group": "Biceps",
+    "slug": "reverse-curl-barbell"
+  },
+  {
+    "name": "Reverse Curl (Cable)",
+    "group": "Biceps",
+    "slug": "reverse-curl-cable"
+  },
+  {
+    "name": "Reverse Curl (Dumbbell)",
+    "group": "Biceps",
+    "slug": "reverse-curl-dumbbell"
+  },
+  {
+    "name": "Reverse Fly Single Arm (Cable)",
+    "group": "Shoulders",
+    "slug": "reverse-fly-single-arm-cable"
+  },
+  {
+    "name": "Reverse Grip Concentration Curl",
+    "group": "Biceps",
+    "slug": "reverse-grip-concentration-curl"
+  },
+  {
+    "name": "Reverse Grip Lat Pulldown (Cable)",
+    "group": "Lats",
+    "slug": "reverse-grip-lat-pulldown-cable"
+  },
+  {
+    "name": "Reverse Grip Triceps Pushdown",
+    "group": "Triceps",
+    "slug": "reverse-grip-triceps-pushdown"
+  },
+  {
+    "name": "Reverse Hyperextension",
+    "group": "Glutes",
+    "slug": "reverse-hyperextension"
+  },
+  {
+    "name": "Reverse Lunge",
+    "group": "Quadriceps",
+    "slug": "reverse-lunge"
+  },
+  {
+    "name": "Reverse Lunge (Barbell)",
+    "group": "Quadriceps",
+    "slug": "reverse-lunge-barbell"
+  },
+  {
+    "name": "Reverse Lunge (Dumbbell)",
+    "group": "Quadriceps",
+    "slug": "reverse-lunge-dumbbell"
+  },
+  {
+    "name": "Reverse Plank",
+    "group": "Abdominals",
+    "slug": "reverse-plank"
+  },
+  {
+    "name": "Reverse Wrist Curl (Dumbbell)",
+    "group": "Forearms",
+    "slug": "reverse-wrist-curl-dumbbell"
+  },
+  {
+    "name": "Ring Dips",
+    "group": "Chest",
+    "slug": "ring-dips"
+  },
+  {
+    "name": "Ring Pull Up",
+    "group": "Lats",
+    "slug": "ring-pull-up"
+  },
+  {
+    "name": "Ring Push Up",
+    "group": "Chest",
+    "slug": "ring-push-up"
+  },
+  {
+    "name": "Romanian Deadlift (Barbell)",
+    "group": "Hamstrings",
+    "slug": "romanian-deadlift-barbell"
+  },
+  {
+    "name": "Romanian Deadlift (Dumbbell)",
+    "group": "Hamstrings",
+    "slug": "romanian-deadlift-dumbbell"
+  },
+  {
+    "name": "Romanian Deadlift (Smith Machine)",
+    "group": "Hamstrings",
+    "slug": "romanian-deadlift-smith-machine"
+  },
+  {
+    "name": "Rope Cable Curl",
+    "group": "Biceps",
+    "slug": "rope-cable-curl"
+  },
+  {
+    "name": "Rope Straight Arm Pulldown",
+    "group": "Lats",
+    "slug": "rope-straight-arm-pulldown"
+  },
+  {
+    "name": "Rowing Machine",
+    "group": "Cardio",
+    "slug": "rowing-machine"
+  },
+  {
+    "name": "Running",
+    "group": "Cardio",
+    "slug": "running"
+  },
+  {
+    "name": "Russian Twist (Bodyweight)",
+    "group": "Abdominals",
+    "slug": "russian-twist-bodyweight"
+  },
+  {
+    "name": "Russian Twist (Weighted)",
+    "group": "Abdominals",
+    "slug": "russian-twist-weighted"
+  },
+  {
+    "name": "Scapular Pull Ups",
+    "group": "Upper Back",
+    "slug": "scapular-pull-ups"
+  },
+  {
+    "name": "Seal Row (Barbell)",
+    "group": "Upper Back",
+    "slug": "seal-row-barbell"
+  },
+  {
+    "name": "Seal Row (Dumbbell)",
+    "group": "Upper Back",
+    "slug": "seal-row-dumbbell"
+  },
+  {
+    "name": "Seated Cable Row - Bar Grip",
+    "group": "Upper Back",
+    "slug": "seated-cable-row-bar-grip"
+  },
+  {
+    "name": "Seated Cable Row - Bar Wide Grip",
+    "group": "Upper Back",
+    "slug": "seated-cable-row-bar-wide-grip"
+  },
+  {
+    "name": "Seated Cable Row - V Grip (Cable)",
+    "group": "Upper Back",
+    "slug": "seated-cable-row-v-grip-cable"
+  },
+  {
+    "name": "Seated Calf Raise",
+    "group": "Calves",
+    "slug": "seated-calf-raise"
+  },
+  {
+    "name": "Seated Chest Flys (Cable)",
+    "group": "Chest",
+    "slug": "seated-chest-flys-cable"
+  },
+  {
+    "name": "Seated Dip Machine",
+    "group": "Triceps",
+    "slug": "seated-dip-machine"
+  },
+  {
+    "name": "Seated Incline Curl (Dumbbell)",
+    "group": "Biceps",
+    "slug": "seated-incline-curl-dumbbell"
+  },
+  {
+    "name": "Seated Incline Hammer Curl (Dumbbell)",
+    "group": "Biceps",
+    "slug": "seated-incline-hammer-curl-dumbbell"
+  },
+  {
+    "name": "Seated Lateral Raise (Dumbbell)",
+    "group": "Shoulders",
+    "slug": "seated-lateral-raise-dumbbell"
+  },
+  {
+    "name": "Seated Leg Curl (Machine)",
+    "group": "Hamstrings",
+    "slug": "seated-leg-curl-machine"
+  },
+  {
+    "name": "Seated Overhead Press (Barbell)",
+    "group": "Shoulders",
+    "slug": "seated-overhead-press-barbell"
+  },
+  {
+    "name": "Seated Overhead Press (Dumbbell)",
+    "group": "Shoulders",
+    "slug": "seated-overhead-press-dumbbell"
+  },
+  {
+    "name": "Seated Palms Up Wrist Curl",
+    "group": "Forearms",
+    "slug": "seated-palms-up-wrist-curl"
+  },
+  {
+    "name": "Seated Row (Machine)",
+    "group": "Upper Back",
+    "slug": "seated-row-machine"
+  },
+  {
+    "name": "Seated Shoulder Press (Machine)",
+    "group": "Shoulders",
+    "slug": "seated-shoulder-press-machine"
+  },
+  {
+    "name": "Seated Triceps Press",
+    "group": "Triceps",
+    "slug": "seated-triceps-press"
+  },
+  {
+    "name": "Seated Wrist Curl (Barbell)",
+    "group": "Forearms",
+    "slug": "seated-wrist-curl-barbell"
+  },
+  {
+    "name": "Seated Wrist Extension (Barbell)",
+    "group": "Forearms",
+    "slug": "seated-wrist-extension-barbell"
+  },
+  {
+    "name": "Shoulder Press (Dumbbell)",
+    "group": "Shoulders",
+    "slug": "shoulder-press-dumbbell"
+  },
+  {
+    "name": "Shoulder Press (Machine Plates)",
+    "group": "Shoulders",
+    "slug": "shoulder-press-machine-plates"
+  },
+  {
+    "name": "Shoulder Taps",
+    "group": "Shoulders",
+    "slug": "shoulder-taps"
+  },
+  {
+    "name": "Shrug (Barbell)",
+    "group": "Traps",
+    "slug": "shrug-barbell"
+  },
+  {
+    "name": "Shrug (Cable)",
+    "group": "Traps",
+    "slug": "shrug-cable"
+  },
+  {
+    "name": "Shrug (Dumbbell)",
+    "group": "Traps",
+    "slug": "shrug-dumbbell"
+  },
+  {
+    "name": "Shrug (Machine)",
+    "group": "Traps",
+    "slug": "shrug-machine"
+  },
+  {
+    "name": "Shrug (Smith Machine)",
+    "group": "Traps",
+    "slug": "shrug-smith-machine"
+  },
+  {
+    "name": "Side Bend",
+    "group": "Abdominals",
+    "slug": "side-bend"
+  },
+  {
+    "name": "Side Bend (Dumbbell)",
+    "group": "Abdominals",
+    "slug": "side-bend-dumbbell"
+  },
+  {
+    "name": "Side Plank",
+    "group": "Abdominals",
+    "slug": "side-plank"
+  },
+  {
+    "name": "Single Arm Cable Crossover",
+    "group": "Chest",
+    "slug": "single-arm-cable-crossover"
+  },
+  {
+    "name": "Single Arm Cable Row",
+    "group": "Upper Back",
+    "slug": "single-arm-cable-row"
+  },
+  {
+    "name": "Single Arm Curl (Cable)",
+    "group": "Biceps",
+    "slug": "single-arm-curl-cable"
+  },
+  {
+    "name": "Single Arm Landmine Press (Barbell)",
+    "group": "Shoulders",
+    "slug": "single-arm-landmine-press-barbell"
+  },
+  {
+    "name": "Single Arm Lat Pulldown",
+    "group": "Lats",
+    "slug": "single-arm-lat-pulldown"
+  },
+  {
+    "name": "Single Arm Lateral Raise (Cable)",
+    "group": "Shoulders",
+    "slug": "single-arm-lateral-raise-cable"
+  },
+  {
+    "name": "Single Arm Tricep Extension (Dumbbell)",
+    "group": "Triceps",
+    "slug": "single-arm-tricep-extension-dumbbell"
+  },
+  {
+    "name": "Single Arm Triceps Pushdown (Cable)",
+    "group": "Triceps",
+    "slug": "single-arm-triceps-pushdown-cable"
+  },
+  {
+    "name": "Single Leg Extensions",
+    "group": "Quadriceps",
+    "slug": "single-leg-extensions"
+  },
+  {
+    "name": "Single Leg Glute Bridge",
+    "group": "Glutes",
+    "slug": "single-leg-glute-bridge"
+  },
+  {
+    "name": "Single Leg Hip Thrust",
+    "group": "Glutes",
+    "slug": "single-leg-hip-thrust"
+  },
+  {
+    "name": "Single Leg Hip Thrust (Dumbbell)",
+    "group": "Glutes",
+    "slug": "single-leg-hip-thrust-dumbbell"
+  },
+  {
+    "name": "Single Leg Press (Machine)",
+    "group": "Quadriceps",
+    "slug": "single-leg-press-machine"
+  },
+  {
+    "name": "Single Leg Romanian Deadlift (Barbell)",
+    "group": "Hamstrings",
+    "slug": "single-leg-romanian-deadlift-barbell"
+  },
+  {
+    "name": "Single Leg Romanian Deadlift (Dumbbell)",
+    "group": "Hamstrings",
+    "slug": "single-leg-romanian-deadlift-dumbbell"
+  },
+  {
+    "name": "Single Leg Standing Calf Raise",
+    "group": "Calves",
+    "slug": "single-leg-standing-calf-raise"
+  },
+  {
+    "name": "Single Leg Standing Calf Raise (Barbell)",
+    "group": "Calves",
+    "slug": "single-leg-standing-calf-raise-barbell"
+  },
+  {
+    "name": "Single Leg Standing Calf Raise (Dumbbell)",
+    "group": "Calves",
+    "slug": "single-leg-standing-calf-raise-dumbbell"
+  },
+  {
+    "name": "Single Leg Standing Calf Raise (Machine)",
+    "group": "Calves",
+    "slug": "single-leg-standing-calf-raise-machine"
+  },
+  {
+    "name": "Sissy Squat (Weighted)",
+    "group": "Quadriceps",
+    "slug": "sissy-squat-weighted"
+  },
+  {
+    "name": "Sit Up",
+    "group": "Abdominals",
+    "slug": "sit-up"
+  },
+  {
+    "name": "Sit Up (Weighted)",
+    "group": "Abdominals",
+    "slug": "sit-up-weighted"
+  },
+  {
+    "name": "Skating",
+    "group": "Cardio",
+    "slug": "skating"
+  },
+  {
+    "name": "Ski Erg",
+    "group": "Cardio",
+    "slug": "ski-erg"
+  },
+  {
+    "name": "Skiing",
+    "group": "Cardio",
+    "slug": "skiing"
+  },
+  {
+    "name": "Skullcrusher (Barbell)",
+    "group": "Triceps",
+    "slug": "skullcrusher-barbell"
+  },
+  {
+    "name": "Skullcrusher (Dumbbell)",
+    "group": "Triceps",
+    "slug": "skullcrusher-dumbbell"
+  },
+  {
+    "name": "Sled Pull",
+    "group": "Full Body",
+    "slug": "sled-pull"
+  },
+  {
+    "name": "Sled Push",
+    "group": "Full Body",
+    "slug": "sled-push"
+  },
+  {
+    "name": "Snatch",
+    "group": "Full Body",
+    "slug": "snatch"
+  },
+  {
+    "name": "Snowboarding",
+    "group": "Cardio",
+    "slug": "snowboarding"
+  },
+  {
+    "name": "Spider Curl (Barbell)",
+    "group": "Biceps",
+    "slug": "spider-curl-barbell"
+  },
+  {
+    "name": "Spider Curl (Dumbbell)",
+    "group": "Biceps",
+    "slug": "spider-curl-dumbbell"
+  },
+  {
+    "name": "Spiderman",
+    "group": "Abdominals",
+    "slug": "spiderman"
+  },
+  {
+    "name": "Spinning",
+    "group": "Cardio",
+    "slug": "spinning"
+  },
+  {
+    "name": "Split Jerk",
+    "group": "Full Body",
+    "slug": "split-jerk"
+  },
+  {
+    "name": "Split Squat (Dumbbell)",
+    "group": "Quadriceps",
+    "slug": "split-squat-dumbbell"
+  },
+  {
+    "name": "Sprints",
+    "group": "Cardio",
+    "slug": "sprints"
+  },
+  {
+    "name": "Squat (Band)",
+    "group": "Quadriceps",
+    "slug": "squat-band"
+  },
+  {
+    "name": "Squat (Barbell)",
+    "group": "Quadriceps",
+    "slug": "squat-barbell"
+  },
+  {
+    "name": "Squat (Bodyweight)",
+    "group": "Quadriceps",
+    "slug": "squat-bodyweight"
+  },
+  {
+    "name": "Squat (Dumbbell)",
+    "group": "Quadriceps",
+    "slug": "squat-dumbbell"
+  },
+  {
+    "name": "Squat (Machine)",
+    "group": "Quadriceps",
+    "slug": "squat-machine"
+  },
+  {
+    "name": "Squat (Smith Machine)",
+    "group": "Quadriceps",
+    "slug": "squat-smith-machine"
+  },
+  {
+    "name": "Squat (Suspension)",
+    "group": "Quadriceps",
+    "slug": "squat-suspension"
+  },
+  {
+    "name": "Squat Row",
+    "group": "Full Body",
+    "slug": "squat-row"
+  },
+  {
+    "name": "Stair Machine (Floors)",
+    "group": "Cardio",
+    "slug": "stair-machine-floors"
+  },
+  {
+    "name": "Stair Machine (Steps)",
+    "group": "Cardio",
+    "slug": "stair-machine-steps"
+  },
+  {
+    "name": "Standing Cable Glute Kickbacks",
+    "group": "Glutes",
+    "slug": "standing-cable-glute-kickbacks"
+  },
+  {
+    "name": "Standing Calf Raise",
+    "group": "Calves",
+    "slug": "standing-calf-raise"
+  },
+  {
+    "name": "Standing Calf Raise (Barbell)",
+    "group": "Calves",
+    "slug": "standing-calf-raise-barbell"
+  },
+  {
+    "name": "Standing Calf Raise (Dumbbell)",
+    "group": "Calves",
+    "slug": "standing-calf-raise-dumbbell"
+  },
+  {
+    "name": "Standing Calf Raise (Machine)",
+    "group": "Calves",
+    "slug": "standing-calf-raise-machine"
+  },
+  {
+    "name": "Standing Calf Raise (Smith)",
+    "group": "Calves",
+    "slug": "standing-calf-raise-smith"
+  },
+  {
+    "name": "Standing Leg Curls",
+    "group": "Hamstrings",
+    "slug": "standing-leg-curls"
+  },
+  {
+    "name": "Standing Military Press (Barbell)",
+    "group": "Shoulders",
+    "slug": "standing-military-press-barbell"
+  },
+  {
+    "name": "Standing Y Raise (Cable)",
+    "group": "Shoulders",
+    "slug": "standing-y-raise-cable"
+  },
+  {
+    "name": "Step Up",
+    "group": "Quadriceps",
+    "slug": "step-up"
+  },
+  {
+    "name": "Sternum Pull up (Gironda)",
+    "group": "Lats",
+    "slug": "sternum-pull-up-gironda"
+  },
+  {
+    "name": "Straight Arm Lat Pulldown (Cable)",
+    "group": "Lats",
+    "slug": "straight-arm-lat-pulldown-cable"
+  },
+  {
+    "name": "Straight Leg Deadlift",
+    "group": "Hamstrings",
+    "slug": "straight-leg-deadlift"
+  },
+  {
+    "name": "Stretching",
+    "group": "Other",
+    "slug": "stretching"
+  },
+  {
+    "name": "Suitcase Carry (Dumbbell)",
+    "group": "Full Body",
+    "slug": "suitcase-carry-dumbbell"
+  },
+  {
+    "name": "Sumo Deadlift",
+    "group": "Glutes",
+    "slug": "sumo-deadlift"
+  },
+  {
+    "name": "Sumo Squat",
+    "group": "Quadriceps",
+    "slug": "sumo-squat"
+  },
+  {
+    "name": "Sumo Squat (Barbell)",
+    "group": "Quadriceps",
+    "slug": "sumo-squat-barbell"
+  },
+  {
+    "name": "Sumo Squat (Dumbbell)",
+    "group": "Quadriceps",
+    "slug": "sumo-squat-dumbbell"
+  },
+  {
+    "name": "Sumo Squat (Kettlebell)",
+    "group": "Quadriceps",
+    "slug": "sumo-squat-kettlebell"
+  },
+  {
+    "name": "Superman",
+    "group": "Lower Back",
+    "slug": "superman"
+  },
+  {
+    "name": "Swimming",
+    "group": "Cardio",
+    "slug": "swimming"
+  },
+  {
+    "name": "T Bar Row",
+    "group": "Upper Back",
+    "slug": "t-bar-row"
+  },
+  {
+    "name": "Thruster (Barbell)",
+    "group": "Full Body",
+    "slug": "thruster-barbell"
+  },
+  {
+    "name": "Thruster (Kettlebell)",
+    "group": "Full Body",
+    "slug": "thruster-kettlebell"
+  },
+  {
+    "name": "Toe Touch",
+    "group": "Abdominals",
+    "slug": "toe-touch"
+  },
+  {
+    "name": "Toes to Bar",
+    "group": "Abdominals",
+    "slug": "toes-to-bar"
+  },
+  {
+    "name": "Torso Rotation",
+    "group": "Abdominals",
+    "slug": "torso-rotation"
+  },
+  {
+    "name": "Treadmill",
+    "group": "Cardio",
+    "slug": "treadmill"
+  },
+  {
+    "name": "Triceps Dip",
+    "group": "Triceps",
+    "slug": "triceps-dip"
+  },
+  {
+    "name": "Triceps Dip (Assisted)",
+    "group": "Triceps",
+    "slug": "triceps-dip-assisted"
+  },
+  {
+    "name": "Triceps Dip (Weighted)",
+    "group": "Triceps",
+    "slug": "triceps-dip-weighted"
+  },
+  {
+    "name": "Triceps Extension (Barbell)",
+    "group": "Triceps",
+    "slug": "triceps-extension-barbell"
+  },
+  {
+    "name": "Triceps Extension (Cable)",
+    "group": "Triceps",
+    "slug": "triceps-extension-cable"
+  },
+  {
+    "name": "Triceps Extension (Dumbbell)",
+    "group": "Triceps",
+    "slug": "triceps-extension-dumbbell"
+  },
+  {
+    "name": "Triceps Extension (Machine)",
+    "group": "Triceps",
+    "slug": "triceps-extension-machine"
+  },
+  {
+    "name": "Triceps Extension (Suspension)",
+    "group": "Triceps",
+    "slug": "triceps-extension-suspension"
+  },
+  {
+    "name": "Triceps Kickback (Cable)",
+    "group": "Triceps",
+    "slug": "triceps-kickback-cable"
+  },
+  {
+    "name": "Triceps Kickback (Dumbbell)",
+    "group": "Triceps",
+    "slug": "triceps-kickback-dumbbell"
+  },
+  {
+    "name": "Triceps Pressdown",
+    "group": "Triceps",
+    "slug": "triceps-pressdown"
+  },
+  {
+    "name": "Triceps Pushdown",
+    "group": "Triceps",
+    "slug": "triceps-pushdown"
+  },
+  {
+    "name": "Triceps Rope Pushdown",
+    "group": "Triceps",
+    "slug": "triceps-rope-pushdown"
+  },
+  {
+    "name": "Upright Row (Barbell)",
+    "group": "Shoulders",
+    "slug": "upright-row-barbell"
+  },
+  {
+    "name": "Upright Row (Cable)",
+    "group": "Shoulders",
+    "slug": "upright-row-cable"
+  },
+  {
+    "name": "Upright Row (Dumbbell)",
+    "group": "Shoulders",
+    "slug": "upright-row-dumbbell"
+  },
+  {
+    "name": "V Up",
+    "group": "Abdominals",
+    "slug": "v-up"
+  },
+  {
+    "name": "Vertical Traction (Machine)",
+    "group": "Lats",
+    "slug": "vertical-traction-machine"
+  },
+  {
+    "name": "Waiter Curl (Dumbbell)",
+    "group": "Biceps",
+    "slug": "waiter-curl-dumbbell"
+  },
+  {
+    "name": "Walking",
+    "group": "Cardio",
+    "slug": "walking"
+  },
+  {
+    "name": "Walking Lunge",
+    "group": "Quadriceps",
+    "slug": "walking-lunge"
+  },
+  {
+    "name": "Walking Lunge (Dumbbell)",
+    "group": "Quadriceps",
+    "slug": "walking-lunge-dumbbell"
+  },
+  {
+    "name": "Walking Lunge (Sandbag)",
+    "group": "Quadriceps",
+    "slug": "walking-lunge-sandbag"
+  },
+  {
+    "name": "Wall Ball",
+    "group": "Full Body",
+    "slug": "wall-ball"
+  },
+  {
+    "name": "Wall Sit",
+    "group": "Quadriceps",
+    "slug": "wall-sit"
+  },
+  {
+    "name": "Warm Up",
+    "group": "Full Body",
+    "slug": "warm-up"
+  },
+  {
+    "name": "Wide Pull Up",
+    "group": "Lats",
+    "slug": "wide-pull-up"
+  },
+  {
+    "name": "Wide-Elbow Triceps Press (Dumbbell)",
+    "group": "Triceps",
+    "slug": "wide-elbow-triceps-press-dumbbell"
+  },
+  {
+    "name": "Wrist Roller",
+    "group": "Forearms",
+    "slug": "wrist-roller"
+  },
+  {
+    "name": "Yoga",
+    "group": "Full Body",
+    "slug": "yoga"
+  },
+  {
+    "name": "Zercher Squat",
+    "group": "Quadriceps",
+    "slug": "zercher-squat"
+  },
+  {
+    "name": "Zottman Curl (Dumbbell)",
+    "group": "Biceps",
+    "slug": "zottman-curl-dumbbell"
+  }
+]

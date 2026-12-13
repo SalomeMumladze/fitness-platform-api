@@ -26,7 +26,9 @@
     "foods:translate": "tsx scripts/foods/usda/translate.cli.ts",
     "foods:import:georgian": "tsx scripts/foods/georgian/import.ts",
     "foods:import:local": "tsx scripts/foods/local/import.ts",
-    "foods:prepare:local": "tsx scripts/foods/local/prepare-review.ts"
+    "foods:prepare:local": "tsx scripts/foods/local/prepare-review.ts",
+    "exercises:import": "tsx scripts/exercises/import.ts",
+    "exercises:prepare": "tsx scripts/exercises/prepare.ts"
   },
   "dependencies": {
     "@nestjs/common": "^11.0.1",
