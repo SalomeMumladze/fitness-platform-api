@@ -11,6 +11,7 @@ import { OnboardingModule } from './modules/onboarding/onboarding.module';
 import { ExercisesModule } from './exercises/exercises.module';
 import { ProfileModule } from './modules/profile/profile.module';
 import { FoodsModule } from './modules/foods/foods.module';
+import { StorageModule } from './modules/storage/storage.module';
 
 @Module({
   imports: [
@@ -27,6 +28,7 @@ import { FoodsModule } from './modules/foods/foods.module';
     ExercisesModule,
     ProfileModule,
     FoodsModule,
+    StorageModule,
   ],
 
   controllers: [AppController],

@@ -28,9 +28,12 @@
     "foods:import:local": "tsx scripts/foods/local/import.ts",
     "foods:prepare:local": "tsx scripts/foods/local/prepare-review.ts",
     "exercises:import": "tsx scripts/exercises/import.ts",
-    "exercises:prepare": "tsx scripts/exercises/prepare.ts"
+    "exercises:prepare": "tsx scripts/exercises/prepare.ts",
+    "storage:test": "ts-node src/modules/storage/scripts/storage-test.cli.ts"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "^3.1190.0",
+    "@aws-sdk/s3-request-presigner": "^3.1190.0",
     "@nestjs/common": "^11.0.1",
     "@nestjs/config": "^12.1.1",
     "@nestjs/core": "^11.0.1",
