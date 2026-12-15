@@ -1,7 +1,7 @@
 import {
   Language,
   Prisma,
-} from "../../generated/prisma/client";
+} from "src/generated/prisma/client";
 
 import type {
   ExerciseDetailsDto,

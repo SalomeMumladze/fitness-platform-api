@@ -24,5 +24,6 @@ export interface UploadImageOptions {
   key: string;
   body: Buffer;
   width?: number;
+  height?: number;
   quality?: number;
 }

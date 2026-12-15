@@ -7,7 +7,7 @@ import {
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 
-import { Language } from '../../generated/prisma/client';
+import { Language } from 'src/generated/prisma/client';
 import { MusclesService } from './muscles.service';
 
 @ApiTags('Exercise Muscles')

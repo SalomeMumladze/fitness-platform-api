@@ -19,9 +19,9 @@ import {
   ExerciseLocation,
   ExerciseMechanic,
   ExerciseForce,
-} from '../../generated/prisma/client';
+} from 'src/generated/prisma/client';
 
-import { parseCsvQuery } from '../../common/utils/parse-csv-query';
+import { parseCsvQuery } from 'src/common/utils/parse-csv-query';
 
 export enum ExerciseSort {
   NAME_ASC = 'NAME_ASC',

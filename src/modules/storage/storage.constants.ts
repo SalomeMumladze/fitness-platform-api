@@ -12,8 +12,9 @@ export const STORAGE_CONTENT_TYPES = {
 } as const;
 
 export const STORAGE_IMAGE_CONFIG = {
-  WIDTH: 640,
-  QUALITY: 80,
+  WIDTH: 800,
+  HEIGHT: 800,
+  QUALITY: 85,
   MAX_INPUT_PIXELS: 40_000_000,
 } as const;
 

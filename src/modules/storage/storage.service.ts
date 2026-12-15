@@ -113,8 +113,11 @@ export class StorageService implements OnModuleDestroy {
       key,
       body,
       width = STORAGE_IMAGE_CONFIG.WIDTH,
+      height = STORAGE_IMAGE_CONFIG.HEIGHT,
       quality = STORAGE_IMAGE_CONFIG.QUALITY,
     } = options;
+
+    this.validateKey(key);
 
     if (!body.length || body.length > STORAGE_LIMITS.IMAGE) {
       throw new BadRequestException('Invalid image size.');
@@ -125,13 +128,26 @@ export class StorageService implements OnModuleDestroy {
     let optimized: Buffer;
 
     try {
-      optimized = await sharp(body, {
+      const image = sharp(body, {
         limitInputPixels: STORAGE_IMAGE_CONFIG.MAX_INPUT_PIXELS,
-      })
+      });
+
+      const metadata = await image.metadata();
+
+      if (
+        !metadata.format ||
+        !['jpeg', 'png', 'webp'].includes(metadata.format)
+      ) {
+        throw new Error('Unsupported image format.');
+      }
+
+      optimized = await image
         .rotate()
         .resize({
           width,
-          withoutEnlargement: true,
+          height,
+          fit: 'contain',
+          background: '#ffffff',
         })
         .webp({ quality })
         .toBuffer();
@@ -147,11 +163,16 @@ export class StorageService implements OnModuleDestroy {
   }
 
   async uploadVideo(key: string, body: Buffer): Promise<UploadedFile> {
+    this.validateKey(key);
+
     if (!body.length || body.length > STORAGE_LIMITS.VIDEO) {
       throw new BadRequestException('Invalid video size.');
     }
 
-    if (!key.toLowerCase().endsWith('.mp4')) {
+    if (
+      !key.toLowerCase().endsWith('.mp4') ||
+      body.subarray(4, 8).toString() !== 'ftyp'
+    ) {
       throw new BadRequestException('Only MP4 videos are supported.');
     }
 
@@ -190,6 +211,32 @@ export class StorageService implements OnModuleDestroy {
       this.logError(`Failed to check file: ${key}`, error);
 
       throw new ServiceUnavailableException('Failed to check file.');
+    }
+  }
+
+  getKeyFromUrl(url: string): string | null {
+    try {
+      const base = new URL(`${this.config.publicUrl}/`);
+      const target = new URL(url);
+
+      if (
+        target.origin !== base.origin ||
+        !target.pathname.startsWith(base.pathname)
+      ) {
+        return null;
+      }
+
+      const key = target.pathname
+        .slice(base.pathname.length)
+        .split('/')
+        .map(decodeURIComponent)
+        .join('/');
+
+      this.validateKey(key);
+
+      return key;
+    } catch {
+      return null;
     }
   }
 

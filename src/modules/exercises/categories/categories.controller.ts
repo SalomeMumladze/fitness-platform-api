@@ -6,7 +6,7 @@ import {
   ParseEnumPipe,
 } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
-import { Language } from '../../generated/prisma/client';
+import { Language } from 'src/generated/prisma/enums';
 import { CategoriesService } from './categories.service';
 
 @ApiTags('Exercise Categories')

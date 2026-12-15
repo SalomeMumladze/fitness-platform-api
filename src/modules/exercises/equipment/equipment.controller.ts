@@ -7,7 +7,7 @@ import {
 } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 
-import { Language } from '../../generated/prisma/client';
+import { Language } from 'src/generated/prisma/client';
 import { EquipmentService } from './equipment.service';
 
 @ApiTags('Exercise Equipment')

@@ -6,7 +6,7 @@ import type {
   ExerciseLocation,
   ExerciseMuscleRole,
   ExerciseMediaType,
-} from '../../generated/prisma/client';
+} from 'src/generated/prisma/enums';
 
 // Represents a localized exercise relation.
 export interface ExerciseRelationDto {

@@ -1,4 +1,4 @@
-import { Language, Prisma } from '../../generated/prisma/client';
+import { Language, Prisma } from 'src/generated/prisma/client';
 
 // Select only fields required by the exercise list.
 export const exerciseListSelect = (language: Language) =>

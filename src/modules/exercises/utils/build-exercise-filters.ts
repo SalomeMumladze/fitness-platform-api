@@ -1,4 +1,4 @@
-import { Prisma } from '../../generated/prisma/client';
+import { Prisma } from 'src/generated/prisma/client';
 
 import type { GetExercisesQueryDto } from '../dto/get-exercises-query.dto';
 

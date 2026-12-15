@@ -1,8 +1,8 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 
-import { Language } from '../generated/prisma/client';
+import { Language } from 'src/generated/prisma/client';
 
-import { PrismaService } from '../prisma/prisma.service';
+import { PrismaService } from 'src/prisma/prisma.service';
 
 import {
   ExerciseSort,

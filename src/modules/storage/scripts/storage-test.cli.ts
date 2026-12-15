@@ -27,29 +27,33 @@ async function bootstrap() {
   try {
     const storage = app.get(StorageService);
 
+    const slug = process.argv[2];
+
+    if (!slug || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
+      throw new Error('Valid exercise slug is required.');
+    }
+
     const directory = resolve(process.cwd(), 'media/test');
 
     const [imageBuffer, videoBuffer] = await Promise.all([
-      readFile(resolve(directory, 'thumbnail.jpg')),
+      readFile(resolve(directory, 'thumbnail.png')),
       readFile(resolve(directory, 'demonstration.mp4')),
     ]);
 
-    const image = await storage.uploadImage({
-      key: 'test/thumbnail.jpg',
-      body: imageBuffer,
+    const [image, video] = await Promise.all([
+      storage.uploadImage({
+        key: `exercises/${slug}/thumbnail.webp`,
+        body: imageBuffer,
+      }),
+
+      storage.uploadVideo(`exercises/${slug}/demonstration.mp4`, videoBuffer),
+    ]);
+
+    console.log({
+      slug,
+      thumbnailUrl: image.url,
+      videoUrl: video.url,
     });
-
-    const video = await storage.uploadVideo(
-      'test/demonstration.mp4',
-      videoBuffer,
-    );
-
-    console.table([image, video]);
-
-    console.log('\nImage URL:', image.url);
-    console.log('Video URL:', video.url);
-
-    console.log('\nStorage test completed successfully.');
   } finally {
     await app.close();
   }
