@@ -24,6 +24,8 @@ export interface ExerciseCategoryDto extends ExerciseRelationDto {
 // Represents a muscle and its role in the exercise.
 export interface ExerciseMuscleDto extends ExerciseRelationDto {
   role: ExerciseMuscleRole;
+  parentSlug: string | null;
+  groupSlug: string;
 }
 
 // Represents an exercise image, video or GIF.

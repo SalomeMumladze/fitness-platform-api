@@ -47,11 +47,19 @@ export const exerciseDetailsSelect = (language: Language) =>
     muscles: {
       select: {
         role: true,
+
         muscle: {
           select: {
             id: true,
             slug: true,
             imageUrl: true,
+
+            parent: {
+              select: {
+                slug: true,
+              },
+            },
+
             translations: {
               where: { language },
               select: { name: true },
@@ -138,6 +146,10 @@ export const mapExerciseDetails = (
       slug: muscle.slug,
       name: muscle.translations[0]?.name ?? muscle.slug,
       imageUrl: muscle.imageUrl,
+
+      parentSlug: muscle.parent?.slug ?? null,
+      groupSlug: muscle.parent?.slug ?? muscle.slug,
+
       role,
     })),
 

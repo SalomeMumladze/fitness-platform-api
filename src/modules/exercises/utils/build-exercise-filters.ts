@@ -4,6 +4,7 @@ import type { GetExercisesQueryDto } from '../dto/get-exercises-query.dto';
 
 import type { ExerciseActor } from '../types/exercise-management.types';
 
+import { buildMuscleFilter } from './build-muscle-filter';
 import { buildExerciseVisibility } from './build-exercise-visibility';
 
 // Build database filters from validated query parameters.
@@ -28,8 +29,6 @@ export const buildExerciseFilters = (
   } = query;
 
   const searchTerm = search?.trim();
-
-  const muscles = (muscle ?? []).filter((value) => value !== 'ALL');
 
   const equipmentValues = (equipment ?? []).filter((value) => value !== 'ALL');
 
@@ -66,25 +65,11 @@ export const buildExerciseFilters = (
     });
   }
 
-  // Muscle and muscle role filters.
-  if (muscles.length || muscleRole) {
-    filters.push({
-      muscles: {
-        some: {
-          ...(muscles.length && {
-            muscle: {
-              slug: {
-                in: muscles,
-              },
-            },
-          }),
+  // Match the selected muscle and role on the same relation.
+  const muscleFilter = buildMuscleFilter(muscle, muscleRole);
 
-          ...(muscleRole && {
-            role: muscleRole,
-          }),
-        },
-      },
-    });
+  if (muscleFilter) {
+    filters.push(muscleFilter);
   }
 
   // Equipment and bodyweight filters.

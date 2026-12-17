@@ -8,7 +8,14 @@ import {
   ExerciseMediaType,
 } from '../../../src/generated/prisma/client';
 
+import { normalizeMuscleSlug } from '../../../src/modules/exercises/constants/muscle.constants';
+
 const slugSchema = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+
+const muscleSlugSchema = z
+  .string()
+  .transform(normalizeMuscleSlug)
+  .pipe(slugSchema);
 
 const translationSchema = z.object({
   name: z.string().trim().min(1),
@@ -38,8 +45,8 @@ export const exerciseSeedSchema = z
 
     locations: z.array(z.enum(ExerciseLocation)).min(1),
 
-    primaryMuscles: z.array(slugSchema).default([]),
-    secondaryMuscles: z.array(slugSchema).default([]),
+    primaryMuscles: z.array(muscleSlugSchema).default([]),
+    secondaryMuscles: z.array(muscleSlugSchema).default([]),
     equipment: z.array(slugSchema).default([]),
 
     media: z.array(mediaSchema).default([]),

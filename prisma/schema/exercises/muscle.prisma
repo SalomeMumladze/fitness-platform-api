@@ -6,8 +6,13 @@ model Muscle {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
+  parentId String? @db.Uuid
+  parent   Muscle? @relation("MuscleHierarchy", fields: [parentId], references: [id], onDelete: Restrict)
+  children Muscle[] @relation("MuscleHierarchy")
+
   translations MuscleTranslation[]
   exercises    ExerciseMuscle[]
 
+  @@index([parentId])
   @@map("muscles")
 }

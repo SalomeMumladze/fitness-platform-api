@@ -64,6 +64,7 @@ export class GetExercisesQueryDto {
   difficulty?: ExerciseDifficulty;
 
   @IsOptional()
+  @Transform(({ value }) => (value === 'ALL' ? undefined : value))
   @IsEnum(ExerciseMuscleRole)
   muscleRole?: ExerciseMuscleRole;
 

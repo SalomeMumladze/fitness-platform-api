@@ -1,6 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 
-import { Language } from 'src/generated/prisma/client';
+import { Language, type Prisma } from 'src/generated/prisma/client';
 
 import { PrismaService } from 'src/prisma/prisma.service';
 import { StorageService } from 'src/modules/storage/storage.service';
@@ -26,9 +26,13 @@ import {
   mapExerciseDetails,
 } from './mappers/exercise-details.mapper';
 
+import { normalizeMuscleFilterSlugs } from './constants/muscle.constants';
+
 import { buildExerciseFilters } from './utils/build-exercise-filters';
 import { buildExerciseVisibility } from './utils/build-exercise-visibility';
 import { resolveExerciseMediaUrl } from './utils/resolve-exercise-media';
+
+type MuscleMatch = 'EXACT' | 'RELATED' | null;
 
 @Injectable()
 export class ExercisesService {
@@ -78,11 +82,95 @@ export class ExercisesService {
     return media.filter((item) => item !== null) as T[];
   }
 
+  // Broaden the muscle filter only if no precise assignment matches.
+  private async resolveFilters(
+    query: GetExercisesQueryDto,
+    actor: ExerciseActor,
+  ): Promise<{
+    where: Prisma.ExerciseWhereInput;
+    muscleMatch: MuscleMatch;
+  }> {
+    const where = buildExerciseFilters(query, actor);
+
+    const muscles = normalizeMuscleFilterSlugs(query.muscle ?? []);
+
+    if (!muscles.length) {
+      return { where, muscleMatch: null };
+    }
+
+    const exactMatch = await this.prisma.exercise.findFirst({
+      where,
+      select: { id: true },
+    });
+
+    if (exactMatch) {
+      return { where, muscleMatch: 'EXACT' };
+    }
+
+    const anatomicalMuscles = await this.prisma.muscle.findMany({
+      where: {
+        slug: { in: muscles },
+        parentId: { not: null },
+      },
+      select: {
+        parent: {
+          select: { slug: true },
+        },
+      },
+    });
+
+    const parentSlugs = [
+      ...new Set(
+        anatomicalMuscles.flatMap(({ parent }) =>
+          parent ? [parent.slug] : [],
+        ),
+      ),
+    ];
+
+    if (!parentSlugs.length) {
+      return { where, muscleMatch: 'EXACT' };
+    }
+
+    // Match direct group assignments, not a different anatomical child.
+    return {
+      muscleMatch: 'RELATED',
+
+      where: {
+        AND: [
+          buildExerciseFilters(
+            {
+              ...query,
+              muscle: undefined,
+              muscleRole: undefined,
+            },
+            actor,
+          ),
+
+          {
+            muscles: {
+              some: {
+                muscle: {
+                  slug: {
+                    in: parentSlugs,
+                  },
+                },
+
+                ...(query.muscleRole && {
+                  role: query.muscleRole,
+                }),
+              },
+            },
+          },
+        ],
+      },
+    };
+  }
+
   // Return accessible, filtered and paginated exercises.
   async findAll(query: GetExercisesQueryDto, actor: ExerciseActor) {
     const { language, sort, page, limit } = query;
 
-    const where = buildExerciseFilters(query, actor);
+    const { where, muscleMatch } = await this.resolveFilters(query, actor);
 
     const skip = (page - 1) * limit;
 
@@ -140,6 +228,7 @@ export class ExercisesService {
         totalPages,
         hasNextPage: page < totalPages,
         hasPreviousPage: page > 1,
+        muscleMatch,
       },
     };
   }
