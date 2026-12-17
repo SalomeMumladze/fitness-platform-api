@@ -22,16 +22,17 @@ import {
 } from './mappers/exercise-details.mapper';
 
 import { buildExerciseFilters } from './utils/build-exercise-filters';
+import { buildExerciseAccess } from './utils/build-exercise-access';
 
 @Injectable()
 export class ExercisesService {
   constructor(private readonly prisma: PrismaService) {}
 
-  // Return filtered and paginated exercises.
-  async findAll(query: GetExercisesQueryDto) {
+  // Return accessible, filtered and paginated exercises.
+  async findAll(query: GetExercisesQueryDto, userId: string) {
     const { language, sort, page, limit } = query;
 
-    const where = buildExerciseFilters(query);
+    const where = buildExerciseFilters(query, userId);
 
     const skip = (page - 1) * limit;
 
@@ -44,7 +45,10 @@ export class ExercisesService {
 
         select: {
           exercise: {
-            select: exerciseListSelect(language),
+            select: {
+              ...exerciseListSelect(language),
+              ownerId: true,
+            },
           },
         },
 
@@ -69,7 +73,10 @@ export class ExercisesService {
     const totalPages = Math.ceil(total / limit);
 
     return {
-      items: records.map(({ exercise }) => mapExerciseListItem(exercise)),
+      items: records.map(({ exercise }) => ({
+        ...mapExerciseListItem(exercise),
+        isCustom: exercise.ownerId !== null,
+      })),
 
       meta: {
         total,
@@ -82,12 +89,19 @@ export class ExercisesService {
     };
   }
 
-  // Return localized exercise details.
-  async findOne(id: string, language: Language): Promise<ExerciseDetailsDto> {
+  // Return localized details for an accessible exercise.
+  async findOne(
+    id: string,
+    language: Language,
+    userId: string,
+  ): Promise<ExerciseDetailsDto & { isCustom: boolean }> {
     const exercise = await this.prisma.exercise.findFirst({
       where: {
         id,
         isActive: true,
+
+        ...buildExerciseAccess(userId),
+
         translations: {
           some: {
             language,
@@ -95,13 +109,19 @@ export class ExercisesService {
         },
       },
 
-      select: exerciseDetailsSelect(language),
+      select: {
+        ...exerciseDetailsSelect(language),
+        ownerId: true,
+      },
     });
 
     if (!exercise) {
       throw new NotFoundException('Exercise not found.');
     }
 
-    return mapExerciseDetails(exercise);
+    return {
+      ...mapExerciseDetails(exercise),
+      isCustom: exercise.ownerId !== null,
+    };
   }
 }

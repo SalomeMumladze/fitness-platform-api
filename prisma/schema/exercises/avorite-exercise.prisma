@@ -1,0 +1,13 @@
+model FavoriteExercise {
+  id         String   @id @default(uuid()) @db.Uuid
+  userId     String   @db.Uuid
+  exerciseId String   @db.Uuid
+  createdAt  DateTime @default(now())
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  exercise Exercise @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, exerciseId])
+  @@index([exerciseId])
+  @@map("favorite_exercises")
+}

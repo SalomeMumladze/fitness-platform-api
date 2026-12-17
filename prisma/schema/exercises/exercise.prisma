@@ -21,8 +21,12 @@ model Exercise {
   equipment    ExerciseEquipment[]
   media        ExerciseMedia[]
 
+  ownerId   String?            @db.Uuid
+  owner     User?              @relation("CustomExercises", fields: [ownerId], references: [id], onDelete: Cascade)
+  favorites FavoriteExercise[]
+
   @@unique([source, sourceId])
   @@index([categoryId, difficulty])
-  @@index([isActive])
+  @@index([ownerId, isActive])
   @@map("exercises")
 }

@@ -14,8 +14,18 @@ import { MusclesModule } from './muscles/muscles.module';
 import { ExerciseMediaController } from './controllers/exercise-media.controller';
 import { ExerciseMediaService } from './services/exercise-media.service';
 
+import { FavoriteExercisesModule } from './favorites/favorite-exercises.module';
+import { CustomExercisesModule } from './custom/custom-exercises.module';
+
 @Module({
-  imports: [CategoriesModule, EquipmentModule, MusclesModule, StorageModule],
+  imports: [
+    CategoriesModule,
+    EquipmentModule,
+    MusclesModule,
+    StorageModule,
+    FavoriteExercisesModule,
+    CustomExercisesModule,
+  ],
 
   controllers: [ExercisesController, ExerciseMediaController],
 

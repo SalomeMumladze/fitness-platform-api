@@ -1,10 +1,13 @@
-import { Prisma } from 'src/generated/prisma/client';
+import type { Prisma } from 'src/generated/prisma/client';
 
 import type { GetExercisesQueryDto } from '../dto/get-exercises-query.dto';
+
+import { buildExerciseVisibility } from './build-exercise-visibility';
 
 // Build database filters from validated query parameters.
 export const buildExerciseFilters = (
   query: GetExercisesQueryDto,
+  userId: string,
 ): Prisma.ExerciseWhereInput => {
   const {
     language,
@@ -17,6 +20,8 @@ export const buildExerciseFilters = (
     location,
     mechanic,
     force,
+    favoritesOnly,
+    customOnly,
   } = query;
 
   const searchTerm = search?.trim();
@@ -26,6 +31,12 @@ export const buildExerciseFilters = (
   const equipmentValues = (equipment ?? []).filter((value) => value !== 'ALL');
 
   const filters: Prisma.ExerciseWhereInput[] = [
+    buildExerciseVisibility({
+      userId,
+      favoritesOnly,
+      customOnly,
+    }),
+
     {
       isActive: true,
 

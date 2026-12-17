@@ -10,6 +10,7 @@ import {
   Max,
   MaxLength,
   Min,
+  IsBoolean
 } from 'class-validator';
 
 import {
@@ -94,4 +95,18 @@ export class GetExercisesQueryDto {
   @Min(1)
   @Max(100)
   limit = 30;
+
+  @IsOptional()
+  @Transform(({ value }) =>
+    value === 'true' ? true : value === 'false' ? false : value,
+  )
+  @IsBoolean()
+  favoritesOnly = false;
+
+  @IsOptional()
+  @Transform(({ value }) =>
+    value === 'true' ? true : value === 'false' ? false : value,
+  )
+  @IsBoolean()
+  customOnly = false;
 }

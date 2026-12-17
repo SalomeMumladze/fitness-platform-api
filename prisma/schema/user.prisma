@@ -21,5 +21,8 @@ model User {
   favoriteFoods FavoriteFood[]
   customFoods   Food[]         @relation("CustomFoods")
 
+  customExercises   Exercise[]         @relation("CustomExercises")
+  favoriteExercises FavoriteExercise[]
+
   @@map("users")
 }
