@@ -1,5 +1,6 @@
 import {
   BadRequestException,
+  ConflictException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
@@ -13,24 +14,31 @@ import {
 } from 'src/generated/prisma/client';
 
 import { PrismaService } from 'src/prisma/prisma.service';
-import { CustomExerciseMediaService } from '../custom-exercise-media.service';
-import { CreateCustomExerciseDto } from './create-custom-exercise.dto';
-import { UpdateCustomExerciseDto } from './update-custom-exercise.dto';
+
+import { CreateExerciseDto } from './dto/create-exercise.dto';
+import { UpdateExerciseDto } from './dto/update-exercise.dto';
+
+import { ExerciseMediaManagementService } from './exercise-media-management.service';
+
+import { buildExerciseManagementAccess } from '../utils/build-exercise-management-access';
+
+import type { ExerciseManagementOptions } from '../types/exercise-management.types';
 
 @Injectable()
-export class CustomExercisesService {
+export class ExerciseManagementService {
   constructor(
     private readonly prisma: PrismaService,
-    private readonly mediaService: CustomExerciseMediaService,
+    private readonly mediaService: ExerciseMediaManagementService,
   ) {}
 
-  // Return an active exercise owned by the current user.
-  private async findOwnedExercise(userId: string, exerciseId: string) {
+  private async findExercise(
+    options: ExerciseManagementOptions,
+    exerciseId: string,
+  ) {
     const exercise = await this.prisma.exercise.findFirst({
       where: {
         id: exerciseId,
-        ownerId: userId,
-        isActive: true,
+        ...buildExerciseManagementAccess(options),
       },
       include: {
         muscles: true,
@@ -44,7 +52,6 @@ export class CustomExercisesService {
     return exercise;
   }
 
-  // Validate exercise category.
   private async validateCategory(categoryId: string) {
     const category = await this.prisma.exerciseCategory.findUnique({
       where: { id: categoryId },
@@ -56,7 +63,6 @@ export class CustomExercisesService {
     }
   }
 
-  // Validate muscle references and prevent overlapping roles.
   private async validateMuscles(primaryIds: string[], secondaryIds: string[]) {
     if (!primaryIds.length) {
       throw new BadRequestException('At least one primary muscle is required.');
@@ -79,7 +85,6 @@ export class CustomExercisesService {
     }
   }
 
-  // Validate equipment references.
   private async validateEquipment(ids: string[]) {
     if (!ids.length) return;
 
@@ -94,7 +99,6 @@ export class CustomExercisesService {
     }
   }
 
-  // Build exercise-muscle relations.
   private buildMuscles(primaryIds: string[], secondaryIds: string[]) {
     return [
       ...primaryIds.map((muscleId) => ({
@@ -108,8 +112,12 @@ export class CustomExercisesService {
     ];
   }
 
-  // Create a private exercise.
-  async create(userId: string, dto: CreateCustomExerciseDto) {
+  // Create a system or user-owned exercise.
+  async create(options: ExerciseManagementOptions, dto: CreateExerciseDto) {
+    buildExerciseManagementAccess(options);
+
+    const isCustom = options.scope === 'CUSTOM';
+
     const {
       name,
       description,
@@ -127,6 +135,10 @@ export class CustomExercisesService {
       safetyNotes = [],
     } = dto;
 
+    if (Object.values(dto).some((value) => value === null)) {
+      throw new BadRequestException('Null values are not supported.');
+    }
+
     if (!name.trim()) {
       throw new BadRequestException('Exercise name is required.');
     }
@@ -139,14 +151,18 @@ export class CustomExercisesService {
 
     return this.prisma.exercise.create({
       data: {
-        ownerId: userId,
-        slug: `custom-${randomUUID()}`,
-        source: 'CUSTOM',
+        ownerId: isCustom ? options.actor.id : null,
+
+        slug: `${isCustom ? 'custom' : 'system'}-${randomUUID()}`,
+
+        source: isCustom ? 'CUSTOM' : 'SYSTEM',
+
         categoryId,
         difficulty,
         mechanic,
         force,
         locations,
+
         isActive: true,
 
         translations: {
@@ -178,13 +194,14 @@ export class CustomExercisesService {
     });
   }
 
-  // Update an exercise owned by the current user.
+  // Update exercise information and localized content.
   async update(
-    userId: string,
+    options: ExerciseManagementOptions,
     exerciseId: string,
-    dto: UpdateCustomExerciseDto,
+    dto: UpdateExerciseDto,
+    language: Language = Language.KA,
   ) {
-    const exercise = await this.findOwnedExercise(userId, exerciseId);
+    const exercise = await this.findExercise(options, exerciseId);
 
     if (Object.values(dto).some((value) => value === null)) {
       throw new BadRequestException('Null values are not supported.');
@@ -228,28 +245,51 @@ export class CustomExercisesService {
       }),
     };
 
-    // Update localized text without replacing omitted fields.
-    if (
-      [name, description, instructions, tips, commonMistakes, safetyNotes].some(
-        (value) => value !== undefined,
-      )
-    ) {
-      data.translations = {
-        updateMany: {
-          where: {},
-          data: {
-            name: name?.trim(),
-            description: description?.trim(),
-            instructions,
-            tips,
-            commonMistakes,
-            safetyNotes,
+    const translationData = {
+      name: name?.trim(),
+      description: description?.trim(),
+      instructions,
+      tips,
+      commonMistakes,
+      safetyNotes,
+    };
+
+    const hasTranslationChanges = Object.values(translationData).some(
+      (value) => value !== undefined,
+    );
+
+    if (hasTranslationChanges) {
+      if (options.scope === 'CUSTOM') {
+        data.translations = {
+          updateMany: {
+            where: {},
+            data: translationData,
           },
-        },
-      };
+        };
+      } else {
+        data.translations = {
+          upsert: {
+            where: {
+              exerciseId_language: {
+                exerciseId,
+                language,
+              },
+            },
+            update: translationData,
+            create: {
+              language,
+              name: name?.trim() ?? exercise.slug,
+              description: description?.trim() ?? '',
+              instructions: instructions ?? [],
+              tips: tips ?? [],
+              commonMistakes: commonMistakes ?? [],
+              safetyNotes: safetyNotes ?? [],
+            },
+          },
+        };
+      }
     }
 
-    // Replace muscle selections while preserving omitted roles.
     if (primaryMuscleIds !== undefined || secondaryMuscleIds !== undefined) {
       const primaryIds =
         primaryMuscleIds ??
@@ -271,11 +311,11 @@ export class CustomExercisesService {
             in: [ExerciseMuscleRole.PRIMARY, ExerciseMuscleRole.SECONDARY],
           },
         },
+
         create: this.buildMuscles(primaryIds, secondaryIds),
       };
     }
 
-    // Replace equipment only when explicitly provided.
     if (equipmentIds !== undefined) {
       await this.validateEquipment(equipmentIds);
 
@@ -287,21 +327,60 @@ export class CustomExercisesService {
       };
     }
 
-    return this.prisma.exercise.update({
-      where: {
-        id: exerciseId,
-        ownerId: userId,
-        isActive: true,
-      },
-      data,
-      select: {
-        id: true,
-      },
-    });
+    try {
+      return await this.prisma.exercise.update({
+        where: {
+          id: exerciseId,
+          updatedAt: exercise.updatedAt,
+          ...buildExerciseManagementAccess(options),
+        },
+        data,
+        select: {
+          id: true,
+        },
+      });
+    } catch (error) {
+      if (
+        error instanceof Prisma.PrismaClientKnownRequestError &&
+        error.code === 'P2025'
+      ) {
+        throw new ConflictException(
+          'Exercise changed concurrently. Please reload and retry.',
+        );
+      }
+
+      throw error;
+    }
   }
 
-  // Delete a private exercise and its associated media.
-  async remove(userId: string, exerciseId: string) {
-    return this.mediaService.removeExercise(userId, exerciseId);
+  // Hide or restore an exercise.
+  async updateVisibility(
+    options: ExerciseManagementOptions,
+    exerciseId: string,
+    isActive: boolean,
+  ) {
+    const result = await this.prisma.exercise.updateMany({
+      where: {
+        id: exerciseId,
+        ...buildExerciseManagementAccess(options),
+      },
+      data: {
+        isActive,
+      },
+    });
+
+    if (!result.count) {
+      throw new NotFoundException('Exercise not found.');
+    }
+
+    return {
+      id: exerciseId,
+      isActive,
+    };
+  }
+
+  // Soft-delete exercise and clean up associated media.
+  async remove(options: ExerciseManagementOptions, exerciseId: string) {
+    return this.mediaService.removeExercise(options, exerciseId);
   }
 }

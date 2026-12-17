@@ -2,7 +2,7 @@ import { UnauthorizedException } from '@nestjs/common';
 
 import type { Prisma } from 'src/generated/prisma/client';
 
-// Allow access only to public and user-owned exercises.
+// Allow access to system and user-owned exercises.
 export const buildExerciseAccess = (
   userId: string,
 ): Prisma.ExerciseWhereInput => {
@@ -11,6 +11,7 @@ export const buildExerciseAccess = (
   }
 
   return {
+    deletedAt: null,
     OR: [{ ownerId: null }, { ownerId: userId }],
   };
 };

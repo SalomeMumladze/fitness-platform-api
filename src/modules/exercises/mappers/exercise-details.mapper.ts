@@ -1,17 +1,14 @@
-import {
-  Language,
-  Prisma,
-} from "src/generated/prisma/client";
+import { Language, Prisma } from 'src/generated/prisma/client';
 
-import type {
-  ExerciseDetailsDto,
-} from "../dto/exercise-details.dto";
+import type { ExerciseDetailsDto } from '../dto/exercise-details.dto';
 
 // Select all fields required by the exercise details page.
 export const exerciseDetailsSelect = (language: Language) =>
   ({
     id: true,
     slug: true,
+    ownerId: true,
+    isActive: true,
     difficulty: true,
     mechanic: true,
     force: true,
@@ -84,16 +81,9 @@ export const exerciseDetailsSelect = (language: Language) =>
     // Select language-specific and language-independent media.
     media: {
       where: {
-        OR: [
-          { language: null },
-          { language },
-        ],
+        OR: [{ language: null }, { language }],
       },
-      orderBy: [
-        { isPrimary: "desc" },
-        { sortOrder: "asc" },
-        { id: "asc" },
-      ],
+      orderBy: [{ isPrimary: 'desc' }, { sortOrder: 'asc' }, { id: 'asc' }],
       select: {
         id: true,
         type: true,
@@ -123,8 +113,12 @@ export const mapExerciseDetails = (
     id: exercise.id,
     slug: exercise.slug,
 
+    ownerId: exercise.ownerId,
+    isActive: exercise.isActive,
+    isCustom: exercise.ownerId !== null,
+
     name: translation?.name ?? exercise.slug,
-    description: translation?.description ?? "",
+    description: translation?.description ?? '',
 
     difficulty: exercise.difficulty,
     mechanic: exercise.mechanic,
@@ -135,11 +129,8 @@ export const mapExerciseDetails = (
       id: exercise.category.id,
       slug: exercise.category.slug,
       imageUrl: exercise.category.imageUrl,
-      name:
-        categoryTranslation?.name ??
-        exercise.category.slug,
-      description:
-        categoryTranslation?.description ?? null,
+      name: categoryTranslation?.name ?? exercise.category.slug,
+      description: categoryTranslation?.description ?? null,
     },
 
     muscles: exercise.muscles.map(({ role, muscle }) => ({
@@ -153,9 +144,7 @@ export const mapExerciseDetails = (
     equipment: exercise.equipment.map(({ equipment }) => ({
       id: equipment.id,
       slug: equipment.slug,
-      name:
-        equipment.translations[0]?.name ??
-        equipment.slug,
+      name: equipment.translations[0]?.name ?? equipment.slug,
       imageUrl: equipment.imageUrl,
     })),
 

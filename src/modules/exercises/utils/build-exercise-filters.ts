@@ -2,12 +2,14 @@ import type { Prisma } from 'src/generated/prisma/client';
 
 import type { GetExercisesQueryDto } from '../dto/get-exercises-query.dto';
 
+import type { ExerciseActor } from '../types/exercise-management.types';
+
 import { buildExerciseVisibility } from './build-exercise-visibility';
 
 // Build database filters from validated query parameters.
 export const buildExerciseFilters = (
   query: GetExercisesQueryDto,
-  userId: string,
+  actor: ExerciseActor,
 ): Prisma.ExerciseWhereInput => {
   const {
     language,
@@ -22,6 +24,7 @@ export const buildExerciseFilters = (
     force,
     favoritesOnly,
     customOnly,
+    visibility,
   } = query;
 
   const searchTerm = search?.trim();
@@ -32,14 +35,13 @@ export const buildExerciseFilters = (
 
   const filters: Prisma.ExerciseWhereInput[] = [
     buildExerciseVisibility({
-      userId,
+      actor,
+      visibility,
       favoritesOnly,
       customOnly,
     }),
 
     {
-      isActive: true,
-
       translations: {
         some: {
           language,
@@ -122,12 +124,10 @@ export const buildExerciseFilters = (
     });
   }
 
-  // Difficulty filter.
   if (difficulty) {
     filters.push({ difficulty });
   }
 
-  // Match any selected workout location.
   if (location?.length) {
     filters.push({
       locations: {
@@ -136,12 +136,10 @@ export const buildExerciseFilters = (
     });
   }
 
-  // Exercise mechanic filter.
   if (mechanic) {
     filters.push({ mechanic });
   }
 
-  // Exercise force filter.
   if (force) {
     filters.push({ force });
   }

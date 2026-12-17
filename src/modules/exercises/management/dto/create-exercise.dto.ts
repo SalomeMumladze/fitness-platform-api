@@ -18,7 +18,7 @@ import {
   ExerciseLocation,
 } from 'src/generated/prisma/client';
 
-export class CreateCustomExerciseDto {
+export class CreateExerciseDto {
   @IsString()
   @IsNotEmpty()
   @MaxLength(150)

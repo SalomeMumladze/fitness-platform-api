@@ -12,41 +12,62 @@ import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 
 import { CurrentUser } from 'src/auth/decorators/current-user.decorator';
 
-import { CustomExercisesService } from './dto/custom-exercises.service';
+import { ExerciseManagementService } from '../management/exercise-management.service';
 
-import { CreateCustomExerciseDto } from './dto/create-custom-exercise.dto';
-import { UpdateCustomExerciseDto } from './dto/update-custom-exercise.dto';
+import { CreateExerciseDto } from '../management/dto/create-exercise.dto';
+import { UpdateExerciseDto } from '../management/dto/update-exercise.dto';
+import { UpdateExerciseVisibilityDto } from '../dto/update-exercise-visibility.dto';
+
+import type {
+  ExerciseActor,
+  ExerciseManagementOptions,
+} from '../types/exercise-management.types';
 
 @ApiTags('Custom Exercises')
 @ApiBearerAuth()
 @Controller('exercises/custom')
 export class CustomExercisesController {
-  constructor(
-    private readonly customExercisesService: CustomExercisesService,
-  ) {}
+  constructor(private readonly exerciseService: ExerciseManagementService) {}
+
+  private getOptions(actor: ExerciseActor): ExerciseManagementOptions {
+    return {
+      actor,
+      scope: 'CUSTOM',
+    };
+  }
 
   @Post()
-  create(
-    @CurrentUser('id') userId: string,
-    @Body() dto: CreateCustomExerciseDto,
-  ) {
-    return this.customExercisesService.create(userId, dto);
+  create(@CurrentUser() actor: ExerciseActor, @Body() dto: CreateExerciseDto) {
+    return this.exerciseService.create(this.getOptions(actor), dto);
   }
 
   @Patch(':id')
   update(
-    @CurrentUser('id') userId: string,
+    @CurrentUser() actor: ExerciseActor,
     @Param('id', ParseUUIDPipe) id: string,
-    @Body() dto: UpdateCustomExerciseDto,
+    @Body() dto: UpdateExerciseDto,
   ) {
-    return this.customExercisesService.update(userId, id, dto);
+    return this.exerciseService.update(this.getOptions(actor), id, dto);
+  }
+
+  @Patch(':id/visibility')
+  updateVisibility(
+    @CurrentUser() actor: ExerciseActor,
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() dto: UpdateExerciseVisibilityDto,
+  ) {
+    return this.exerciseService.updateVisibility(
+      this.getOptions(actor),
+      id,
+      dto.isActive,
+    );
   }
 
   @Delete(':id')
   remove(
-    @CurrentUser('id') userId: string,
+    @CurrentUser() actor: ExerciseActor,
     @Param('id', ParseUUIDPipe) id: string,
   ) {
-    return this.customExercisesService.remove(userId, id);
+    return this.exerciseService.remove(this.getOptions(actor), id);
   }
 }

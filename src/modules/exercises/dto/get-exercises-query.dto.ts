@@ -10,9 +10,9 @@ import {
   Max,
   MaxLength,
   Min,
-  IsBoolean
+  IsBoolean,
 } from 'class-validator';
-
+import { ExerciseVisibility } from '../types/exercise-management.types';
 import {
   Language,
   ExerciseDifficulty,
@@ -109,4 +109,7 @@ export class GetExercisesQueryDto {
   )
   @IsBoolean()
   customOnly = false;
+  
+  @IsEnum(ExerciseVisibility)
+  visibility: ExerciseVisibility = ExerciseVisibility.ACTIVE;
 }

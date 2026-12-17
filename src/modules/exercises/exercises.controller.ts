@@ -9,6 +9,8 @@ import { ExercisesService } from './exercises.service';
 import { GetExercisesQueryDto } from './dto/get-exercises-query.dto';
 import { GetExerciseQueryDto } from './dto/get-exercise-query.dto';
 
+import type { ExerciseActor } from './types/exercise-management.types';
+
 @ApiTags('Exercises')
 @ApiBearerAuth()
 @Controller('exercises')
@@ -18,19 +20,19 @@ export class ExercisesController {
   // Return a paginated list of accessible exercises.
   @Get()
   findAll(
-    @CurrentUser('id') userId: string,
+    @CurrentUser() actor: ExerciseActor,
     @Query() query: GetExercisesQueryDto,
   ) {
-    return this.exercisesService.findAll(query, userId);
+    return this.exercisesService.findAll(query, actor);
   }
 
   // Return details only when the user has access.
   @Get('details/:id')
   findOne(
-    @CurrentUser('id') userId: string,
+    @CurrentUser() actor: ExerciseActor,
     @Param('id', ParseUUIDPipe) id: string,
     @Query() query: GetExerciseQueryDto,
   ) {
-    return this.exercisesService.findOne(id, query.language, userId);
+    return this.exercisesService.findOne(id, query.language, actor);
   }
 }

@@ -6,7 +6,9 @@ model Exercise {
   mechanic   ExerciseMechanic?
   force      ExerciseForce?
   locations  ExerciseLocation[]
-  isActive   Boolean            @default(true)
+
+  isActive  Boolean   @default(true)
+  deletedAt DateTime?
 
   source    String?
   sourceId  String?
@@ -27,6 +29,6 @@ model Exercise {
 
   @@unique([source, sourceId])
   @@index([categoryId, difficulty])
-  @@index([ownerId, isActive])
+  @@index([ownerId, isActive, deletedAt])
   @@map("exercises")
 }

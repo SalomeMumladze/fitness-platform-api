@@ -18,15 +18,17 @@ import { CurrentUser } from 'src/auth/decorators/current-user.decorator';
 import { STORAGE_LIMITS } from 'src/modules/storage/storage.constants';
 
 import {
-  CustomExerciseMediaService,
-  CustomExerciseMediaType,
-} from './custom-exercise-media.service';
+  ExerciseMediaManagementService,
+  EditableExerciseMediaType,
+} from '../management/exercise-media-management.service';
+
+import type { ExerciseActor } from '../types/exercise-management.types';
 
 @ApiTags('Custom Exercise Media')
 @ApiBearerAuth()
 @Controller('exercises/custom/:id/media')
 export class CustomExerciseMediaController {
-  constructor(private readonly mediaService: CustomExerciseMediaService) {}
+  constructor(private readonly mediaService: ExerciseMediaManagementService) {}
 
   @Put(':type')
   @ApiConsumes('multipart/form-data')
@@ -52,22 +54,37 @@ export class CustomExerciseMediaController {
     }),
   )
   upload(
-    @CurrentUser('id') userId: string,
+    @CurrentUser() actor: ExerciseActor,
     @Param('id', ParseUUIDPipe) id: string,
-    @Param('type', new ParseEnumPipe(CustomExerciseMediaType))
-    type: CustomExerciseMediaType,
+    @Param('type', new ParseEnumPipe(EditableExerciseMediaType))
+    type: EditableExerciseMediaType,
     @UploadedFile() file: Express.Multer.File,
   ) {
-    return this.mediaService.upload(userId, id, type, file);
+    return this.mediaService.upload(
+      {
+        actor,
+        scope: 'CUSTOM',
+      },
+      id,
+      type,
+      file,
+    );
   }
 
   @Delete(':type')
   remove(
-    @CurrentUser('id') userId: string,
+    @CurrentUser() actor: ExerciseActor,
     @Param('id', ParseUUIDPipe) id: string,
-    @Param('type', new ParseEnumPipe(CustomExerciseMediaType))
-    type: CustomExerciseMediaType,
+    @Param('type', new ParseEnumPipe(EditableExerciseMediaType))
+    type: EditableExerciseMediaType,
   ) {
-    return this.mediaService.remove(userId, id, type);
+    return this.mediaService.remove(
+      {
+        actor,
+        scope: 'CUSTOM',
+      },
+      id,
+      type,
+    );
   }
 }

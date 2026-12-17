@@ -12,6 +12,10 @@ import {
 
 import type { ExerciseDetailsDto } from './dto/exercise-details.dto';
 
+import { ExerciseVisibility } from './types/exercise-management.types';
+
+import type { ExerciseActor } from './types/exercise-management.types';
+
 import {
   exerciseListSelect,
   mapExerciseListItem,
@@ -23,7 +27,7 @@ import {
 } from './mappers/exercise-details.mapper';
 
 import { buildExerciseFilters } from './utils/build-exercise-filters';
-import { buildExerciseAccess } from './utils/build-exercise-access';
+import { buildExerciseVisibility } from './utils/build-exercise-visibility';
 import { resolveExerciseMediaUrl } from './utils/resolve-exercise-media';
 
 @Injectable()
@@ -75,10 +79,10 @@ export class ExercisesService {
   }
 
   // Return accessible, filtered and paginated exercises.
-  async findAll(query: GetExercisesQueryDto, userId: string) {
+  async findAll(query: GetExercisesQueryDto, actor: ExerciseActor) {
     const { language, sort, page, limit } = query;
 
-    const where = buildExerciseFilters(query, userId);
+    const where = buildExerciseFilters(query, actor);
 
     const skip = (page - 1) * limit;
 
@@ -91,10 +95,7 @@ export class ExercisesService {
 
         select: {
           exercise: {
-            select: {
-              ...exerciseListSelect(language),
-              ownerId: true,
-            },
+            select: exerciseListSelect(language),
           },
         },
 
@@ -118,16 +119,12 @@ export class ExercisesService {
 
     const items = await Promise.all(
       records.map(async ({ exercise }) => {
-        const media = await this.resolveMedia(exercise, userId);
+        const media = await this.resolveMedia(exercise, actor.id);
 
-        return {
-          ...mapExerciseListItem({
-            ...exercise,
-            media,
-          }),
-
-          isCustom: exercise.ownerId !== null,
-        };
+        return mapExerciseListItem({
+          ...exercise,
+          media,
+        });
       }),
     );
 
@@ -147,18 +144,22 @@ export class ExercisesService {
     };
   }
 
-  // Return localized details with authorized media URLs.
+  // Return active or manageable hidden exercise details.
   async findOne(
     id: string,
     language: Language,
-    userId: string,
-  ): Promise<ExerciseDetailsDto & { isCustom: boolean }> {
+    actor: ExerciseActor,
+  ): Promise<ExerciseDetailsDto> {
     const exercise = await this.prisma.exercise.findFirst({
       where: {
         id,
-        isActive: true,
 
-        ...buildExerciseAccess(userId),
+        AND: [
+          buildExerciseVisibility({
+            actor,
+            visibility: ExerciseVisibility.ALL,
+          }),
+        ],
 
         translations: {
           some: {
@@ -167,25 +168,18 @@ export class ExercisesService {
         },
       },
 
-      select: {
-        ...exerciseDetailsSelect(language),
-        ownerId: true,
-      },
+      select: exerciseDetailsSelect(language),
     });
 
     if (!exercise) {
       throw new NotFoundException('Exercise not found.');
     }
 
-    const media = await this.resolveMedia(exercise, userId);
+    const media = await this.resolveMedia(exercise, actor.id);
 
-    return {
-      ...mapExerciseDetails({
-        ...exercise,
-        media,
-      }),
-
-      isCustom: exercise.ownerId !== null,
-    };
+    return mapExerciseDetails({
+      ...exercise,
+      media,
+    });
   }
 }

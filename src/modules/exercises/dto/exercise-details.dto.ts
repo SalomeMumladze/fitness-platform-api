@@ -45,16 +45,24 @@ export interface ExerciseDetailsDto {
   name: string;
   description: string;
 
+  // Ownership and visibility.
+  ownerId: string | null;
+  isCustom: boolean;
+  isActive: boolean;
+
+  // Exercise classification.
   difficulty: ExerciseDifficulty;
   mechanic: ExerciseMechanic | null;
   force: ExerciseForce | null;
   locations: ExerciseLocation[];
 
+  // Exercise relations.
   category: ExerciseCategoryDto;
   muscles: ExerciseMuscleDto[];
   equipment: ExerciseRelationDto[];
   media: ExerciseMediaDto[];
 
+  // Exercise guidance.
   instructions: string[];
   tips: string[];
   commonMistakes: string[];
