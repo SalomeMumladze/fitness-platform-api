@@ -13,13 +13,16 @@ import {
 } from 'src/generated/prisma/client';
 
 import { PrismaService } from 'src/prisma/prisma.service';
-
+import { CustomExerciseMediaService } from '../custom-exercise-media.service';
 import { CreateCustomExerciseDto } from './create-custom-exercise.dto';
 import { UpdateCustomExerciseDto } from './update-custom-exercise.dto';
 
 @Injectable()
 export class CustomExercisesService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly mediaService: CustomExerciseMediaService,
+  ) {}
 
   // Return an active exercise owned by the current user.
   private async findOwnedExercise(userId: string, exerciseId: string) {
@@ -297,32 +300,8 @@ export class CustomExercisesService {
     });
   }
 
-  // Soft-delete a private exercise and remove its favorite relation.
+  // Delete a private exercise and its associated media.
   async remove(userId: string, exerciseId: string) {
-    await this.findOwnedExercise(userId, exerciseId);
-
-    await this.prisma.$transaction([
-      this.prisma.exercise.update({
-        where: {
-          id: exerciseId,
-          ownerId: userId,
-          isActive: true,
-        },
-        data: {
-          isActive: false,
-        },
-      }),
-
-      this.prisma.favoriteExercise.deleteMany({
-        where: {
-          exerciseId,
-          userId,
-        },
-      }),
-    ]);
-
-    return {
-      id: exerciseId,
-    };
+    return this.mediaService.removeExercise(userId, exerciseId);
   }
 }

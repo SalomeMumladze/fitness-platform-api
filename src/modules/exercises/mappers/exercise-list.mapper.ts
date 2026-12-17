@@ -55,7 +55,11 @@ export const exerciseListSelect = (language: Language) =>
       where: {
         OR: [{ language: null }, { language }],
       },
-      orderBy: [{ isPrimary: 'desc' }, { sortOrder: 'asc' }],
+      orderBy: [
+        { isPrimary: 'desc' },
+        { sortOrder: 'asc' },
+        { id: 'asc' },
+      ],
       select: {
         type: true,
         url: true,
@@ -64,31 +68,52 @@ export const exerciseListSelect = (language: Language) =>
     },
   }) satisfies Prisma.ExerciseSelect;
 
-// Infer the database result type from the select object.
 type ExerciseListRecord = Prisma.ExerciseGetPayload<{
   select: ReturnType<typeof exerciseListSelect>;
 }>;
 
-// Convert a database record into a flat API response.
-export const mapExerciseListItem = (exercise: ExerciseListRecord) => {
-  const thumbnailUrl =
-    exercise.media
+// Resolve standalone images and existing video thumbnails.
+const resolveExerciseMedia = (
+  media: ExerciseListRecord['media'],
+) => {
+  const image = media.find((item) => item.type === 'IMAGE');
+  const video = media.find((item) => item.type === 'VIDEO');
+
+  const fallbackThumbnail =
+    media
       .map(
-        (media) =>
-          media.thumbnailUrl ?? (media.type !== 'VIDEO' ? media.url : null),
+        (item) =>
+          item.thumbnailUrl ??
+          (item.type !== 'VIDEO' ? item.url : null),
       )
       .find(Boolean) ?? null;
+
+  return {
+    thumbnailUrl: image?.url ?? fallbackThumbnail,
+    videoUrl: video?.url ?? null,
+  };
+};
+
+// Convert a database record into a flat API response.
+export const mapExerciseListItem = (
+  exercise: ExerciseListRecord,
+) => {
+  const media = resolveExerciseMedia(exercise.media);
 
   return {
     id: exercise.id,
     slug: exercise.slug,
     name: exercise.translations[0]?.name ?? exercise.slug,
     difficulty: exercise.difficulty,
-    thumbnailUrl,
+
+    thumbnailUrl: media.thumbnailUrl,
+    videoUrl: media.videoUrl,
 
     category: {
       slug: exercise.category.slug,
-      name: exercise.category.translations[0]?.name ?? exercise.category.slug,
+      name:
+        exercise.category.translations[0]?.name ??
+        exercise.category.slug,
     },
 
     primaryMuscles: exercise.muscles.map(({ muscle }) => ({
@@ -98,7 +123,9 @@ export const mapExerciseListItem = (exercise: ExerciseListRecord) => {
 
     equipment: exercise.equipment.map(({ equipment }) => ({
       slug: equipment.slug,
-      name: equipment.translations[0]?.name ?? equipment.slug,
+      name:
+        equipment.translations[0]?.name ??
+        equipment.slug,
     })),
   };
 };

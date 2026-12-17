@@ -1,5 +1,6 @@
 export const STORAGE_FOLDERS = {
   EXERCISES: 'exercises',
+  CUSTOM_EXERCISES: 'custom-exercises',
   FOODS: 'foods',
   CATEGORIES: 'categories',
 } as const;
@@ -19,6 +20,10 @@ export const STORAGE_IMAGE_CONFIG = {
 } as const;
 
 export const STORAGE_CACHE_CONTROL = 'public, max-age=86400';
+
+export const STORAGE_PRIVATE_CACHE_CONTROL = 'private, no-store';
+
+export const STORAGE_SIGNED_URL_EXPIRATION = 15 * 60;
 
 export const STORAGE_LIMITS = {
   IMAGE: 10 * 1024 * 1024,
