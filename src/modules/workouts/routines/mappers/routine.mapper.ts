@@ -33,6 +33,19 @@ export const routineSelect = {
               name: true,
             },
           },
+          media: {
+            orderBy: [
+              { isPrimary: 'desc' },
+              { sortOrder: 'asc' },
+              { id: 'asc' },
+            ],
+            select: {
+              type: true,
+              url: true,
+              thumbnailUrl: true,
+              language: true,
+            },
+          },
         },
       },
 
@@ -80,6 +93,15 @@ export function mapRoutine(routine: RoutineRecord, language: Language) {
         exercise.translations.find((item) => item.language === language) ??
         exercise.translations.find((item) => item.language === 'EN');
 
+      const media = exercise.media.filter(
+        (item) => item.language === null || item.language === language,
+      );
+
+      const thumbnailUrl =
+        media.find((item) => item.thumbnailUrl)?.thumbnailUrl ??
+        media.find((item) => item.type === 'IMAGE')?.url ??
+        null;
+
       return {
         id: item.id,
         exerciseId: item.exerciseId,
@@ -94,6 +116,7 @@ export function mapRoutine(routine: RoutineRecord, language: Language) {
           name: translation?.name ?? exercise.slug,
           isCustom: exercise.ownerId !== null,
           isAvailable: exercise.isActive && exercise.deletedAt === null,
+          thumbnailUrl,
         },
 
         sets: item.sets.map((set) => ({
