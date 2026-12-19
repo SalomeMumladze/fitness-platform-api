@@ -39,6 +39,7 @@ model WorkoutRoutine {
 
   user      User              @relation(fields: [userId], references: [id], onDelete: Cascade)
   exercises RoutineExercise[]
+  sessions  WorkoutSession[]
 
   @@index([userId, deletedAt])
   @@map("workout_routines")

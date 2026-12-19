@@ -27,8 +27,9 @@ model Exercise {
   owner     User?              @relation("CustomExercises", fields: [ownerId], references: [id], onDelete: Cascade)
   favorites FavoriteExercise[]
 
-  trackingType     ExerciseTrackingType @default(WEIGHT_REPS)
+  trackingType     ExerciseTrackingType     @default(WEIGHT_REPS)
   routineExercises RoutineExercise[]
+  sessionExercises WorkoutSessionExercise[]
 
   @@unique([source, sourceId])
   @@index([categoryId, difficulty])

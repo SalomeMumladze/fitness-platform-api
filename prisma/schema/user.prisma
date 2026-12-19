@@ -25,6 +25,7 @@ model User {
   favoriteExercises FavoriteExercise[]
 
   workoutRoutines WorkoutRoutine[]
+  workoutSessions WorkoutSession[]
 
   @@map("users")
 }

@@ -13,6 +13,8 @@ import { FavoriteExercisesModule } from './favorites/favorite-exercises.module';
 import { CustomExercisesModule } from './custom/custom-exercises.module';
 import { AdminExercisesModule } from './admin/admin-exercises.module';
 
+import { ExerciseHistoryModule } from './history/exercise-history.module';
+
 @Module({
   imports: [
     CategoriesModule,
@@ -22,6 +24,7 @@ import { AdminExercisesModule } from './admin/admin-exercises.module';
     FavoriteExercisesModule,
     CustomExercisesModule,
     AdminExercisesModule,
+    ExerciseHistoryModule,
   ],
 
   controllers: [ExercisesController],
