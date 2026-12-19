@@ -35,6 +35,7 @@
     "slug": "barbell-curl",
     "category": "strength",
     "difficulty": "BEGINNER",
+    "trackingType": "WEIGHT_REPS",
     "mechanic": "ISOLATION",
     "force": "PULL",
     "locations": ["GYM", "HOME"],

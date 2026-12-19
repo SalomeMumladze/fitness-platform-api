@@ -4,6 +4,7 @@ import { resolve } from 'node:path';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient } from '../../src/generated/prisma/client';
 import { exerciseSeedListSchema } from '../../prisma/seeds/exercises/exercise-seed.schema';
+import { resolveTrackingType } from 'scripts/exercises/tracking-types';
 
 const dir = resolve(process.cwd(), 'scripts/exercises');
 const read = (name: string): unknown =>
@@ -68,6 +69,7 @@ async function main() {
     slug: e.slug,
     categoryId: lookup(categories, e.category),
     difficulty: e.difficulty,
+    trackingType: e.trackingType ?? resolveTrackingType(e.slug),
     mechanic: e.mechanic,
     force: e.force,
     locations: e.locations,

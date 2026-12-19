@@ -6,6 +6,7 @@ import type {
   ExerciseLocation,
   ExerciseMuscleRole,
   ExerciseMediaType,
+  ExerciseTrackingType,
 } from 'src/generated/prisma/enums';
 
 // Represents a localized exercise relation.
@@ -54,6 +55,7 @@ export interface ExerciseDetailsDto {
 
   // Exercise classification.
   difficulty: ExerciseDifficulty;
+  trackingType: ExerciseTrackingType;
   mechanic: ExerciseMechanic | null;
   force: ExerciseForce | null;
   locations: ExerciseLocation[];

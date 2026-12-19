@@ -98,6 +98,10 @@ export async function seedExercises(prisma: PrismaClient) {
       mechanic: item.mechanic ?? null,
       force: item.force ?? null,
       locations: item.locations,
+
+      ...(item.trackingType !== undefined && {
+        trackingType: item.trackingType,
+      }),
     };
 
     await prisma.$transaction(async (tx) => {

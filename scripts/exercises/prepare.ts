@@ -8,6 +8,8 @@ import { GoogleTranslationProvider } from '../../src/modules/translation/provide
 import { TranslationService } from '../../src/modules/translation/translation.service';
 import { exerciseSeedListSchema } from '../../prisma/seeds/exercises/exercise-seed.schema';
 import type { ExerciseSeed } from '../../prisma/seeds/exercises/exercise-seed.types';
+import { resolveTrackingType } from 'scripts/exercises/tracking-types';
+
 const dir = resolve(process.cwd(), 'scripts/exercises');
 const config = new ConfigService();
 const prisma = new PrismaService(config);
@@ -55,6 +57,7 @@ async function main() {
       const t = d.translations.EN;
       return {
         ...d,
+        trackingType: d.trackingType ?? resolveTrackingType(d.slug),
         translations: {
           EN: t,
           KA: {

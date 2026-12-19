@@ -1,3 +1,10 @@
+enum WorkoutSetType {
+  NORMAL
+  WARMUP
+  DROP
+  FAILURE
+}
+
 model WorkoutPreferences {
   id        String @id @default(uuid()) @db.Uuid
   profileId String @unique @db.Uuid
@@ -18,4 +25,66 @@ model WorkoutPreferences {
   profile UserProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
 
   @@map("workout_preferences")
+}
+
+model WorkoutRoutine {
+  id          String    @id @default(uuid()) @db.Uuid
+  userId      String    @db.Uuid
+  name        String    @db.VarChar(100)
+  description String?
+  deletedAt   DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user      User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  exercises RoutineExercise[]
+
+  @@index([userId, deletedAt])
+  @@map("workout_routines")
+}
+
+model RoutineExercise {
+  id           String               @id @default(uuid()) @db.Uuid
+  routineId    String               @db.Uuid
+  exerciseId   String               @db.Uuid
+  trackingType ExerciseTrackingType @default(WEIGHT_REPS)
+
+  sortOrder   Int
+  restSeconds Int     @default(90)
+  notes       String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  routine  WorkoutRoutine @relation(fields: [routineId], references: [id], onDelete: Cascade)
+  exercise Exercise       @relation(fields: [exerciseId], references: [id], onDelete: Restrict)
+
+  sets RoutineSet[]
+
+  @@unique([routineId, sortOrder])
+  @@index([exerciseId])
+  @@map("routine_exercises")
+}
+
+model RoutineSet {
+  id                String @id @default(uuid()) @db.Uuid
+  routineExerciseId String @db.Uuid
+
+  sortOrder Int
+  type      WorkoutSetType @default(NORMAL)
+
+  weight          Decimal? @db.Decimal(8, 3)
+  reps            Int?
+  maxReps         Int?
+  durationSeconds Int?
+  distanceMeters  Decimal? @db.Decimal(12, 3)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  routineExercise RoutineExercise @relation(fields: [routineExerciseId], references: [id], onDelete: Cascade)
+
+  @@unique([routineExerciseId, sortOrder])
+  @@map("routine_sets")
 }

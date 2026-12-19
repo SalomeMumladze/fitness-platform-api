@@ -8,6 +8,7 @@ export const exerciseListSelect = (language: Language) =>
     ownerId: true,
     isActive: true,
     difficulty: true,
+    trackingType: true,
 
     translations: {
       where: { language },
@@ -98,6 +99,7 @@ export const mapExerciseListItem = (exercise: ExerciseListRecord) => {
     slug: exercise.slug,
     name: exercise.translations[0]?.name ?? exercise.slug,
     difficulty: exercise.difficulty,
+    trackingType: exercise.trackingType,
     ownerId: exercise.ownerId,
     isActive: exercise.isActive,
     thumbnailUrl: media.thumbnailUrl,

@@ -10,6 +10,7 @@ export const exerciseDetailsSelect = (language: Language) =>
     ownerId: true,
     isActive: true,
     difficulty: true,
+    trackingType: true,
     mechanic: true,
     force: true,
     locations: true,
@@ -129,6 +130,7 @@ export const mapExerciseDetails = (
     description: translation?.description ?? '',
 
     difficulty: exercise.difficulty,
+    trackingType: exercise.trackingType,
     mechanic: exercise.mechanic,
     force: exercise.force,
     locations: exercise.locations,

@@ -16,6 +16,7 @@ import {
   ExerciseMechanic,
   ExerciseForce,
   ExerciseLocation,
+  ExerciseTrackingType,
 } from 'src/generated/prisma/client';
 
 export class CreateExerciseDto {
@@ -33,6 +34,10 @@ export class CreateExerciseDto {
 
   @IsEnum(ExerciseDifficulty)
   difficulty!: ExerciseDifficulty;
+
+  @IsOptional()
+  @IsEnum(ExerciseTrackingType)
+  trackingType?: ExerciseTrackingType;
 
   @IsOptional()
   @IsEnum(ExerciseMechanic)

@@ -123,6 +123,7 @@ export class ExerciseManagementService {
       description,
       categoryId,
       difficulty,
+      trackingType,
       mechanic,
       force,
       locations,
@@ -159,6 +160,7 @@ export class ExerciseManagementService {
 
         categoryId,
         difficulty,
+        trackingType,
         mechanic,
         force,
         locations,
@@ -219,6 +221,7 @@ export class ExerciseManagementService {
       equipmentIds,
       categoryId,
       difficulty,
+      trackingType,
       mechanic,
       force,
       locations,
@@ -234,6 +237,7 @@ export class ExerciseManagementService {
 
     const data: Prisma.ExerciseUpdateInput = {
       difficulty,
+      trackingType,
       mechanic,
       force,
       locations,

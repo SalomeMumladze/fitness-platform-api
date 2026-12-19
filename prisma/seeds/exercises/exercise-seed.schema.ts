@@ -6,6 +6,7 @@ import {
   ExerciseForce,
   ExerciseLocation,
   ExerciseMediaType,
+  ExerciseTrackingType,
 } from '../../../src/generated/prisma/client';
 
 import { normalizeMuscleSlug } from '../../../src/modules/exercises/constants/muscle.constants';
@@ -40,6 +41,7 @@ export const exerciseSeedSchema = z
     category: slugSchema,
 
     difficulty: z.enum(ExerciseDifficulty),
+    trackingType: z.enum(ExerciseTrackingType).optional(),
     mechanic: z.enum(ExerciseMechanic).optional(),
     force: z.enum(ExerciseForce).optional(),
 
