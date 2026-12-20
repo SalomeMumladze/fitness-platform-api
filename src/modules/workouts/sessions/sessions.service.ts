@@ -159,16 +159,6 @@ export class SessionsService {
             dto.updatedAt,
           );
 
-          const hasCompletedSets = existing.exercises.some((exercise) =>
-            exercise.sets.some((set) => set.isCompleted),
-          );
-
-          if (!hasCompletedSets) {
-            throw new BadRequestException(
-              'Complete at least one set before finishing.',
-            );
-          }
-
           const completedAt = new Date();
 
           const durationSeconds = Math.max(
@@ -521,16 +511,6 @@ export class SessionsService {
     language: Language,
   ) {
     validateSessionExercises(dto.exercises);
-
-    const hasCompletedSets = dto.exercises.some((exercise) =>
-      exercise.sets.some((set) => set.isCompleted),
-    );
-
-    if (!hasCompletedSets) {
-      throw new BadRequestException(
-        'Workout must contain at least one completed set.',
-      );
-    }
 
     try {
       const session = await this.prisma.$transaction(
