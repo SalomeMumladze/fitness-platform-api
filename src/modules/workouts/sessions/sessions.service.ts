@@ -32,6 +32,12 @@ import { SessionHistoryQueryDto } from './dto/session-history-query.dto';
 import { UpdateSessionHistoryDto } from './dto/update-session-history.dto';
 
 import { mapSessionHistory } from './mappers/session-history.mapper';
+import {
+  resolvePlannerTask,
+  markPlannerTaskStarted,
+  markPlannerTaskCompleted,
+  restorePlannerTask,
+} from './utils/planner-session.utils';
 
 @Injectable()
 export class SessionsService {
@@ -168,7 +174,7 @@ export class SessionsService {
             ),
           );
 
-          return tx.workoutSession.update({
+          const updatedSession = await tx.workoutSession.update({
             where: {
               id,
               userId,
@@ -185,7 +191,17 @@ export class SessionsService {
 
             select: sessionSelect,
           });
+
+          await markPlannerTaskCompleted(
+            tx,
+            userId,
+            existing.plannerTaskId,
+            completedAt,
+          );
+
+          return updatedSession;
         },
+
         {
           isolationLevel: Prisma.TransactionIsolationLevel.Serializable,
         },
@@ -196,7 +212,6 @@ export class SessionsService {
       this.handleWriteError(error);
     }
   }
-
   async cancel(id: string, userId: string, dto: SessionVersionDto) {
     try {
       const session = await this.prisma.$transaction(
@@ -210,7 +225,7 @@ export class SessionsService {
             dto.updatedAt,
           );
 
-          return tx.workoutSession.update({
+          const updatedSession = await tx.workoutSession.update({
             where: {
               id,
               userId,
@@ -226,6 +241,10 @@ export class SessionsService {
 
             select: sessionSelect,
           });
+
+          await restorePlannerTask(tx, userId, existing.plannerTaskId);
+
+          return updatedSession;
         },
 
         {
@@ -306,7 +325,9 @@ export class SessionsService {
         async (tx) => {
           const activeSession = await tx.workoutSession.findFirst({
             where: this.buildActiveAccess(userId),
-            select: { id: true },
+            select: {
+              id: true,
+            },
           });
 
           if (activeSession) {
@@ -316,19 +337,29 @@ export class SessionsService {
             });
           }
 
-          const routine = dto.routineId
+          const plannerTask = dto.plannerTaskId
+            ? await resolvePlannerTask(
+                tx,
+                userId,
+                dto.plannerTaskId,
+                dto.routineId,
+              )
+            : null;
+
+          const routineId = plannerTask?.routineId ?? dto.routineId;
+
+          const routine = routineId
             ? await tx.workoutRoutine.findFirst({
                 where: {
-                  id: dto.routineId,
+                  id: routineId,
                   userId,
                   deletedAt: null,
                 },
-
                 select: routineSelect,
               })
             : null;
 
-          if (dto.routineId && !routine) {
+          if (routineId && !routine) {
             throw new NotFoundException('Workout routine not found.');
           }
 
@@ -349,12 +380,17 @@ export class SessionsService {
 
           const name = dto.name?.trim() || routine?.name || 'Workout';
 
+          if (plannerTask) {
+            await markPlannerTaskStarted(tx, userId, plannerTask.id);
+          }
+
           return tx.workoutSession.create({
             data: {
               userId,
 
               routineId: routine?.id ?? null,
               routineName: routine?.name ?? null,
+              plannerTaskId: plannerTask?.id ?? null,
 
               name,
 
@@ -593,24 +629,54 @@ export class SessionsService {
   }
 
   async removeHistory(id: string, userId: string) {
-    const result = await this.prisma.workoutSession.updateMany({
-      where: {
-        id,
-        ...this.buildHistoryAccess(userId),
-      },
+    try {
+      return await this.prisma.$transaction(
+        async (tx) => {
+          const existing = await tx.workoutSession.findFirst({
+            where: {
+              id,
+              ...this.buildHistoryAccess(userId),
+            },
 
-      data: {
-        deletedAt: new Date(),
-      },
-    });
+            select: {
+              id: true,
+              plannerTaskId: true,
+            },
+          });
 
-    if (!result.count) {
-      throw new NotFoundException('Completed workout not found.');
+          if (!existing) {
+            throw new NotFoundException('Completed workout not found.');
+          }
+
+          const result = await tx.workoutSession.updateMany({
+            where: {
+              id,
+              ...this.buildHistoryAccess(userId),
+            },
+
+            data: {
+              deletedAt: new Date(),
+            },
+          });
+
+          if (result.count !== 1) {
+            throw new ConflictException('Workout history has changed.');
+          }
+
+          await restorePlannerTask(tx, userId, existing.plannerTaskId);
+
+          return {
+            id,
+            deleted: true,
+          };
+        },
+
+        {
+          isolationLevel: Prisma.TransactionIsolationLevel.Serializable,
+        },
+      );
+    } catch (error) {
+      this.handleWriteError(error);
     }
-
-    return {
-      id,
-      deleted: true,
-    };
   }
 }

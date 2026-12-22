@@ -7,6 +7,7 @@ export const sessionSelect = {
   name: true,
   notes: true,
   status: true,
+  plannerTaskId: true,
   startedAt: true,
   completedAt: true,
   cancelledAt: true,
@@ -66,8 +67,7 @@ export function mapSession(session: SessionRecord) {
       ...set,
 
       plannedWeight: set.plannedWeight?.toNumber() ?? null,
-      plannedDistanceMeters:
-        set.plannedDistanceMeters?.toNumber() ?? null,
+      plannedDistanceMeters: set.plannedDistanceMeters?.toNumber() ?? null,
 
       weight: set.weight?.toNumber() ?? null,
       distanceMeters: set.distanceMeters?.toNumber() ?? null,
@@ -76,9 +76,7 @@ export function mapSession(session: SessionRecord) {
 
   const sets = exercises.flatMap((exercise) => exercise.sets);
 
-  const completedSetCount = sets.filter(
-    (set) => set.isCompleted,
-  ).length;
+  const completedSetCount = sets.filter((set) => set.isCompleted).length;
 
   return {
     ...session,

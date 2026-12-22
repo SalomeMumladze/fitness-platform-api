@@ -14,6 +14,10 @@ export class StartSessionDto {
   routineId?: string;
 
   @IsOptional()
+  @IsUUID()
+  plannerTaskId?: string;
+
+  @IsOptional()
   @Transform(({ value }) => (typeof value === 'string' ? value.trim() : value))
   @IsString()
   @IsNotEmpty()

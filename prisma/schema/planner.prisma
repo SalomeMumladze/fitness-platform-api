@@ -4,6 +4,7 @@ enum PlannerTaskType {
 
 enum PlannerTaskStatus {
   PENDING
+  IN_PROGRESS
   COMPLETED
   SKIPPED
 }
@@ -31,8 +32,61 @@ model PlannerTask {
   user    User            @relation(fields: [userId], references: [id], onDelete: Cascade)
   routine WorkoutRoutine? @relation(fields: [routineId], references: [id], onDelete: SetNull)
 
+  recurrenceId   String?            @db.Uuid
+  occurrenceDate DateTime?          @db.Date
+  recurrence     PlannerRecurrence? @relation(fields: [recurrenceId], references: [id], onDelete: SetNull)
+
+  sessions WorkoutSession[]
+
+  @@unique([recurrenceId, occurrenceDate])
+  @@index([recurrenceId, scheduledDate])
   @@index([userId, scheduledDate, sortOrder])
   @@index([userId, status])
   @@index([routineId])
   @@map("planner_tasks")
+}
+
+model PlannerRecurrence {
+  id        String  @id @default(uuid()) @db.Uuid
+  userId    String  @db.Uuid
+  routineId String? @db.Uuid
+
+  type PlannerTaskType @default(WORKOUT)
+
+  title       String  @db.VarChar(150)
+  description String? @db.Text
+
+  weekdays Int[]
+  interval Int   @default(1)
+
+  startDate DateTime  @db.Date
+  endDate   DateTime? @db.Date
+
+  isActive Boolean @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user    User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  routine WorkoutRoutine? @relation(fields: [routineId], references: [id], onDelete: SetNull)
+
+  tasks      PlannerTask[]
+  exceptions PlannerRecurrenceException[]
+
+  @@index([userId, isActive])
+  @@index([routineId])
+  @@map("planner_recurrences")
+}
+
+model PlannerRecurrenceException {
+  id             String   @id @default(uuid()) @db.Uuid
+  recurrenceId   String   @db.Uuid
+  occurrenceDate DateTime @db.Date
+
+  createdAt DateTime @default(now())
+
+  recurrence PlannerRecurrence @relation(fields: [recurrenceId], references: [id], onDelete: Cascade)
+
+  @@unique([recurrenceId, occurrenceDate])
+  @@map("planner_recurrence_exceptions")
 }

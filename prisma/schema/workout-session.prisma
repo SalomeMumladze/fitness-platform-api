@@ -5,9 +5,10 @@ enum WorkoutSessionStatus {
 }
 
 model WorkoutSession {
-  id        String  @id @default(uuid()) @db.Uuid
-  userId    String  @db.Uuid
-  routineId String? @db.Uuid
+  id            String  @id @default(uuid()) @db.Uuid
+  userId        String  @db.Uuid
+  routineId     String? @db.Uuid
+  plannerTaskId String? @db.Uuid
 
   name        String  @db.VarChar(100)
   routineName String? @db.VarChar(100)
@@ -24,13 +25,15 @@ model WorkoutSession {
   createdAt DateTime  @default(now())
   updatedAt DateTime  @updatedAt
 
-  user      User                     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  routine   WorkoutRoutine?          @relation(fields: [routineId], references: [id], onDelete: SetNull)
-  exercises WorkoutSessionExercise[]
+  user        User                     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  routine     WorkoutRoutine?          @relation(fields: [routineId], references: [id], onDelete: SetNull)
+  plannerTask PlannerTask?             @relation(fields: [plannerTaskId], references: [id], onDelete: SetNull)
+  exercises   WorkoutSessionExercise[]
 
   @@index([userId, status, deletedAt, completedAt])
   @@index([userId, startedAt])
   @@index([routineId])
+  @@index([plannerTaskId])
   @@map("workout_sessions")
 }
 

@@ -13,6 +13,7 @@ import { ProfileModule } from './modules/profile/profile.module';
 import { FoodsModule } from './modules/foods/foods.module';
 import { StorageModule } from './modules/storage/storage.module';
 import { WorkoutsModule } from './modules/workouts/workouts.module';
+import { PlannerModule } from './modules/planner/planner.module';
 
 @Module({
   imports: [
@@ -31,6 +32,7 @@ import { WorkoutsModule } from './modules/workouts/workouts.module';
     FoodsModule,
     StorageModule,
     WorkoutsModule,
+    PlannerModule,
   ],
 
   controllers: [AppController],
