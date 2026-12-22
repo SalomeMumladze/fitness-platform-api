@@ -12,6 +12,12 @@ import {
   WorkoutSessionStatus,
 } from '../../../../generated/prisma/enums';
 
+import {
+  assertPlannerEnrollmentActive,
+  cancelPlannerSessionReminders,
+  restorePlannerSessionReminders,
+} from '../../../planner/utils/planner-session-lifecycle.utils';
+
 export async function resolvePlannerTask(
   tx: Prisma.TransactionClient,
   userId: string,
@@ -45,6 +51,8 @@ export async function resolvePlannerTask(
     throw new BadRequestException('Routine does not match the planner task.');
   }
 
+  await assertPlannerEnrollmentActive(tx, userId, task.id);
+
   return task;
 }
 
@@ -68,6 +76,8 @@ export async function markPlannerTaskStarted(
   if (result.count !== 1) {
     throw new ConflictException('Planner task has changed. Please refresh.');
   }
+
+  await cancelPlannerSessionReminders(tx, userId, plannerTaskId);
 }
 
 export async function markPlannerTaskCompleted(
@@ -93,6 +103,8 @@ export async function markPlannerTaskCompleted(
   if (result.count !== 1) {
     throw new ConflictException('Planner task status has changed.');
   }
+
+  await cancelPlannerSessionReminders(tx, userId, plannerTaskId);
 }
 
 export async function restorePlannerTask(
@@ -149,4 +161,5 @@ export async function restorePlannerTask(
         : (completedSession?.completedAt ?? null),
     },
   });
+  await restorePlannerSessionReminders(tx, userId, plannerTaskId);
 }

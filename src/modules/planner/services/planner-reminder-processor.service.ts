@@ -6,6 +6,7 @@ import {
   PlannerReminderStatus,
   PlannerTaskStatus,
   PlannerTaskType,
+  TrainingProgramEnrollmentStatus,
 } from '../../../generated/prisma/enums';
 
 import { PrismaService } from '../../../prisma/prisma.service';
@@ -61,8 +62,16 @@ export class PlannerReminderProcessorService {
 
           status: PlannerReminderStatus.PENDING,
 
+          scheduledAt: { lte: now },
           task: {
             OR: [
+              {
+                programEnrollment: {
+                  is: {
+                    status: { not: TrainingProgramEnrollmentStatus.ACTIVE },
+                  },
+                },
+              },
               {
                 status: {
                   not: PlannerTaskStatus.PENDING,
@@ -107,6 +116,14 @@ export class PlannerReminderProcessorService {
           task: {
             type: PlannerTaskType.WORKOUT,
             status: PlannerTaskStatus.PENDING,
+            OR: [
+              { programEnrollmentId: null },
+              {
+                programEnrollment: {
+                  is: { status: TrainingProgramEnrollmentStatus.ACTIVE },
+                },
+              },
+            ],
 
             user: {
               OR: [
