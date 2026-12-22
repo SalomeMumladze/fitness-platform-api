@@ -24,6 +24,8 @@ model User {
   customExercises   Exercise[]         @relation("CustomExercises")
   favoriteExercises FavoriteExercise[]
 
+  plannerTasks PlannerTask[]
+
   workoutRoutines WorkoutRoutine[]
   workoutSessions WorkoutSession[]
 

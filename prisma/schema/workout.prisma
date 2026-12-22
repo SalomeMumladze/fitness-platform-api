@@ -41,6 +41,8 @@ model WorkoutRoutine {
   exercises RoutineExercise[]
   sessions  WorkoutSession[]
 
+  plannerTasks PlannerTask[]
+
   @@index([userId, deletedAt])
   @@map("workout_routines")
 }

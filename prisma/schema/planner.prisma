@@ -1,0 +1,38 @@
+enum PlannerTaskType {
+  WORKOUT
+}
+
+enum PlannerTaskStatus {
+  PENDING
+  COMPLETED
+  SKIPPED
+}
+
+model PlannerTask {
+  id     String @id @default(uuid()) @db.Uuid
+  userId String @db.Uuid
+
+  type   PlannerTaskType
+  status PlannerTaskStatus @default(PENDING)
+
+  title       String  @db.VarChar(150)
+  description String? @db.Text
+
+  scheduledDate DateTime @db.Date
+  sortOrder     Int      @default(0)
+
+  routineId String? @db.Uuid
+
+  completedAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user    User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  routine WorkoutRoutine? @relation(fields: [routineId], references: [id], onDelete: SetNull)
+
+  @@index([userId, scheduledDate, sortOrder])
+  @@index([userId, status])
+  @@index([routineId])
+  @@map("planner_tasks")
+}
