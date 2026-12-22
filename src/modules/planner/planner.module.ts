@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { NotificationsModule } from '../notifications/notifications.module';
 
 // Controllers
 
@@ -23,6 +24,7 @@ import { PlannerReminderProcessorService } from './services/planner-reminder-pro
 import { PlannerBulkService } from './services/planner-bulk.service';
 
 @Module({
+  imports: [NotificationsModule],
   controllers: [
     PlannerController,
     PlannerStatisticsController,

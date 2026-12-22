@@ -40,5 +40,8 @@ model User {
   trainingPrograms    TrainingProgram[]
   trainingEnrollments TrainingProgramEnrollment[]
 
+  notifications           Notification[]
+  notificationPreferences NotificationPreference[]
+
   @@map("users")
 }

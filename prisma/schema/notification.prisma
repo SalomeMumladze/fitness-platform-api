@@ -1,0 +1,117 @@
+enum NotificationCategory {
+  WORKOUT
+  NUTRITION
+  HYDRATION
+  RECOVERY
+  PROGRAM
+  ACHIEVEMENT
+  PROGRESS
+  SOCIAL
+  MESSAGE
+  SYSTEM
+  SECURITY
+  ACCOUNT
+  SUBSCRIPTION
+  GENERAL
+}
+
+enum NotificationPriority {
+  LOW
+  NORMAL
+  HIGH
+  URGENT
+}
+
+model Notification {
+  id               String                    @id @default(uuid()) @db.Uuid
+  userId           String                    @db.Uuid
+  category         NotificationCategory
+  type             String                    @db.VarChar(100)
+  priority         NotificationPriority      @default(NORMAL)
+  title            String                    @db.VarChar(255)
+  message          String                    @db.Text
+  actionType       String?                   @db.VarChar(100)
+  actionData       Json?
+  metadata         Json?
+  sourceType       String?                   @db.VarChar(100)
+  sourceId         String?                   @db.VarChar(255)
+  deduplicationKey String?                   @db.VarChar(255)
+  readAt           DateTime?
+  archivedAt       DateTime?
+  expiresAt        DateTime?
+  createdAt        DateTime                  @default(now())
+  updatedAt        DateTime                  @updatedAt
+  user             User                      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  translations     NotificationTranslation[]
+  deliveries       NotificationDelivery[]
+
+  @@unique([userId, deduplicationKey])
+  @@index([userId, archivedAt, readAt, createdAt])
+  @@index([userId, category, createdAt])
+  @@map("notifications")
+}
+
+model NotificationTranslation {
+  id             String       @id @default(uuid()) @db.Uuid
+  notificationId String       @db.Uuid
+  language       Language
+  title          String       @db.VarChar(255)
+  message        String       @db.Text
+  notification   Notification @relation(fields: [notificationId], references: [id], onDelete: Cascade)
+
+  @@unique([notificationId, language])
+  @@map("notification_translations")
+}
+
+model NotificationPreference {
+  id                String               @id @default(uuid()) @db.Uuid
+  userId            String               @db.Uuid
+  category          NotificationCategory
+  inAppEnabled      Boolean              @default(true)
+  webPushEnabled    Boolean              @default(false)
+  mobilePushEnabled Boolean              @default(false)
+  emailEnabled      Boolean              @default(false)
+  createdAt         DateTime             @default(now())
+  updatedAt         DateTime             @updatedAt
+  user              User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, category])
+  @@map("notification_preferences")
+}
+
+enum NotificationChannel {
+  IN_APP
+  WEB_PUSH
+  MOBILE_PUSH
+  EMAIL
+}
+
+enum NotificationDeliveryStatus {
+  PENDING
+  PROCESSING
+  DELIVERED
+  FAILED
+  CANCELLED
+}
+
+model NotificationDelivery {
+  id             String                     @id @default(uuid()) @db.Uuid
+  notificationId String                     @db.Uuid
+  channel        NotificationChannel
+  status         NotificationDeliveryStatus @default(PENDING)
+  attempts       Int                        @default(0)
+  scheduledAt    DateTime                   @default(now())
+  deliveredAt    DateTime?
+  lastAttemptAt  DateTime?
+  nextAttemptAt  DateTime?
+  lockedUntil    DateTime?
+  lastError      String?                    @db.Text
+  createdAt      DateTime                   @default(now())
+  updatedAt      DateTime                   @updatedAt
+  notification   Notification               @relation(fields: [notificationId], references: [id], onDelete: Cascade)
+
+  @@unique([notificationId, channel])
+  @@index([channel, status, scheduledAt])
+  @@index([status, nextAttemptAt])
+  @@map("notification_deliveries")
+}
