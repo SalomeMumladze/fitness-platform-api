@@ -15,9 +15,19 @@ import { formatPlannerDate } from '../utils/planner-date.utils';
 
 import { generateRecurrenceDates } from '../utils/planner-recurrence.utils';
 
+import { validatePlannerScheduleDate } from '../utils/planner-scheduling.utils';
+
+import { PlannerSettingsService } from './planner-settings.service';
+
+import { PlannerReminderService } from './planner-reminder.service';
+
 @Injectable()
 export class PlannerOccurrenceService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly settings: PlannerSettingsService,
+    private readonly reminders: PlannerReminderService,
+  ) {}
 
   async synchronize(userId: string, from: Date, to: Date): Promise<void> {
     for (let attempt = 0; attempt < 3; attempt++) {
@@ -57,6 +67,10 @@ export class PlannerOccurrenceService {
     from: Date,
     to: Date,
   ): Promise<void> {
+    if (from.getTime() >= to.getTime()) {
+      return;
+    }
+
     const recurrences = await tx.plannerRecurrence.findMany({
       where: {
         userId,
@@ -108,6 +122,7 @@ export class PlannerOccurrenceService {
               lt: to,
             },
           },
+
           select: {
             occurrenceDate: true,
           },
@@ -120,6 +135,7 @@ export class PlannerOccurrenceService {
               lt: to,
             },
           },
+
           select: {
             occurrenceDate: true,
           },
@@ -131,11 +147,14 @@ export class PlannerOccurrenceService {
       return;
     }
 
+    const settings = await this.settings.getSettings(userId, tx);
+
     const dayTasks = await tx.plannerTask.groupBy({
       by: ['scheduledDate'],
 
       where: {
         userId,
+
         scheduledDate: {
           gte: from,
           lt: to,
@@ -181,6 +200,19 @@ export class PlannerOccurrenceService {
         continue;
       }
 
+      const generationFrom = new Date(
+        Math.max(
+          from.getTime(),
+          recurrence.startDate.getTime(),
+          recurrence.generationStartDate?.getTime() ??
+            recurrence.startDate.getTime(),
+        ),
+      );
+
+      if (generationFrom.getTime() >= to.getTime()) {
+        continue;
+      }
+
       const existingDates = new Set(
         recurrence.tasks.flatMap((task) =>
           task.occurrenceDate ? [formatPlannerDate(task.occurrenceDate)] : [],
@@ -193,7 +225,17 @@ export class PlannerOccurrenceService {
         ),
       );
 
-      const dates = generateRecurrenceDates(recurrence, from, to);
+      const dates = generateRecurrenceDates(recurrence, generationFrom, to);
+
+      const schedule = {
+        scheduledTime: recurrence.scheduledTime,
+
+        timezone: recurrence.timezone ?? settings.timezone,
+
+        estimatedDurationMinutes: recurrence.estimatedDurationMinutes,
+
+        reminderMinutes: [...recurrence.reminderMinutes],
+      };
 
       for (const date of dates) {
         const dateKey = formatPlannerDate(date);
@@ -211,6 +253,8 @@ export class PlannerOccurrenceService {
           continue;
         }
 
+        validatePlannerScheduleDate(date, schedule);
+
         pendingTasks.push({
           userId,
 
@@ -226,8 +270,17 @@ export class PlannerOccurrenceService {
           occurrenceDate: date,
           scheduledDate: date,
 
+          scheduledTime: schedule.scheduledTime,
+          timezone: schedule.timezone,
+
+          estimatedDurationMinutes: schedule.estimatedDurationMinutes,
+
+          reminderMinutes: schedule.reminderMinutes,
+
           sortOrder: state.nextOrder,
         });
+
+        existingDates.add(dateKey);
 
         dayState.set(dateKey, {
           count: state.count + 1,
@@ -236,9 +289,34 @@ export class PlannerOccurrenceService {
       }
     }
 
-    if (pendingTasks.length) {
-      await tx.plannerTask.createMany({
-        data: pendingTasks,
+    if (!pendingTasks.length) {
+      return;
+    }
+
+    const createdTasks = await tx.plannerTask.createManyAndReturn({
+      data: pendingTasks,
+
+      select: {
+        id: true,
+        scheduledTime: true,
+        reminderMinutes: true,
+      },
+    });
+
+    if (!settings.remindersEnabled) {
+      return;
+    }
+
+    for (const task of createdTasks) {
+      if (!task.scheduledTime || !task.reminderMinutes.length) {
+        continue;
+      }
+
+      await this.reminders.synchronize(tx, {
+        userId,
+        taskId: task.id,
+        reminderMinutes: task.reminderMinutes,
+        enabled: true,
       });
     }
   }

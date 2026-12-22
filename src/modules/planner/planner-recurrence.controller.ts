@@ -9,69 +9,69 @@ import {
   Post,
 } from '@nestjs/common';
 
-import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
+import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 
 import { CurrentUser } from '../../auth/decorators/current-user.decorator';
 
 import { CreateRecurrenceDto } from './dto/create-recurrence.dto';
-
 import { UpdateRecurrenceDto } from './dto/update-recurrence.dto';
 
 import { PlannerRecurrenceService } from './services/planner-recurrence.service';
 
-@ApiTags('Planner')
+@ApiTags('Planner Recurrences')
 @ApiBearerAuth()
 @Controller('planner/recurrences')
 export class PlannerRecurrenceController {
-  constructor(private readonly recurrenceService: PlannerRecurrenceService) {}
+  constructor(private readonly service: PlannerRecurrenceService) {}
 
   @Get()
-  @ApiOperation({
-    summary: 'Get recurring workout schedules',
-  })
   findAll(@CurrentUser('id') userId: string) {
-    return this.recurrenceService.findAll(userId);
+    return this.service.findAll(userId);
   }
 
   @Get(':id')
-  @ApiOperation({
-    summary: 'Get recurring workout details',
-  })
   findOne(
     @CurrentUser('id') userId: string,
     @Param('id', ParseUUIDPipe) id: string,
   ) {
-    return this.recurrenceService.findOne(userId, id);
+    return this.service.findOne(userId, id);
   }
 
   @Post()
-  @ApiOperation({
-    summary: 'Create a recurring workout',
-  })
   create(@CurrentUser('id') userId: string, @Body() dto: CreateRecurrenceDto) {
-    return this.recurrenceService.create(userId, dto);
+    return this.service.create(userId, dto);
   }
 
   @Patch(':id')
-  @ApiOperation({
-    summary: 'Update a recurring workout',
-  })
   update(
     @CurrentUser('id') userId: string,
     @Param('id', ParseUUIDPipe) id: string,
     @Body() dto: UpdateRecurrenceDto,
   ) {
-    return this.recurrenceService.update(userId, id, dto);
+    return this.service.update(userId, id, dto);
+  }
+
+  @Patch(':id/pause')
+  pause(
+    @CurrentUser('id') userId: string,
+    @Param('id', ParseUUIDPipe) id: string,
+  ) {
+    return this.service.pause(userId, id);
+  }
+
+  @Patch(':id/resume')
+  resume(
+    @CurrentUser('id') userId: string,
+    @Param('id', ParseUUIDPipe) id: string,
+  ) {
+    return this.service.resume(userId, id);
   }
 
   @Delete(':id')
-  @ApiOperation({
-    summary: 'Deactivate a recurring workout',
-  })
   remove(
     @CurrentUser('id') userId: string,
     @Param('id', ParseUUIDPipe) id: string,
   ) {
-    return this.recurrenceService.remove(userId, id);
+    return this.service.remove(userId, id);
   }
 }

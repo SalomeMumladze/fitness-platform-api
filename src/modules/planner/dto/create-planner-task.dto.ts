@@ -20,7 +20,9 @@ import {
   PLANNER_DATE_PATTERN,
 } from '../constants/planner.constants';
 
-export class CreatePlannerTaskDto {
+import { PlannerSchedulingDto } from './planner-scheduling.dto';
+
+export class CreatePlannerTaskDto extends PlannerSchedulingDto {
   @ApiProperty({
     enum: PlannerTaskType,
   })
@@ -30,8 +32,9 @@ export class CreatePlannerTaskDto {
   @ApiProperty({
     format: 'uuid',
   })
+  @IsOptional()
   @IsUUID()
-  routineId!: string;
+  routineId?: string;
 
   @ApiProperty({
     example: '2026-12-22',

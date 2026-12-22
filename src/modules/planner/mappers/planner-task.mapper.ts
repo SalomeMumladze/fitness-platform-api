@@ -15,11 +15,19 @@ export const plannerTaskSelect = {
   description: true,
 
   scheduledDate: true,
+  scheduledTime: true,
+  timezone: true,
+  estimatedDurationMinutes: true,
+  reminderMinutes: true,
+
   sortOrder: true,
 
   routineId: true,
   recurrenceId: true,
   occurrenceDate: true,
+
+  programEnrollmentId: true,
+  programWorkoutId: true,
 
   completedAt: true,
   createdAt: true,
@@ -132,6 +140,10 @@ export function mapPlannerTask(task: PlannerTaskRecord) {
     description: task.description,
 
     scheduledDate: formatPlannerDate(task.scheduledDate),
+    scheduledTime: task.scheduledTime,
+    timezone: task.timezone,
+    estimatedDurationMinutes: task.estimatedDurationMinutes,
+    reminderMinutes: task.reminderMinutes,
 
     sortOrder: task.sortOrder,
 
@@ -171,6 +183,9 @@ export function mapPlannerTask(task: PlannerTaskRecord) {
           isActive: recurrence.isActive,
         }
       : null,
+
+    programEnrollmentId: task.programEnrollmentId,
+    programWorkoutId: task.programWorkoutId,
 
     session: session
       ? {

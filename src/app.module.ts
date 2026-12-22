@@ -14,6 +14,7 @@ import { FoodsModule } from './modules/foods/foods.module';
 import { StorageModule } from './modules/storage/storage.module';
 import { WorkoutsModule } from './modules/workouts/workouts.module';
 import { PlannerModule } from './modules/planner/planner.module';
+import { ScheduleModule } from '@nestjs/schedule';
 
 @Module({
   imports: [
@@ -33,6 +34,7 @@ import { PlannerModule } from './modules/planner/planner.module';
     StorageModule,
     WorkoutsModule,
     PlannerModule,
+    ScheduleModule.forRoot(),
   ],
 
   controllers: [AppController],

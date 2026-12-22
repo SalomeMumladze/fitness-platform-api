@@ -23,7 +23,7 @@ import { CreatePlannerTaskDto } from './dto/create-planner-task.dto';
 import { MovePlannerTaskDto } from './dto/move-planner-task.dto';
 
 import { UpdatePlannerTaskDto } from './dto/update-planner-task.dto';
-import { DuplicatePlannerTaskDto } from './dto/uplicate-planner-task.dto';
+import { DuplicatePlannerTaskDto } from './dto/duplicate-planner-task.dto';
 
 import { CopyPlannerWeekDto } from './dto/copy-planner-week.dto';
 

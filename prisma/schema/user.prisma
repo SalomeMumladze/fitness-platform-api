@@ -24,11 +24,21 @@ model User {
   customExercises   Exercise[]         @relation("CustomExercises")
   favoriteExercises FavoriteExercise[]
 
-  plannerTasks       PlannerTask[]
-  plannerRecurrences PlannerRecurrence[]
-
   workoutRoutines WorkoutRoutine[]
   workoutSessions WorkoutSession[]
+
+  // Workout Planner
+
+  plannerTasks       PlannerTask[]
+  plannerRecurrences PlannerRecurrence[]
+  plannerNotes       PlannerNote[]
+  plannerSettings    PlannerSettings?
+  plannerReadiness   PlannerReadiness[]
+
+  // Training Programs
+
+  trainingPrograms    TrainingProgram[]
+  trainingEnrollments TrainingProgramEnrollment[]
 
   @@map("users")
 }

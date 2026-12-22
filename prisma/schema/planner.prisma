@@ -1,5 +1,6 @@
 enum PlannerTaskType {
   WORKOUT
+  REST_DAY
 }
 
 enum PlannerTaskStatus {
@@ -7,6 +8,38 @@ enum PlannerTaskStatus {
   IN_PROGRESS
   COMPLETED
   SKIPPED
+}
+
+enum PlannerNoteScope {
+  DAY
+  WEEK
+}
+
+enum PlannerReminderStatus {
+  PENDING
+  PROCESSING
+  SENT
+  CANCELLED
+  FAILED
+}
+
+enum TrainingProgramStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum TrainingProgramEnrollmentStatus {
+  ACTIVE
+  PAUSED
+  COMPLETED
+  CANCELLED
+}
+
+enum TrainingProgramDifficulty {
+  BEGINNER
+  INTERMEDIATE
+  ADVANCED
 }
 
 model PlannerTask {
@@ -19,30 +52,46 @@ model PlannerTask {
   title       String  @db.VarChar(150)
   description String? @db.Text
 
-  scheduledDate DateTime @db.Date
-  sortOrder     Int      @default(0)
+  scheduledDate            DateTime @db.Date
+  scheduledTime            String?  @db.VarChar(5)
+  timezone                 String?  @db.VarChar(100)
+  estimatedDurationMinutes Int?
+  reminderMinutes          Int[]    @default([])
+  sortOrder                Int      @default(0)
 
   routineId String? @db.Uuid
+
+  recurrenceId   String?   @db.Uuid
+  occurrenceDate DateTime? @db.Date
+
+  programEnrollmentId String? @db.Uuid
+  programWorkoutId    String? @db.Uuid
 
   completedAt DateTime?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  user    User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
   routine WorkoutRoutine? @relation(fields: [routineId], references: [id], onDelete: SetNull)
 
-  recurrenceId   String?            @db.Uuid
-  occurrenceDate DateTime?          @db.Date
-  recurrence     PlannerRecurrence? @relation(fields: [recurrenceId], references: [id], onDelete: SetNull)
+  recurrence PlannerRecurrence? @relation(fields: [recurrenceId], references: [id], onDelete: SetNull)
 
-  sessions WorkoutSession[]
+  programEnrollment TrainingProgramEnrollment? @relation(fields: [programEnrollmentId], references: [id], onDelete: SetNull)
+
+  programWorkout TrainingProgramWorkout? @relation(fields: [programWorkoutId], references: [id], onDelete: SetNull)
+
+  sessions  WorkoutSession[]
+  reminders PlannerReminder[]
 
   @@unique([recurrenceId, occurrenceDate])
+  @@unique([programEnrollmentId, programWorkoutId])
   @@index([recurrenceId, scheduledDate])
   @@index([userId, scheduledDate, sortOrder])
   @@index([userId, status])
   @@index([routineId])
+  @@index([programWorkoutId])
   @@map("planner_tasks")
 }
 
@@ -62,12 +111,20 @@ model PlannerRecurrence {
   startDate DateTime  @db.Date
   endDate   DateTime? @db.Date
 
+  scheduledTime            String? @db.VarChar(5)
+  timezone                 String? @db.VarChar(100)
+  estimatedDurationMinutes Int?
+  reminderMinutes          Int[]   @default([])
+
+  generationStartDate DateTime? @db.Date
+
   isActive Boolean @default(true)
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  user    User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
   routine WorkoutRoutine? @relation(fields: [routineId], references: [id], onDelete: SetNull)
 
   tasks      PlannerTask[]
@@ -89,4 +146,215 @@ model PlannerRecurrenceException {
 
   @@unique([recurrenceId, occurrenceDate])
   @@map("planner_recurrence_exceptions")
+}
+
+model PlannerReminder {
+  id     String @id @default(uuid()) @db.Uuid
+  taskId String @db.Uuid
+
+  minutesBefore Int
+  scheduledAt   DateTime
+
+  status PlannerReminderStatus @default(PENDING)
+
+  attempts      Int       @default(0)
+  sentAt        DateTime?
+  lastAttemptAt DateTime?
+  lockedUntil   DateTime?
+  lastError     String?   @db.Text
+
+  readAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  task PlannerTask @relation(fields: [taskId], references: [id], onDelete: Cascade)
+
+  @@unique([taskId, minutesBefore])
+  @@index([status, scheduledAt])
+  @@index([status, lockedUntil])
+  @@map("planner_reminders")
+}
+
+model PlannerNote {
+  id     String @id @default(uuid()) @db.Uuid
+  userId String @db.Uuid
+
+  scope PlannerNoteScope
+  date  DateTime         @db.Date
+
+  content String @db.Text
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, scope, date])
+  @@index([userId, date])
+  @@map("planner_notes")
+}
+
+model PlannerSettings {
+  id     String @id @default(uuid()) @db.Uuid
+  userId String @unique @db.Uuid
+
+  timezone String @default("UTC") @db.VarChar(100)
+
+  defaultWorkoutDuration Int   @default(60)
+  defaultReminderMinutes Int[] @default([30])
+
+  remindersEnabled Boolean @default(true)
+  showMuscleLoad   Boolean @default(true)
+  showInsights     Boolean @default(true)
+  showRecovery     Boolean @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("planner_settings")
+}
+
+model PlannerReadiness {
+  id     String @id @default(uuid()) @db.Uuid
+  userId String @db.Uuid
+
+  date DateTime @db.Date
+
+  energy       Int
+  sleepQuality Int
+  soreness     Int
+  stress       Int
+
+  sleepHours Float?
+  notes      String? @db.Text
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, date])
+  @@map("planner_readiness")
+}
+
+model TrainingProgram {
+  id     String @id @default(uuid()) @db.Uuid
+  userId String @db.Uuid
+
+  name        String  @db.VarChar(150)
+  description String? @db.Text
+
+  difficulty TrainingProgramDifficulty @default(BEGINNER)
+  status     TrainingProgramStatus     @default(DRAFT)
+
+  durationWeeks Int
+  goal          FitnessGoal?
+
+  isTemplate Boolean @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  phases      TrainingProgramPhase[]
+  workouts    TrainingProgramWorkout[]
+  enrollments TrainingProgramEnrollment[]
+
+  @@index([userId, status])
+  @@index([userId, isTemplate])
+  @@map("training_programs")
+}
+
+model TrainingProgramPhase {
+  id        String @id @default(uuid()) @db.Uuid
+  programId String @db.Uuid
+
+  name        String  @db.VarChar(150)
+  description String? @db.Text
+
+  startWeek Int
+  endWeek   Int
+  sortOrder Int @default(0)
+
+  isDeload Boolean @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  program TrainingProgram @relation(fields: [programId], references: [id], onDelete: Cascade)
+
+  workouts TrainingProgramWorkout[]
+
+  @@index([programId, sortOrder])
+  @@map("training_program_phases")
+}
+
+model TrainingProgramWorkout {
+  id        String  @id @default(uuid()) @db.Uuid
+  programId String  @db.Uuid
+  phaseId   String? @db.Uuid
+  routineId String? @db.Uuid
+
+  type PlannerTaskType @default(WORKOUT)
+
+  title       String  @db.VarChar(150)
+  description String? @db.Text
+
+  weekNumber Int
+  weekday    Int
+  sortOrder  Int @default(0)
+
+  scheduledTime            String? @db.VarChar(5)
+  estimatedDurationMinutes Int?
+  reminderMinutes          Int[]   @default([])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  program TrainingProgram @relation(fields: [programId], references: [id], onDelete: Cascade)
+
+  phase TrainingProgramPhase? @relation(fields: [phaseId], references: [id], onDelete: SetNull)
+
+  routine WorkoutRoutine? @relation(fields: [routineId], references: [id], onDelete: SetNull)
+
+  tasks PlannerTask[]
+
+  @@index([programId, weekNumber, weekday, sortOrder])
+  @@index([phaseId])
+  @@index([routineId])
+  @@map("training_program_workouts")
+}
+
+model TrainingProgramEnrollment {
+  id        String @id @default(uuid()) @db.Uuid
+  userId    String @db.Uuid
+  programId String @db.Uuid
+
+  status TrainingProgramEnrollmentStatus @default(ACTIVE)
+
+  startDate DateTime @db.Date
+  endDate   DateTime @db.Date
+
+  timezone String @default("UTC") @db.VarChar(100)
+
+  pausedAt    DateTime?
+  completedAt DateTime?
+  cancelledAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  program TrainingProgram @relation(fields: [programId], references: [id], onDelete: Restrict)
+
+  tasks PlannerTask[]
+
+  @@index([userId, status])
+  @@index([programId])
+  @@map("training_program_enrollments")
 }

@@ -28,6 +28,8 @@ model WorkoutPreferences {
 }
 
 model WorkoutRoutine {
+  programWorkouts TrainingProgramWorkout[]
+
   id          String    @id @default(uuid()) @db.Uuid
   userId      String    @db.Uuid
   name        String    @db.VarChar(100)

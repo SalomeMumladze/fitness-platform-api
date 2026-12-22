@@ -13,7 +13,9 @@ export const MANUAL_PLANNER_STATUSES = [
 
 export type ManualPlannerStatus = (typeof MANUAL_PLANNER_STATUSES)[number];
 
-export class UpdatePlannerTaskDto {
+import { PlannerSchedulingDto } from './planner-scheduling.dto';
+
+export class UpdatePlannerTaskDto extends PlannerSchedulingDto {
   @ApiPropertyOptional({
     nullable: true,
   })

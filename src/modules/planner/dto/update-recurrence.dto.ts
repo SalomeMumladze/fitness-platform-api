@@ -5,6 +5,7 @@ import {
   IsArray,
   IsBoolean,
   IsInt,
+  IsOptional,
   IsString,
   Matches,
   Max,
@@ -13,18 +14,15 @@ import {
   ValidateIf,
 } from 'class-validator';
 
-import { ApiPropertyOptional } from '@nestjs/swagger';
-
 import {
   MAX_PLANNER_DESCRIPTION_LENGTH,
   MAX_RECURRENCE_INTERVAL,
   PLANNER_DATE_PATTERN,
 } from '../constants/planner.constants';
 
-export class UpdateRecurrenceDto {
-  @ApiPropertyOptional({
-    example: [1, 3, 5],
-  })
+import { PlannerSchedulingDto } from './planner-scheduling.dto';
+
+export class UpdateRecurrenceDto extends PlannerSchedulingDto {
   @ValidateIf((_, value) => value !== undefined)
   @IsArray()
   @ArrayMinSize(1)
@@ -35,26 +33,22 @@ export class UpdateRecurrenceDto {
   @Max(7, { each: true })
   weekdays?: number[];
 
-  @ApiPropertyOptional()
   @ValidateIf((_, value) => value !== undefined)
   @IsInt()
   @Min(1)
   @Max(MAX_RECURRENCE_INTERVAL)
   interval?: number;
 
-  @ApiPropertyOptional({ nullable: true })
-  @ValidateIf((_, value) => value !== undefined && value !== null)
+  @IsOptional()
   @IsString()
   @Matches(PLANNER_DATE_PATTERN)
   endDate?: string | null;
 
-  @ApiPropertyOptional({ nullable: true })
-  @ValidateIf((_, value) => value !== undefined && value !== null)
+  @IsOptional()
   @IsString()
   @MaxLength(MAX_PLANNER_DESCRIPTION_LENGTH)
   description?: string | null;
 
-  @ApiPropertyOptional()
   @ValidateIf((_, value) => value !== undefined)
   @IsBoolean()
   isActive?: boolean;

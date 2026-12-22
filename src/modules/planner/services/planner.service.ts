@@ -40,7 +40,7 @@ import {
   assertPlannerTaskRemovable,
 } from '../utils/planner-status.utils';
 
-import { DuplicatePlannerTaskDto } from '../dto/uplicate-planner-task.dto';
+import { DuplicatePlannerTaskDto } from '../dto/duplicate-planner-task.dto';
 
 import { CopyPlannerWeekDto } from '../dto/copy-planner-week.dto';
 
@@ -50,12 +50,22 @@ import {
   parsePlannerWeekStart,
 } from '../utils/planner-date.utils';
 
+import { PlannerSettingsService } from './planner-settings.service';
+import { PlannerReminderService } from './planner-reminder.service';
+import {
+  validatePlannerTimezone,
+  resolvePlannerScheduledAt,
+} from '../utils/planner-time.utils';
+import type { PlannerSchedulingDto } from '../dto/planner-scheduling.dto';
+
 @Injectable()
 export class PlannerService {
   constructor(
     private readonly prisma: PrismaService,
 
     private readonly occurrenceService: PlannerOccurrenceService,
+    private readonly settings: PlannerSettingsService,
+    private readonly reminders: PlannerReminderService,
   ) {}
 
   private async runTransaction<T>(
@@ -207,6 +217,77 @@ export class PlannerService {
     return routine;
   }
 
+  private async scheduling(
+    tx: Prisma.TransactionClient,
+    userId: string,
+    date: Date,
+    type: PlannerTaskType,
+    dto: PlannerSchedulingDto,
+    previous?: {
+      scheduledTime: string | null;
+      timezone: string | null;
+      estimatedDurationMinutes: number | null;
+      reminderMinutes: number[];
+    },
+  ) {
+    const settings = await this.settings.getSettings(userId, tx);
+    const timezone = validatePlannerTimezone(
+      dto.timezone ?? previous?.timezone ?? settings.timezone,
+    );
+    if (type === PlannerTaskType.REST_DAY) {
+      if (
+        dto.scheduledTime != null ||
+        dto.estimatedDurationMinutes != null ||
+        dto.reminderMinutes?.length
+      )
+        throw new BadRequestException(
+          'Rest days cannot have workout scheduling options.',
+        );
+      return {
+        timezone,
+        scheduledTime: null,
+        estimatedDurationMinutes: null,
+        reminderMinutes: [] as number[],
+      };
+    }
+    const scheduledTime =
+      dto.scheduledTime !== undefined
+        ? dto.scheduledTime
+        : (previous?.scheduledTime ?? null);
+    const estimatedDurationMinutes =
+      dto.estimatedDurationMinutes !== undefined
+        ? dto.estimatedDurationMinutes
+        : previous
+          ? previous.estimatedDurationMinutes
+          : settings.defaultWorkoutDuration;
+    const reminderMinutes =
+      dto.reminderMinutes ??
+      previous?.reminderMinutes ??
+      (scheduledTime ? settings.defaultReminderMinutes : []);
+    if (scheduledTime) resolvePlannerScheduledAt(date, scheduledTime, timezone);
+    return {
+      timezone,
+      scheduledTime,
+      estimatedDurationMinutes,
+      reminderMinutes,
+    };
+  }
+
+  private async syncReminders(
+    tx: Prisma.TransactionClient,
+    userId: string,
+    taskId: string,
+    reminderMinutes: number[],
+  ) {
+    const settings = await this.settings.getSettings(userId, tx);
+    await this.reminders.synchronize(tx, {
+      userId,
+      taskId,
+      reminderMinutes,
+      enabled: settings.remindersEnabled,
+    });
+  }
+
   // Get calendar tasks for a date range.
 
   async findAll(userId: string, query: PlannerQueryDto) {
@@ -261,15 +342,20 @@ export class PlannerService {
   async create(userId: string, dto: CreatePlannerTaskDto) {
     const scheduledDate = parsePlannerDate(dto.scheduledDate);
 
-    if (dto.type !== PlannerTaskType.WORKOUT) {
-      throw new BadRequestException('Unsupported planner task type.');
-    }
-
     return this.runTransaction(async (tx) => {
-      const routine = await this.findAvailableRoutine(
+      if (dto.type === PlannerTaskType.WORKOUT && !dto.routineId)
+        throw new BadRequestException('Workout routine is required.');
+      if (dto.type === PlannerTaskType.REST_DAY && dto.routineId)
+        throw new BadRequestException('Rest days cannot have a routine.');
+      const routine = dto.routineId
+        ? await this.findAvailableRoutine(tx, userId, dto.routineId)
+        : null;
+      const scheduling = await this.scheduling(
         tx,
         userId,
-        dto.routineId,
+        scheduledDate,
+        dto.type,
+        dto,
       );
 
       const dayTasks = await this.findDayTasks(tx, userId, scheduledDate);
@@ -280,11 +366,11 @@ export class PlannerService {
         data: {
           userId,
 
-          type: PlannerTaskType.WORKOUT,
+          type: dto.type,
 
           status: PlannerTaskStatus.PENDING,
 
-          title: routine.name,
+          title: routine?.name ?? 'Rest day',
 
           description: dto.description?.trim() || null,
 
@@ -292,7 +378,8 @@ export class PlannerService {
 
           sortOrder: dayTasks.length,
 
-          routineId: routine.id,
+          routineId: routine?.id ?? null,
+          ...scheduling,
         },
 
         select: {
@@ -311,6 +398,12 @@ export class PlannerService {
 
       await this.reorderDay(tx, userId, scheduledDate, taskIds);
 
+      await this.syncReminders(
+        tx,
+        userId,
+        created.id,
+        scheduling.reminderMinutes,
+      );
       const task = await this.findTaskOrThrow(tx, userId, created.id);
 
       return mapPlannerTask(task);
@@ -357,6 +450,15 @@ export class PlannerService {
 
       await this.reorderDay(tx, userId, targetDate, targetIds);
 
+      if (!isSameDay) {
+        if (task.scheduledTime)
+          resolvePlannerScheduledAt(
+            targetDate,
+            task.scheduledTime,
+            task.timezone ?? 'UTC',
+          );
+        await this.syncReminders(tx, userId, id, task.reminderMinutes);
+      }
       const updated = await this.findTaskOrThrow(tx, userId, id);
 
       return mapPlannerTask(updated);
@@ -384,6 +486,30 @@ export class PlannerService {
         }
       }
 
+      const changesSchedule =
+        dto.scheduledTime !== undefined ||
+        dto.timezone !== undefined ||
+        dto.estimatedDurationMinutes !== undefined ||
+        dto.reminderMinutes !== undefined;
+      if (changesSchedule) {
+        if (
+          task.status !== PlannerTaskStatus.PENDING &&
+          task.status !== PlannerTaskStatus.SKIPPED
+        )
+          throw new BadRequestException('This task cannot be rescheduled.');
+        Object.assign(
+          data,
+          await this.scheduling(
+            tx,
+            userId,
+            task.scheduledDate,
+            task.type,
+            dto,
+            task,
+          ),
+        );
+      }
+
       if (Object.keys(data).length === 0) {
         return mapPlannerTask(task);
       }
@@ -399,6 +525,8 @@ export class PlannerService {
         select: plannerTaskSelect,
       });
 
+      if (changesSchedule || dto.status !== undefined)
+        await this.syncReminders(tx, userId, id, updated.reminderMinutes);
       return mapPlannerTask(updated);
     });
   }
@@ -463,18 +591,26 @@ export class PlannerService {
       type: PlannerTaskType;
       routineId: string | null;
       description: string | null;
+      scheduledTime: string | null;
+      timezone: string | null;
+      estimatedDurationMinutes: number | null;
+      reminderMinutes: number[];
     },
     scheduledDate: Date,
     sortOrder?: number,
   ) {
-    if (source.type !== PlannerTaskType.WORKOUT || !source.routineId) {
+    if (source.type === PlannerTaskType.WORKOUT && !source.routineId)
       throw new BadRequestException('The source workout is unavailable.');
-    }
-
-    const routine = await this.findAvailableRoutine(
+    const routine = source.routineId
+      ? await this.findAvailableRoutine(tx, userId, source.routineId)
+      : null;
+    const scheduling = await this.scheduling(
       tx,
       userId,
-      source.routineId,
+      scheduledDate,
+      source.type,
+      {},
+      source,
     );
 
     const dayTasks = await this.findDayTasks(tx, userId, scheduledDate);
@@ -484,11 +620,12 @@ export class PlannerService {
     const created = await tx.plannerTask.create({
       data: {
         userId,
-        type: PlannerTaskType.WORKOUT,
+        type: source.type,
         status: PlannerTaskStatus.PENDING,
-        title: routine.name,
+        title: routine?.name ?? 'Rest day',
         description: source.description,
-        routineId: routine.id,
+        routineId: routine?.id ?? null,
+        ...scheduling,
         scheduledDate,
         sortOrder: dayTasks.length,
       },
@@ -507,6 +644,12 @@ export class PlannerService {
 
     await this.reorderDay(tx, userId, scheduledDate, taskIds);
 
+    await this.syncReminders(
+      tx,
+      userId,
+      created.id,
+      scheduling.reminderMinutes,
+    );
     return created.id;
   }
 
@@ -542,10 +685,21 @@ export class PlannerService {
     }
 
     return this.runTransaction(async (tx) => {
+      await this.occurrenceService.generate(
+        tx,
+        userId,
+        sourceStart,
+        addPlannerDays(sourceStart, 7),
+      );
+      await this.occurrenceService.generate(
+        tx,
+        userId,
+        targetStart,
+        addPlannerDays(targetStart, 7),
+      );
       const sourceTasks = await tx.plannerTask.findMany({
         where: {
           userId,
-          type: PlannerTaskType.WORKOUT,
           scheduledDate: {
             gte: sourceStart,
             lt: addPlannerDays(sourceStart, 7),
@@ -568,6 +722,10 @@ export class PlannerService {
           routineId: true,
           description: true,
           scheduledDate: true,
+          scheduledTime: true,
+          timezone: true,
+          estimatedDurationMinutes: true,
+          reminderMinutes: true,
         },
       });
 
