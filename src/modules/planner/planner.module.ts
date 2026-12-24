@@ -10,6 +10,13 @@ import { PlannerSettingsController } from './planner-settings.controller';
 import { PlannerNotesController } from './planner-notes.controller';
 import { PlannerRemindersController } from './planner-reminders.controller';
 import { PlannerBulkController } from './planner-bulk.controller';
+import { PlannerMuscleLoadController } from './planner-muscle-load.controller';
+import { PlannerRecoveryController } from './planner-recovery.controller';
+import { PlannerReadinessController } from './planner-readiness.controller';
+import { PlannerProgramsController } from './planner-programs.controller';
+import { PlannerProgramEnrollmentsController } from './planner-program-enrollments.controller';
+import { PlannerInsightsController } from './planner-insights.controller';
+import { PlannerExportController } from './planner-export.controller';
 
 // Services
 
@@ -22,6 +29,13 @@ import { PlannerNotesService } from './services/planner-notes.service';
 import { PlannerReminderService } from './services/planner-reminder.service';
 import { PlannerReminderProcessorService } from './services/planner-reminder-processor.service';
 import { PlannerBulkService } from './services/planner-bulk.service';
+import { PlannerMuscleLoadService } from './services/planner-muscle-load.service';
+import { PlannerRecoveryService } from './services/planner-recovery.service';
+import { PlannerReadinessService } from './services/planner-readiness.service';
+import { PlannerProgramService } from './services/planner-program.service';
+import { PlannerProgramEnrollmentService } from './services/planner-program-enrollment.service';
+import { PlannerInsightsService } from './services/planner-insights.service';
+import { PlannerExportService } from './services/planner-export.service';
 
 @Module({
   imports: [NotificationsModule],
@@ -33,6 +47,13 @@ import { PlannerBulkService } from './services/planner-bulk.service';
     PlannerNotesController,
     PlannerRemindersController,
     PlannerBulkController,
+    PlannerMuscleLoadController,
+    PlannerRecoveryController,
+    PlannerReadinessController,
+    PlannerProgramsController,
+    PlannerProgramEnrollmentsController,
+    PlannerInsightsController,
+    PlannerExportController,
   ],
 
   providers: [
@@ -45,6 +66,13 @@ import { PlannerBulkService } from './services/planner-bulk.service';
     PlannerReminderService,
     PlannerReminderProcessorService,
     PlannerBulkService,
+    PlannerMuscleLoadService,
+    PlannerRecoveryService,
+    PlannerReadinessService,
+    PlannerProgramService,
+    PlannerProgramEnrollmentService,
+    PlannerInsightsService,
+    PlannerExportService,
   ],
 
   exports: [
@@ -56,6 +84,13 @@ import { PlannerBulkService } from './services/planner-bulk.service';
     PlannerNotesService,
     PlannerReminderService,
     PlannerBulkService,
+    PlannerMuscleLoadService,
+    PlannerRecoveryService,
+    PlannerReadinessService,
+    PlannerProgramService,
+    PlannerProgramEnrollmentService,
+    PlannerInsightsService,
+    PlannerExportService,
   ],
 })
 export class PlannerModule {}

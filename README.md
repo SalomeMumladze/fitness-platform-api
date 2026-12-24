@@ -6,20 +6,20 @@ Frontend: [fitness-platform](https://github.com/SalomeMumladze/fitness-platform)
 
 ## Core modules
 
-| Domain | Responsibilities |
-| --- | --- |
-| Authentication | Account authentication, JWT, password hashing, CAPTCHA and OAuth infrastructure |
-| Profile & onboarding | Personal data, fitness goals, preferences and onboarding validation |
-| Exercises | Exercise catalog, muscle taxonomy, equipment, translations, favorites and custom exercises |
-| Foods | Food catalog, nutrients, servings, favorites and custom food data |
-| Nutrition | Personalized calorie and nutrient target calculations |
-| Workout routines | Routine management, exercise configuration and routine analytics |
-| Workout sessions | Session lifecycle, set tracking, history and exercise performance |
-| Planner | Scheduled tasks, recurrence, rest days, bulk operations and workout-session integration |
-| Training programs | Program phases, workout templates, enrollment lifecycle and progress |
-| Analytics & recovery | Training statistics, heatmaps, weighted muscle load, estimated recovery and readiness |
-| Planner utilities | Notes, insights, reminder processing, preferences and ICS export |
-| Storage & translation | S3-compatible storage integration and translation infrastructure |
+| Domain                | Responsibilities                                                                           |
+| --------------------- | ------------------------------------------------------------------------------------------ |
+| Authentication        | Account authentication, JWT, password hashing, CAPTCHA and OAuth infrastructure            |
+| Profile & onboarding  | Personal data, fitness goals, preferences and onboarding validation                        |
+| Exercises             | Exercise catalog, muscle taxonomy, equipment, translations, favorites and custom exercises |
+| Foods                 | Food catalog, nutrients, servings, favorites and custom food data                          |
+| Nutrition             | Personalized calorie and nutrient target calculations                                      |
+| Workout routines      | Routine management, exercise configuration and routine analytics                           |
+| Workout sessions      | Session lifecycle, set tracking, history and exercise performance                          |
+| Planner               | Scheduled tasks, recurrence, rest days, bulk operations and workout-session integration    |
+| Training programs     | Program phases, workout templates, enrollment lifecycle and progress                       |
+| Analytics & recovery  | Training statistics, heatmaps, weighted muscle load, estimated recovery and readiness      |
+| Planner utilities     | Notes, insights, reminder processing, preferences and ICS export                           |
+| Storage & translation | S3-compatible storage integration and translation infrastructure                           |
 
 Advanced planner implementation is under integration testing. The API surface and deployment configuration should be checked against the current branch before production use.
 
@@ -80,20 +80,20 @@ Use the port and global prefix configured in the application bootstrap. If Swagg
 
 ## Available scripts
 
-| Command | Description |
-| --- | --- |
-| `npm run start:dev` | Development server with watch mode |
-| `npm run build` | Compile the NestJS application |
-| `npm run start:prod` | Run the compiled application |
-| `npm run lint` | Run ESLint with automatic fixes |
-| `npm run format` | Format TypeScript files |
-| `npm test` | Run Jest tests |
-| `npm run test:e2e` | Run end-to-end tests |
-| `npm run test:cov` | Generate coverage reports |
-| `npm run db:validate` | Validate Prisma schema |
-| `npm run db:generate` | Generate Prisma client |
-| `npm run db:studio` | Inspect development database |
-| `npm run db:seed` | Seed reference data |
+| Command               | Description                        |
+| --------------------- | ---------------------------------- |
+| `npm run start:dev`   | Development server with watch mode |
+| `npm run build`       | Compile the NestJS application     |
+| `npm run start:prod`  | Run the compiled application       |
+| `npm run lint`        | Run ESLint with automatic fixes    |
+| `npm run format`      | Format TypeScript files            |
+| `npm test`            | Run Jest tests                     |
+| `npm run test:e2e`    | Run end-to-end tests               |
+| `npm run test:cov`    | Generate coverage reports          |
+| `npm run db:validate` | Validate Prisma schema             |
+| `npm run db:generate` | Generate Prisma client             |
+| `npm run db:studio`   | Inspect development database       |
+| `npm run db:seed`     | Seed reference data                |
 
 ## Data import utilities
 
@@ -138,22 +138,22 @@ Controllers expose HTTP endpoints, DTOs validate requests, services implement do
 
 Paths below are relative to the configured API prefix.
 
-| Endpoint family | Purpose |
-| --- | --- |
-| `/planner/tasks` | Scheduled workout and rest-day management |
-| `/planner/recurrences` | Recurring workout schedules |
-| `/planner/bulk` | Bulk task actions |
-| `/planner/statistics` | Training analytics |
-| `/planner/muscle-load` | Planned and completed muscle load |
-| `/planner/recovery` | Time-based recovery estimates |
-| `/planner/readiness` | Daily readiness records |
-| `/planner/programs` | Training program management |
-| `/planner/program-enrollments` | Enrollment lifecycle |
-| `/planner/notes` | Daily and weekly notes |
-| `/planner/insights` | Rule-based training recommendations |
-| `/planner/reminders` | In-app reminder feed and read state |
-| `/planner/settings` | Planner preferences |
-| `/planner/export/calendar` | ICS calendar export |
+| Endpoint family                | Purpose                                   |
+| ------------------------------ | ----------------------------------------- |
+| `/planner/tasks`               | Scheduled workout and rest-day management |
+| `/planner/recurrences`         | Recurring workout schedules               |
+| `/planner/bulk`                | Bulk task actions                         |
+| `/planner/statistics`          | Training analytics                        |
+| `/planner/muscle-load`         | Planned and completed muscle load         |
+| `/planner/recovery`            | Time-based recovery estimates             |
+| `/planner/readiness`           | Daily readiness records                   |
+| `/planner/programs`            | Training program management               |
+| `/planner/program-enrollments` | Enrollment lifecycle                      |
+| `/planner/notes`               | Daily and weekly notes                    |
+| `/planner/insights`            | Rule-based training recommendations       |
+| `/planner/reminders`           | In-app reminder feed and read state       |
+| `/planner/settings`            | Planner preferences                       |
+| `/planner/export/calendar`     | ICS calendar export                       |
 
 ### Reminder lifecycle
 
